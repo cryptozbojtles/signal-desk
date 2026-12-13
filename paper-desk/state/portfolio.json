@@ -1,0 +1,47 @@
+{
+ "agent": "Portfolio Manager",
+ "generated_utc": "2026-12-13T23:53:03Z",
+ "kept": [
+  "vol_breakout:12-3.5-12:ADA",
+  "vol_breakout:24-3.0-48:ENA"
+ ],
+ "merged": [],
+ "targets": {
+  "ADA": {
+   "weight": 0.0,
+   "strategy": "vol_breakout:12-3.5-12:ADA",
+   "stop": null,
+   "signal_entry": null,
+   "signal_since": null,
+   "asset_vol": 0.874933,
+   "weight_if_in": 0.096982
+  },
+  "ENA": {
+   "weight": 0.0,
+   "strategy": "vol_breakout:24-3.0-48:ENA",
+   "stop": null,
+   "signal_entry": null,
+   "signal_since": null,
+   "asset_vol": 1.248295,
+   "weight_if_in": 0.067975
+  }
+ },
+ "gross": 0.0,
+ "detail": [
+  {
+   "strategy": "vol_breakout:12-3.5-12:ADA",
+   "symbol": "ADA",
+   "in_position": false,
+   "weight": 0.0,
+   "asset_vol": 0.874933
+  },
+  {
+   "strategy": "vol_breakout:24-3.0-48:ENA",
+   "symbol": "ENA",
+   "in_position": false,
+   "weight": 0.0,
+   "asset_vol": 1.248295
+  }
+ ],
+ "note": "Correlated (>0.7) or same-symbol strategies count as one bet; inverse-vol sizing to ~12% annual vol, max 50% per position."
+}

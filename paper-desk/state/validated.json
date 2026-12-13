@@ -1,0 +1,220 @@
+{
+ "agent": "Validator",
+ "generated_utc": "2026-12-13T23:53:03Z",
+ "cost_multiplier": 1.5,
+ "criteria": {
+  "min_trades": 8,
+  "min_sharpe": 0.5,
+  "max_dd": -0.3,
+  "min_pf": 1.05
+ },
+ "window": "out-of-sample (most recent 30%)",
+ "approved": [
+  "vol_breakout:12-3.5-12:ADA",
+  "vol_breakout:24-3.0-48:ENA"
+ ],
+ "verdicts": [
+  {
+   "id": "vol_breakout:48-2.5-48:SUI",
+   "family": "vol_breakout",
+   "symbol": "SUI",
+   "verdict": "REJECT",
+   "reasons": [
+    "net_positive",
+    "sharpe",
+    "profit_factor"
+   ],
+   "oos": {
+    "trades": 30,
+    "total_return": -0.29114,
+    "cagr": -0.436448,
+    "sharpe": -3.806128,
+    "max_dd": -0.29114,
+    "profit_factor": 0.046139,
+    "expectancy": -0.011357,
+    "win_rate": 0.033333,
+    "best_trade": 0.01648,
+    "sum_ex_best": -0.357194,
+    "half1": -0.154195,
+    "half2": -0.161911,
+    "exposure": 0.037671
+   }
+  },
+  {
+   "id": "vol_breakout:48-2.5-48:DOT",
+   "family": "vol_breakout",
+   "symbol": "DOT",
+   "verdict": "REJECT",
+   "reasons": [
+    "net_positive",
+    "sharpe",
+    "profit_factor"
+   ],
+   "oos": {
+    "trades": 27,
+    "total_return": -0.253144,
+    "cagr": -0.385208,
+    "sharpe": -4.959004,
+    "max_dd": -0.253144,
+    "profit_factor": 0.0,
+    "expectancy": -0.010716,
+    "win_rate": 0.0,
+    "best_trade": -0.002098,
+    "sum_ex_best": -0.287234,
+    "half1": -0.126545,
+    "half2": -0.14494,
+    "exposure": 0.02188
+   }
+  },
+  {
+   "id": "rsi_mr:7-20-55:BNB",
+   "family": "rsi_mr",
+   "symbol": "BNB",
+   "verdict": "REJECT",
+   "reasons": [
+    "net_positive",
+    "sharpe",
+    "profit_factor"
+   ],
+   "oos": {
+    "trades": 20,
+    "total_return": -0.001387,
+    "cagr": -0.00231,
+    "sharpe": 0.015582,
+    "max_dd": -0.059072,
+    "profit_factor": 1.004967,
+    "expectancy": 2.6e-05,
+    "win_rate": 0.7,
+    "best_trade": 0.020758,
+    "sum_ex_best": -0.020234,
+    "half1": 0.020232,
+    "half2": -0.02119,
+    "exposure": 0.040906
+   }
+  },
+  {
+   "id": "vol_breakout:12-3.5-12:ADA",
+   "family": "vol_breakout",
+   "symbol": "ADA",
+   "verdict": "ACCEPT",
+   "reasons": [],
+   "oos": {
+    "trades": 23,
+    "total_return": 0.130194,
+    "cagr": 0.226277,
+    "sharpe": 1.349473,
+    "max_dd": -0.096432,
+    "profit_factor": 2.036096,
+    "expectancy": 0.005639,
+    "win_rate": 0.26087,
+    "best_trade": 0.077245,
+    "sum_ex_best": 0.052447,
+    "half1": 0.095258,
+    "half2": 0.031898,
+    "exposure": 0.027588
+   }
+  },
+  {
+   "id": "vol_breakout:4-2.5-8:LINK",
+   "family": "vol_breakout",
+   "symbol": "LINK",
+   "verdict": "REJECT",
+   "reasons": [
+    "net_positive",
+    "sharpe",
+    "profit_factor"
+   ],
+   "oos": {
+    "trades": 61,
+    "total_return": -0.125636,
+    "cagr": -0.200497,
+    "sharpe": -1.044486,
+    "max_dd": -0.131538,
+    "profit_factor": 0.661697,
+    "expectancy": -0.002109,
+    "win_rate": 0.311475,
+    "best_trade": 0.029959,
+    "sum_ex_best": -0.158609,
+    "half1": -0.024334,
+    "half2": -0.103829,
+    "exposure": 0.063927
+   }
+  },
+  {
+   "id": "macd:36-78-27:NEAR",
+   "family": "macd",
+   "symbol": "NEAR",
+   "verdict": "REJECT",
+   "reasons": [
+    "net_positive",
+    "sharpe",
+    "profit_factor",
+    "max_drawdown"
+   ],
+   "oos": {
+    "trades": 44,
+    "total_return": -0.14096,
+    "cagr": -0.223712,
+    "sharpe": -0.051636,
+    "max_dd": -0.496002,
+    "profit_factor": 1.029878,
+    "expectancy": 0.000913,
+    "win_rate": 0.25,
+    "best_trade": 0.47325,
+    "sum_ex_best": -0.433056,
+    "half1": 0.199202,
+    "half2": -0.283657,
+    "exposure": 0.277207
+   }
+  },
+  {
+   "id": "vol_breakout:24-3.0-48:ENA",
+   "family": "vol_breakout",
+   "symbol": "ENA",
+   "verdict": "ACCEPT",
+   "reasons": [],
+   "oos": {
+    "trades": 35,
+    "total_return": 0.174743,
+    "cagr": 0.30789,
+    "sharpe": 1.01449,
+    "max_dd": -0.203985,
+    "profit_factor": 1.908759,
+    "expectancy": 0.009652,
+    "win_rate": 0.028571,
+    "best_trade": 0.709549,
+    "sum_ex_best": -0.371733,
+    "half1": 0.419456,
+    "half2": -0.1724,
+    "exposure": 0.038242
+   }
+  },
+  {
+   "id": "vol_breakout:24-3.0-48:AVAX",
+   "family": "vol_breakout",
+   "symbol": "AVAX",
+   "verdict": "REJECT",
+   "reasons": [
+    "net_positive",
+    "sharpe",
+    "profit_factor"
+   ],
+   "oos": {
+    "trades": 29,
+    "total_return": -0.191968,
+    "cagr": -0.299006,
+    "sharpe": -2.374431,
+    "max_dd": -0.220645,
+    "profit_factor": 0.094167,
+    "expectancy": -0.007275,
+    "win_rate": 0.034483,
+    "best_trade": 0.021933,
+    "sum_ex_best": -0.232917,
+    "half1": -0.060094,
+    "half2": -0.140306,
+    "exposure": 0.050419
+   }
+  }
+ ],
+ "note": "Accept/reject only; never edits a strategy."
+}

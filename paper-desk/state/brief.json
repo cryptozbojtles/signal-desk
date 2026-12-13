@@ -1,0 +1,319 @@
+{
+ "title": "Paper Desk brief data (PAPER TRADING - simulated money, not financial advice)",
+ "generated_utc": "2026-12-13T23:53:03Z",
+ "headline": "Flat (no open positions). 2 strategy(ies) approved by the Validator.",
+ "how_to_read": "All money is simulated (virtual 10,000 USD start). Times are UTC (Warsaw = UTC+1 in winter). trades_last_24h lists every paper fill in the last 24 hours; filter by time_utc for 'since last brief'.",
+ "urls": {
+  "page": "https://cryptozbojtles.github.io/signal-desk/desk.html",
+  "brief_pages": "https://cryptozbojtles.github.io/signal-desk/brief.json",
+  "brief_raw": "https://raw.githubusercontent.com/cryptozbojtles/signal-desk/main/paper-desk/state/brief.json"
+ },
+ "account": {
+  "equity_usd": 10000.0,
+  "start_equity_usd": 10000.0,
+  "total_pl_usd": 0.0,
+  "total_pl_pct": 0.0,
+  "day_pl_usd": 0.0,
+  "day_pl_pct": 0.0,
+  "cash_usd": 10000.0,
+  "peak_equity_usd": 10000.0
+ },
+ "open_positions": [],
+ "trades_last_24h": [],
+ "total_trades": 0,
+ "last_trade": null,
+ "regime": {
+  "btc_regime": "bear",
+  "changes_last_run": [],
+  "markets": [
+   {
+    "symbol": "BTC",
+    "trend": "downtrend",
+    "vol_regime": "normal",
+    "hurst": "random-walk",
+    "rsi14": 48.420805
+   },
+   {
+    "symbol": "ETH",
+    "trend": "downtrend",
+    "vol_regime": "normal",
+    "hurst": "mean-reverting",
+    "rsi14": 49.984894
+   },
+   {
+    "symbol": "SOL",
+    "trend": "downtrend",
+    "vol_regime": "normal",
+    "hurst": "mean-reverting",
+    "rsi14": 49.461782
+   },
+   {
+    "symbol": "XRP",
+    "trend": "downtrend",
+    "vol_regime": "low",
+    "hurst": "random-walk",
+    "rsi14": 52.457997
+   },
+   {
+    "symbol": "BNB",
+    "trend": "downtrend",
+    "vol_regime": "normal",
+    "hurst": "random-walk",
+    "rsi14": 48.020657
+   },
+   {
+    "symbol": "DOGE",
+    "trend": "downtrend",
+    "vol_regime": "low",
+    "hurst": "mean-reverting",
+    "rsi14": 46.752517
+   },
+   {
+    "symbol": "ADA",
+    "trend": "downtrend",
+    "vol_regime": "low",
+    "hurst": "mean-reverting",
+    "rsi14": 44.778785
+   },
+   {
+    "symbol": "LINK",
+    "trend": "downtrend",
+    "vol_regime": "low",
+    "hurst": "mean-reverting",
+    "rsi14": 49.735769
+   },
+   {
+    "symbol": "AVAX",
+    "trend": "downtrend",
+    "vol_regime": "low",
+    "hurst": "mean-reverting",
+    "rsi14": 42.80171
+   },
+   {
+    "symbol": "LTC",
+    "trend": "downtrend",
+    "vol_regime": "high",
+    "hurst": "random-walk",
+    "rsi14": 50.416606
+   },
+   {
+    "symbol": "SUI",
+    "trend": "downtrend",
+    "vol_regime": "low",
+    "hurst": "mean-reverting",
+    "rsi14": 44.153104
+   },
+   {
+    "symbol": "BCH",
+    "trend": "downtrend",
+    "vol_regime": "low",
+    "hurst": "random-walk",
+    "rsi14": 50.216998
+   },
+   {
+    "symbol": "DOT",
+    "trend": "downtrend",
+    "vol_regime": "low",
+    "hurst": "random-walk",
+    "rsi14": 59.210737
+   },
+   {
+    "symbol": "NEAR",
+    "trend": "mixed",
+    "vol_regime": "normal",
+    "hurst": "mean-reverting",
+    "rsi14": 46.349216
+   },
+   {
+    "symbol": "ENA",
+    "trend": "downtrend",
+    "vol_regime": "low",
+    "hurst": "mean-reverting",
+    "rsi14": 57.578241
+   },
+   {
+    "symbol": "SPY",
+    "trend": "mixed",
+    "vol_regime": "high",
+    "hurst": "random-walk",
+    "rsi14": 36.7873
+   },
+   {
+    "symbol": "QQQ",
+    "trend": "mixed",
+    "vol_regime": "high",
+    "hurst": "random-walk",
+    "rsi14": 43.01393
+   }
+  ]
+ },
+ "research": {
+  "generated_utc": "2026-12-13T23:53:03Z",
+  "tested": 540,
+  "passed_gate": 18,
+  "candidates": [
+   "vol_breakout:48-2.5-48:SUI",
+   "vol_breakout:48-2.5-48:DOT",
+   "rsi_mr:7-20-55:BNB",
+   "vol_breakout:12-3.5-12:ADA",
+   "vol_breakout:4-2.5-8:LINK",
+   "macd:36-78-27:NEAR",
+   "vol_breakout:24-3.0-48:ENA",
+   "vol_breakout:24-3.0-48:AVAX"
+  ],
+  "fail_counts": {
+   "min_trades": 116,
+   "positive_expectancy": 409,
+   "sharpe": 513,
+   "max_drawdown": 327,
+   "profit_factor": 449,
+   "not_one_trade": 488,
+   "stable_halves": 500
+  }
+ },
+ "validator": {
+  "generated_utc": "2026-12-13T23:53:03Z",
+  "approved": [
+   "vol_breakout:12-3.5-12:ADA",
+   "vol_breakout:24-3.0-48:ENA"
+  ],
+  "rejected": [
+   {
+    "id": "vol_breakout:48-2.5-48:SUI",
+    "reasons": [
+     "net_positive",
+     "sharpe",
+     "profit_factor"
+    ]
+   },
+   {
+    "id": "vol_breakout:48-2.5-48:DOT",
+    "reasons": [
+     "net_positive",
+     "sharpe",
+     "profit_factor"
+    ]
+   },
+   {
+    "id": "rsi_mr:7-20-55:BNB",
+    "reasons": [
+     "net_positive",
+     "sharpe",
+     "profit_factor"
+    ]
+   },
+   {
+    "id": "vol_breakout:4-2.5-8:LINK",
+    "reasons": [
+     "net_positive",
+     "sharpe",
+     "profit_factor"
+    ]
+   },
+   {
+    "id": "macd:36-78-27:NEAR",
+    "reasons": [
+     "net_positive",
+     "sharpe",
+     "profit_factor",
+     "max_drawdown"
+    ]
+   },
+   {
+    "id": "vol_breakout:24-3.0-48:AVAX",
+    "reasons": [
+     "net_positive",
+     "sharpe",
+     "profit_factor"
+    ]
+   }
+  ]
+ },
+ "portfolio": {
+  "kept": [
+   "vol_breakout:12-3.5-12:ADA",
+   "vol_breakout:24-3.0-48:ENA"
+  ],
+  "merged": [],
+  "gross_target": 0.0
+ },
+ "risk": {
+  "kill": false,
+  "drawdown_pct": 0,
+  "day_pl_pct": 0,
+  "size_multiplier": 1.0,
+  "daily_halt": false,
+  "approved_gross": 0.0,
+  "max_gross": 3.0,
+  "flags": [],
+  "vetoes": []
+ },
+ "kill_switch": {
+  "on": false,
+  "file": "paper-desk/state/kill.json",
+  "how": "set {\"kill\": true} to flatten and stop; {\"kill\": false} to resume (takes effect next hourly run)"
+ },
+ "agents": {
+  "01": {
+   "code": "01",
+   "name": "Market Scout",
+   "role": "Hourly: trend, volatility regime, Hurst, RSI, BTC regime. Never recommends trades",
+   "last_run_utc": "2026-12-13T23:53:01Z",
+   "status": "ok",
+   "output": "17 markets read, BTC regime bear, 0 regime changes"
+  },
+  "02": {
+   "code": "02",
+   "name": "Strategy Researcher",
+   "role": "Nightly ~01:00 UTC: 6 strategy families x 6 parameter sets x each coin, 7-test gate on in-sample data",
+   "last_run_utc": "2026-12-13T23:53:03Z",
+   "status": "ok",
+   "output": "540 strategies tested, 18 passed the 7-test gate, 8 sent to the Validator"
+  },
+  "03": {
+   "code": "03",
+   "name": "Validator",
+   "role": "After research: re-tests gate winners on out-of-sample data at 1.5x costs. Accept/reject only",
+   "last_run_utc": "2026-12-13T23:53:03Z",
+   "status": "ok",
+   "output": "2 approved, 6 rejected"
+  },
+  "04": {
+   "code": "04",
+   "name": "Portfolio Manager",
+   "role": "Hourly: merges correlated bets, inverse-vol sizing to ~12% vol, max 50% per position",
+   "last_run_utc": "2026-12-13T23:53:03Z",
+   "status": "ok",
+   "output": "2 strategies kept, 0 merged, gross target 0.00x"
+  },
+  "05": {
+   "code": "05",
+   "name": "Risk Officer",
+   "role": "Hourly: 3x max gross (final veto), -10% DD halves size, -20% DD flat, -2% day halt, kill switch",
+   "last_run_utc": "2026-12-13T23:53:03Z",
+   "status": "ok",
+   "output": "ok, drawdown 0.0%, day +0.00%, approved gross 0.00x"
+  },
+  "06": {
+   "code": "06",
+   "name": "Execution Trader",
+   "role": "Hourly: paper fills at latest public price with 0.05% fee + 2bp slippage; ledger from 10,000 USD",
+   "last_run_utc": "2026-12-13T23:53:03Z",
+   "status": "ok",
+   "output": "0 paper fills, equity 10,000.00 USD, 0 open positions"
+  }
+ },
+ "data": {
+  "fetched": 15,
+  "failed": [],
+  "sources": [
+   "https://data-api.binance.vision"
+  ]
+ },
+ "schedule": {
+  "desk_runs": "hourly at :17 UTC",
+  "researcher": "nightly 01:17 UTC (02:17 Warsaw winter)",
+  "signal_desk_refresh": "05:30 UTC daily"
+ },
+ "disclaimer": "PAPER TRADING ONLY. No exchange keys, no orders, no real money. Not financial advice."
+}
