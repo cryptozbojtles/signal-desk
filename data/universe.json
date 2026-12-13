@@ -1,0 +1,1025 @@
+{
+ "asof_run": "2026-12-13",
+ "crypto": [
+  {
+   "sym": "BTC",
+   "id": "bitcoin",
+   "name": "Bitcoin",
+   "rank": 1,
+   "price": 47948,
+   "mcap": 964941763772,
+   "src": "yahoo",
+   "start": "2017-08-17",
+   "end": "2026-12-13",
+   "rows": 3406
+  },
+  {
+   "sym": "ETH",
+   "id": "ethereum",
+   "name": "Ethereum",
+   "rank": 2,
+   "price": 1476.2,
+   "mcap": 180565121696,
+   "src": "yahoo",
+   "start": "2017-08-17",
+   "end": "2026-12-13",
+   "rows": 3406
+  },
+  {
+   "sym": "BNB",
+   "id": "binancecoin",
+   "name": "BNB",
+   "rank": 5,
+   "price": 449.88,
+   "mcap": 59166270678,
+   "src": "yahoo",
+   "start": "2017-11-06",
+   "end": "2026-12-13",
+   "rows": 3325
+  },
+  {
+   "sym": "XRP",
+   "id": "ripple",
+   "name": "XRP",
+   "rank": 6,
+   "price": 0.789498,
+   "mcap": 50328387448,
+   "src": "yahoo",
+   "start": "2018-05-04",
+   "end": "2026-12-13",
+   "rows": 3146
+  },
+  {
+   "sym": "SOL",
+   "id": "solana",
+   "name": "Solana",
+   "rank": 7,
+   "price": 57.88,
+   "mcap": 34404501112,
+   "src": "yahoo",
+   "start": "2020-08-11",
+   "end": "2026-12-13",
+   "rows": 2316
+  },
+  {
+   "sym": "TRX",
+   "id": "tron",
+   "name": "TRON",
+   "rank": 9,
+   "price": 0.276366,
+   "mcap": 26279572040,
+   "src": "yahoo",
+   "start": "2018-06-11",
+   "end": "2026-12-13",
+   "rows": 3108
+  },
+  {
+   "sym": "HYPE",
+   "id": "hyperliquid",
+   "name": "Hyperliquid",
+   "rank": 10,
+   "price": 61.29,
+   "mcap": 14559601171,
+   "src": "yahoo",
+   "start": "2026-09-24",
+   "end": "2026-12-13",
+   "rows": 81
+  },
+  {
+   "sym": "ZEC",
+   "id": "zcash",
+   "name": "Zcash",
+   "rank": 11,
+   "price": 727.49,
+   "mcap": 12433711556,
+   "src": "yahoo",
+   "start": "2019-03-21",
+   "end": "2026-12-13",
+   "rows": 2825
+  },
+  {
+   "sym": "LEO",
+   "id": "leo-token",
+   "name": "LEO Token",
+   "rank": 12,
+   "price": 9.64,
+   "mcap": 8865838186,
+   "src": "yahoo",
+   "start": "2019-05-21",
+   "end": "2026-12-13",
+   "rows": 2764
+  },
+  {
+   "sym": "DOGE",
+   "id": "dogecoin",
+   "name": "Dogecoin",
+   "rank": 13,
+   "price": 0.04807855,
+   "mcap": 7556357616,
+   "src": "yahoo",
+   "start": "2019-07-05",
+   "end": "2026-12-13",
+   "rows": 2719
+  },
+  {
+   "sym": "XMR",
+   "id": "monero",
+   "name": "Monero",
+   "rank": 15,
+   "price": 340.87,
+   "mcap": 6422389369,
+   "src": "yahoo",
+   "start": "2017-11-09",
+   "end": "2026-12-13",
+   "rows": 3322
+  },
+  {
+   "sym": "WBT",
+   "id": "whitebit",
+   "name": "WhiteBIT Coin",
+   "rank": 16,
+   "price": 49.44,
+   "mcap": 5859962025,
+   "src": "yahoo",
+   "start": "2022-08-26",
+   "end": "2026-12-13",
+   "rows": 1571
+  },
+  {
+   "sym": "LINK",
+   "id": "chainlink",
+   "name": "Chainlink",
+   "rank": 17,
+   "price": 7.23,
+   "mcap": 5543777404,
+   "src": "yahoo",
+   "start": "2019-01-16",
+   "end": "2026-12-13",
+   "rows": 2889
+  },
+  {
+   "sym": "ADA",
+   "id": "cardano",
+   "name": "Cardano",
+   "rank": 19,
+   "price": 0.124359,
+   "mcap": 4678437791,
+   "src": "yahoo",
+   "start": "2018-04-17",
+   "end": "2026-12-13",
+   "rows": 3163
+  },
+  {
+   "sym": "XLM",
+   "id": "stellar",
+   "name": "Stellar",
+   "rank": 20,
+   "price": 0.123946,
+   "mcap": 4413193967,
+   "src": "yahoo",
+   "start": "2018-05-31",
+   "end": "2026-12-13",
+   "rows": 3119
+  },
+  {
+   "sym": "BCH",
+   "id": "bitcoin-cash",
+   "name": "Bitcoin Cash",
+   "rank": 22,
+   "price": 188.11,
+   "mcap": 3786995416,
+   "src": "yahoo",
+   "start": "2019-11-28",
+   "end": "2026-12-13",
+   "rows": 2573
+  },
+  {
+   "sym": "NEAR",
+   "id": "near",
+   "name": "NEAR Protocol",
+   "rank": 23,
+   "price": 2.51,
+   "mcap": 3299589531,
+   "src": "yahoo",
+   "start": "2020-10-14",
+   "end": "2026-12-13",
+   "rows": 2252
+  },
+  {
+   "sym": "LTC",
+   "id": "litecoin",
+   "name": "Litecoin",
+   "rank": 25,
+   "price": 40.32,
+   "mcap": 3141443863,
+   "src": "yahoo",
+   "start": "2017-12-13",
+   "end": "2026-12-13",
+   "rows": 3288
+  },
+  {
+   "sym": "AVAX",
+   "id": "avalanche-2",
+   "name": "Avalanche",
+   "rank": 29,
+   "price": 5.8,
+   "mcap": 2592253117,
+   "src": "yahoo",
+   "start": "2020-09-22",
+   "end": "2026-12-13",
+   "rows": 2274
+  },
+  {
+   "sym": "SUI",
+   "id": "sui",
+   "name": "Sui",
+   "rank": 33,
+   "price": 0.582489,
+   "mcap": 2423176848,
+   "src": "yahoo",
+   "start": "2023-05-03",
+   "end": "2026-12-13",
+   "rows": 1321
+  },
+  {
+   "sym": "UNI",
+   "id": "uniswap",
+   "name": "Uniswap",
+   "rank": 34,
+   "price": 3.97,
+   "mcap": 2406220932,
+   "src": "yahoo",
+   "start": "2020-09-17",
+   "end": "2026-12-13",
+   "rows": 2279
+  },
+  {
+   "sym": "GRAM",
+   "id": "the-open-network",
+   "name": "Gram (prev. Toncoin)",
+   "rank": 36,
+   "price": 0.781885,
+   "mcap": 2287388618,
+   "src": "yahoo",
+   "start": "2026-07-02",
+   "end": "2026-12-13",
+   "rows": 165
+  },
+  {
+   "sym": "HBAR",
+   "id": "hedera-hashgraph",
+   "name": "Hedera",
+   "rank": 38,
+   "price": 0.04731275,
+   "mcap": 2097135546,
+   "src": "yahoo",
+   "start": "2019-09-29",
+   "end": "2026-12-13",
+   "rows": 2633
+  },
+  {
+   "sym": "SHIB",
+   "id": "shiba-inu",
+   "name": "Shiba Inu",
+   "rank": 41,
+   "price": 3.26e-06,
+   "mcap": 1924469249,
+   "src": "yahoo",
+   "start": "2021-05-10",
+   "end": "2026-12-13",
+   "rows": 2044
+  },
+  {
+   "sym": "OKB",
+   "id": "okb",
+   "name": "OKB",
+   "rank": 42,
+   "price": 85.68,
+   "mcap": 1799709176,
+   "src": "yahoo",
+   "start": "2019-04-30",
+   "end": "2026-12-13",
+   "rows": 2785
+  },
+  {
+   "sym": "TAO",
+   "id": "bittensor",
+   "name": "Bittensor",
+   "rank": 43,
+   "price": 148.68,
+   "mcap": 1744773321,
+   "src": "yahoo",
+   "start": "2024-04-11",
+   "end": "2026-12-13",
+   "rows": 977
+  },
+  {
+   "sym": "QNT",
+   "id": "quant-network",
+   "name": "Quant",
+   "rank": 44,
+   "price": 119.13,
+   "mcap": 1733464894,
+   "src": "yahoo",
+   "start": "2021-07-29",
+   "end": "2026-12-13",
+   "rows": 1964
+  },
+  {
+   "sym": "CRO",
+   "id": "crypto-com-chain",
+   "name": "Cronos",
+   "rank": 46,
+   "price": 0.032644,
+   "mcap": 1697047540,
+   "src": "yahoo",
+   "start": "2018-12-14",
+   "end": "2026-12-13",
+   "rows": 2922
+  },
+  {
+   "sym": "PEPE",
+   "id": "pepe",
+   "name": "Pepe",
+   "rank": 49,
+   "price": 3.63e-06,
+   "mcap": 1528571328,
+   "src": "yahoo",
+   "start": "2023-05-05",
+   "end": "2026-12-13",
+   "rows": 1319
+  },
+  {
+   "sym": "AAVE",
+   "id": "aave",
+   "name": "Aave",
+   "rank": 52,
+   "price": 90.28,
+   "mcap": 1394759238,
+   "src": "yahoo",
+   "start": "2020-10-15",
+   "end": "2026-12-13",
+   "rows": 2251
+  },
+  {
+   "sym": "ENA",
+   "id": "ethena",
+   "name": "Ethena",
+   "rank": 53,
+   "price": 0.099917,
+   "mcap": 1359267920,
+   "src": "yahoo",
+   "start": "2024-04-02",
+   "end": "2026-12-13",
+   "rows": 986
+  },
+  {
+   "sym": "PIEVERSE",
+   "id": "pieverse",
+   "name": "Pieverse",
+   "rank": 54,
+   "price": 4.97,
+   "mcap": 1348276155,
+   "src": "yahoo",
+   "start": "2025-11-14",
+   "end": "2026-12-13",
+   "rows": 395
+  },
+  {
+   "sym": "JST",
+   "id": "just",
+   "name": "JUST",
+   "rank": 58,
+   "price": 0.153435,
+   "mcap": 1230477895,
+   "src": "yahoo",
+   "start": "2020-08-11",
+   "end": "2026-12-13",
+   "rows": 2316
+  },
+  {
+   "sym": "HTX",
+   "id": "htx-dao",
+   "name": "HTX DAO",
+   "rank": 59,
+   "price": 1.32e-06,
+   "mcap": 1172649389,
+   "src": "yahoo",
+   "start": "2024-01-24",
+   "end": "2026-12-13",
+   "rows": 1055
+  },
+  {
+   "sym": "ONDO",
+   "id": "ondo-finance",
+   "name": "Ondo",
+   "rank": 62,
+   "price": 0.214502,
+   "mcap": 1042687099,
+   "src": "yahoo",
+   "start": "2025-04-11",
+   "end": "2026-12-13",
+   "rows": 612
+  },
+  {
+   "sym": "SKY",
+   "id": "sky",
+   "name": "Sky",
+   "rank": 63,
+   "price": 0.04351709,
+   "mcap": 1011849046,
+   "src": "yahoo",
+   "start": "2025-09-17",
+   "end": "2026-12-13",
+   "rows": 453
+  },
+  {
+   "sym": "ASTER",
+   "id": "aster-2",
+   "name": "Aster",
+   "rank": 64,
+   "price": 0.397711,
+   "mcap": 1005682856,
+   "src": "yahoo",
+   "start": "2025-10-06",
+   "end": "2026-12-13",
+   "rows": 434
+  },
+  {
+   "sym": "DOT",
+   "id": "polkadot",
+   "name": "Polkadot",
+   "rank": 65,
+   "price": 0.552193,
+   "mcap": 947830593,
+   "src": "yahoo",
+   "start": "2020-08-18",
+   "end": "2026-12-13",
+   "rows": 2309
+  },
+  {
+   "sym": "MORPHO",
+   "id": "morpho",
+   "name": "Morpho",
+   "rank": 66,
+   "price": 1.33,
+   "mcap": 940443015,
+   "src": "yahoo",
+   "start": "2025-10-03",
+   "end": "2026-12-13",
+   "rows": 437
+  },
+  {
+   "sym": "BGB",
+   "id": "bitget-token",
+   "name": "Bitget Token",
+   "rank": 67,
+   "price": 1.26,
+   "mcap": 883021829,
+   "src": "yahoo",
+   "start": "2021-07-29",
+   "end": "2026-12-13",
+   "rows": 1964
+  },
+  {
+   "sym": "ALGO",
+   "id": "algorand",
+   "name": "Algorand",
+   "rank": 68,
+   "price": 0.094883,
+   "mcap": 862406454,
+   "src": "yahoo",
+   "start": "2019-06-22",
+   "end": "2026-12-13",
+   "rows": 2732
+  },
+  {
+   "sym": "PUMP",
+   "id": "pump-fun",
+   "name": "Pump.fun",
+   "rank": 69,
+   "price": 0.00243175,
+   "mcap": 849621735,
+   "src": "yahoo",
+   "start": "2025-09-11",
+   "end": "2026-12-13",
+   "rows": 459
+  },
+  {
+   "sym": "ICP",
+   "id": "internet-computer",
+   "name": "Internet Computer",
+   "rank": 70,
+   "price": 1.51,
+   "mcap": 843636323,
+   "src": "yahoo",
+   "start": "2021-05-11",
+   "end": "2026-12-13",
+   "rows": 2043
+  },
+  {
+   "sym": "ETC",
+   "id": "ethereum-classic",
+   "name": "Ethereum Classic",
+   "rank": 71,
+   "price": 5.14,
+   "mcap": 818501819,
+   "src": "yahoo",
+   "start": "2018-06-12",
+   "end": "2026-12-13",
+   "rows": 3107
+  },
+  {
+   "sym": "WLD",
+   "id": "worldcoin-wld",
+   "name": "Worldcoin",
+   "rank": 72,
+   "price": 0.206106,
+   "mcap": 789053382,
+   "src": "yahoo",
+   "start": "2023-07-24",
+   "end": "2026-12-13",
+   "rows": 1239
+  },
+  {
+   "sym": "GT",
+   "id": "gatechain-token",
+   "name": "Gate",
+   "rank": 76,
+   "price": 6.14,
+   "mcap": 720418339,
+   "src": "yahoo",
+   "start": "2019-08-26",
+   "end": "2026-12-13",
+   "rows": 2667
+  },
+  {
+   "sym": "ARB",
+   "id": "arbitrum",
+   "name": "Arbitrum",
+   "rank": 79,
+   "price": 0.09861,
+   "mcap": 690442627,
+   "src": "yahoo",
+   "start": "2023-03-23",
+   "end": "2026-12-13",
+   "rows": 1362
+  },
+  {
+   "sym": "KAS",
+   "id": "kaspa",
+   "name": "Kaspa",
+   "rank": 80,
+   "price": 0.0242244,
+   "mcap": 674888709,
+   "src": "yahoo",
+   "start": "2022-06-01",
+   "end": "2026-12-13",
+   "rows": 1657
+  },
+  {
+   "sym": "JUP",
+   "id": "jupiter-exchange-solana",
+   "name": "Jupiter",
+   "rank": 81,
+   "price": 0.200771,
+   "mcap": 666715703,
+   "src": "yahoo",
+   "start": "2024-01-31",
+   "end": "2026-12-13",
+   "rows": 1048
+  },
+  {
+   "sym": "POL",
+   "id": "polygon-ecosystem-token",
+   "name": "POL (ex-MATIC)",
+   "rank": 82,
+   "price": 0.061642,
+   "mcap": 657701596,
+   "src": "yahoo",
+   "start": "2024-09-13",
+   "end": "2026-12-13",
+   "rows": 822
+  }
+ ],
+ "stocks": [
+  {
+   "sym": "AAPL",
+   "name": "Apple",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "MSFT",
+   "name": "Microsoft",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "GOOG",
+   "name": "Alphabet (Google)",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "NVDA",
+   "name": "NVIDIA",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "AMZN",
+   "name": "Amazon",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "SPCX",
+   "name": "SpaceX",
+   "start": "2026-06-12",
+   "end": "2026-12-11",
+   "rows": 127
+  },
+  {
+   "sym": "META",
+   "name": "Meta Platforms (Facebook)",
+   "start": "2012-05-18",
+   "end": "2026-12-11",
+   "rows": 3663
+  },
+  {
+   "sym": "TSM",
+   "name": "TSMC",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "AVGO",
+   "name": "Broadcom",
+   "start": "2009-08-06",
+   "end": "2026-12-11",
+   "rows": 4365
+  },
+  {
+   "sym": "TSLA",
+   "name": "Tesla",
+   "start": "2010-06-29",
+   "end": "2026-12-11",
+   "rows": 4140
+  },
+  {
+   "sym": "LLY",
+   "name": "Eli Lilly",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "BRK-B",
+   "name": "Berkshire Hathaway",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "WMT",
+   "name": "Walmart",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "MU",
+   "name": "Micron Technology",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "JPM",
+   "name": "JPMorgan Chase",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "V",
+   "name": "Visa",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "AMD",
+   "name": "AMD",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "XOM",
+   "name": "Exxon Mobil",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "JNJ",
+   "name": "Johnson & Johnson",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "MA",
+   "name": "Mastercard",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "ABBV",
+   "name": "AbbVie",
+   "start": "2013-01-02",
+   "end": "2026-12-11",
+   "rows": 3508
+  },
+  {
+   "sym": "ASML",
+   "name": "ASML",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "COST",
+   "name": "Costco",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "CSCO",
+   "name": "Cisco",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "PLTR",
+   "name": "Palantir",
+   "start": "2020-09-30",
+   "end": "2026-12-11",
+   "rows": 1558
+  },
+  {
+   "sym": "KO",
+   "name": "Coca-Cola",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "PG",
+   "name": "Procter & Gamble",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "CVX",
+   "name": "Chevron",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "GE",
+   "name": "General Electric",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "HD",
+   "name": "Home Depot",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "MRK",
+   "name": "Merck",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "BAC",
+   "name": "Bank of America",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "UNH",
+   "name": "UnitedHealth",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "ORCL",
+   "name": "Oracle",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "INTC",
+   "name": "Intel",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "NVS",
+   "name": "Novartis",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "AZN",
+   "name": "AstraZeneca",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "PM",
+   "name": "Philip Morris International",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "RTX",
+   "name": "RTX",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "HSBC",
+   "name": "HSBC",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "IBM",
+   "name": "IBM",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "SHEL",
+   "name": "Shell",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "AMGN",
+   "name": "Amgen",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "NFLX",
+   "name": "Netflix",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "MS",
+   "name": "Morgan Stanley",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "TXN",
+   "name": "Texas Instruments",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "RY",
+   "name": "Royal Bank Of Canada",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "TMO",
+   "name": "Thermo Fisher Scientific",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "AMAT",
+   "name": "Applied Materials",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  },
+  {
+   "sym": "TM",
+   "name": "Toyota",
+   "start": "2009-06-01",
+   "end": "2026-12-11",
+   "rows": 4412
+  }
+ ],
+ "crypto_skipped": [
+  "USDT (Tether): stablecoin",
+  "USDC (USDC): stablecoin",
+  "FIGR_HELOC (Figure Heloc): stablecoin",
+  "USDS (USDS): stablecoin",
+  "USDE (Ethena USDe): stablecoin",
+  "DAI (Dai): stablecoin",
+  "XAUT (Tether Gold): stablecoin",
+  "RLUSD (Ripple USD): stablecoin",
+  "USDG (Global Dollar): stablecoin",
+  "USYC (Circle USYC): stablecoin",
+  "PYUSD (PayPal USD): stablecoin",
+  "USDY (Ondo US Dollar Yield): stablecoin",
+  "BUIDL (BlackRock USD Institutional Digital Liquidity Fund): stablecoin",
+  "USD1 (USD1): stablecoin",
+  "U (United Stables): stablecoin",
+  "PAXG (PAX Gold): stablecoin",
+  "USDF (Falcon USD): stablecoin",
+  "OUSD (Open USD): stablecoin",
+  "USDD (USDD): stablecoin",
+  "BFUSD (BFUSD): stablecoin",
+  "USDGO (USDGO): stablecoin",
+  "USTB (Invesco Short Duration US Government Securities Fund): stablecoin",
+  "SOFID (SoFiUSD): stablecoin",
+  "GHO (GHO): stablecoin",
+  "USD0 (Usual USD): stablecoin",
+  "EURC (EURC): stablecoin",
+  "TUSD (TrueUSD): stablecoin",
+  "EUTBL (Spiko EU T-Bills Money Market Fund): stablecoin",
+  "OUSG (Ondo Short-Term U.S. Government Bond Fund): stablecoin",
+  "APXUSD (apxUSD): stablecoin",
+  "FDUSD (First Digital USD): stablecoin",
+  "FRAX (Legacy Frax Dollar): stablecoin"
+ ],
+ "stocks_skipped": [
+  "2222.SR (Saudi Aramco): not US-listed",
+  "005930.KS (Samsung): not US-listed",
+  "000660.KS (SK Hynix): not US-listed",
+  "601939.SS (China Construction Bank): not US-listed",
+  "688825.SS (CXMT): not US-listed",
+  "TCEHY (Tencent): OTC ADR, not exchange-listed",
+  "601288.SS (Agricultural Bank of China): not US-listed",
+  "RO.SW (Roche): not US-listed",
+  "1398.HK (ICBC): not US-listed",
+  "601988.SS (Bank of China): not US-listed",
+  "600519.SS (Kweichow Moutai): not US-listed",
+  "OR.PA (L'Or\u00e9al): not US-listed",
+  "NESN.SW (Nestl\u00e9): not US-listed",
+  "SIE.DE (Siemens): not US-listed",
+  "0857.HK (PetroChina): not US-listed",
+  "0941.HK (China Mobile): not US-listed",
+  "MC.PA (LVMH): not US-listed"
+ ],
+ "crypto_failed": [
+  "BTW (Bitway): no matching Yahoo/Binance history",
+  "CC (Canton): no matching Yahoo/Binance history",
+  "EURSAFO (Spiko Amundi Overnight Swap Fund (EUR)): no matching Yahoo/Binance history",
+  "M (MemeCore): no matching Yahoo/Binance history",
+  "RAIN (Rain): no matching Yahoo/Binance history",
+  "VVV (Venice Token): no matching Yahoo/Binance history",
+  "MNT (Mantle): no matching Yahoo/Binance history",
+  "PI (Pi Network): no matching Yahoo/Binance history"
+ ],
+ "stocks_failed": [
+  "ANT (Anthropic): no Yahoo data"
+ ],
+ "asof_stocks": "2026-12-11",
+ "asof_crypto": "2026-12-13"
+}
