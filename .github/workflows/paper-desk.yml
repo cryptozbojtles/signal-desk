@@ -1,0 +1,70 @@
+name: Paper Desk (hourly, paper trading only)
+on:
+  schedule:
+    - cron: "17 * * * *"    # hourly at :17 UTC; the 01:17 UTC run also does the nightly research
+  workflow_dispatch:
+    inputs:
+      research:
+        description: "Force the Strategy Researcher + Validator this run"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  desk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    concurrency:
+      group: paper-desk
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Restore market-data cache
+        uses: actions/cache@v4
+        with:
+          path: paper-desk/cache
+          key: paper-data-${{ github.run_id }}
+          restore-keys: paper-data-
+      - name: Run the 7 agents (paper)
+        run: |
+          if [ "${{ inputs.research }}" = "true" ]; then python paper-desk/run.py --research; else python paper-desk/run.py; fi
+      - name: Commit state
+        run: |
+          git config user.name "paper-desk-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add paper-desk/state
+          if git diff --cached --quiet; then echo "no state change"; exit 0; fi
+          git commit -m "paper-desk: state $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs origin main && git push origin HEAD:main && exit 0
+            sleep $((i*5))
+          done
+          exit 1
+      - name: Assemble site (live Signal Desk index + desk page)
+        run: |
+          if curl -fsSL -A "Mozilla/5.0" -o live_index.html https://cryptozbojtles.github.io/signal-desk/index.html && [ $(stat -c%s live_index.html) -gt 500000 ]; then SRC=live_index.html; else echo "::warning::using committed index.html"; SRC=index.html; fi
+          python paper-desk/assemble_site.py "$SRC" site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: desk
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - uses: actions/deploy-pages@v4
+        id: deployment

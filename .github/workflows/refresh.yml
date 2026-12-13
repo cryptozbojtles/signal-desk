@@ -45,6 +45,9 @@ jobs:
             echo "::warning::Refresh failed, deploying committed index.html"; cp index.html site/index.html
           fi
           cp site/index.html site/signal-desk.html
+      - name: Add Paper Desk page (desk.html, brief.json)
+        continue-on-error: true
+        run: python paper-desk/assemble_site.py site/index.html site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

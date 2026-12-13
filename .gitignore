@@ -5,3 +5,6 @@ data/signals.json
 signal-desk.html
 site/
 __pycache__/
+paper-desk/cache/
+paper-desk/desk.html
+live_index.html
