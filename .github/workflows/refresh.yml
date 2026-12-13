@@ -45,9 +45,16 @@ jobs:
             echo "::warning::Refresh failed, deploying committed index.html"; cp index.html site/index.html
           fi
           cp site/index.html site/signal-desk.html
+      - run: cp site/index.html site/signal-index.html
+      - name: Keep this Signal Desk build for the hourly Paper Desk deploys
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: site/signal-index.html
+          key: signal-index-${{ github.run_id }}
       - name: Add Paper Desk page (desk.html, brief.json)
         continue-on-error: true
-        run: python paper-desk/assemble_site.py site/index.html site
+        run: python paper-desk/assemble_site.py site/index.html site && rm -f site/signal-index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

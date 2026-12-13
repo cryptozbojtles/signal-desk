@@ -47,10 +47,19 @@ jobs:
             sleep $((i*5))
           done
           exit 1
-      - name: Assemble site (live Signal Desk index + desk page)
+      - name: Restore latest Signal Desk build (saved by the daily refresh)
+        uses: actions/cache/restore@v4
+        with:
+          path: site/signal-index.html
+          key: signal-index-none
+          restore-keys: signal-index-
+      - name: Assemble site (latest Signal Desk index + desk page)
         run: |
-          if curl -fsSL -A "Mozilla/5.0" -o live_index.html https://cryptozbojtles.github.io/signal-desk/index.html && [ $(stat -c%s live_index.html) -gt 500000 ]; then SRC=live_index.html; else echo "::warning::using committed index.html"; SRC=index.html; fi
-          python paper-desk/assemble_site.py "$SRC" site
+          if [ -s site/signal-index.html ]; then SRC=site/signal-index.html; echo "using cached daily build"
+          elif curl -sSL -A "Mozilla/5.0" -o live_index.html -w "live index HTTP %{http_code} %{size_download}B\n" https://cryptozbojtles.github.io/signal-desk/index.html && [ "$(stat -c%s live_index.html)" -gt 500000 ]; then SRC=live_index.html; echo "using live index"
+          else echo "::warning::using committed index.html"; SRC=index.html; fi
+          cp "$SRC" /tmp/src_index.html; rm -f site/signal-index.html
+          python paper-desk/assemble_site.py /tmp/src_index.html site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
