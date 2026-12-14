@@ -1,0 +1,450 @@
+{
+ "title": "Signal Follower bot (PAPER TRADING - virtual money, not financial advice)",
+ "generated_utc": "2026-12-14T08:48:45Z",
+ "start_utc": "2026-12-14T08:48:45Z",
+ "start_equity_usd": 10000.0,
+ "equity_usd": 9991.01,
+ "pnl_usd": -8.99,
+ "pnl_pct": -0.09,
+ "cash_usd": 4000.0,
+ "invested_usd": 5991.01,
+ "max_drawdown_pct": -0.09,
+ "sleeves": {
+  "stocks": {
+   "equity_usd": 4992.51,
+   "cash_usd": -0.0,
+   "positions": 5,
+   "target_pct": 50.0,
+   "rule": "SMA200 + 6m ROC, top 5 (monthly)"
+  },
+  "crypto": {
+   "equity_usd": 4998.5,
+   "cash_usd": 4000.0,
+   "positions": 2,
+   "target_pct": 50.0,
+   "rule": "MACD 19/39/9, max 10 positions"
+  }
+ },
+ "benchmark": {
+  "name": "50% SPY / 50% BTC buy & hold",
+  "equity_usd": 9985.02,
+  "pnl_pct": -0.15,
+  "max_drawdown_pct": -0.15,
+  "spy_px": 705.2899780273438,
+  "spy_date": "2026-12-11",
+  "btc_px": 47026.88
+ },
+ "positions": [
+  {
+   "sleeve": "stocks",
+   "symbol": "AMGN",
+   "name": "Amgen",
+   "qty": 2.1140365274459474,
+   "avg_cost": 473.0287234952087,
+   "last_px": 472.32000732421875,
+   "value": 998.5017481269358,
+   "weight_pct": 9.994001600239539,
+   "unrealized_pnl": -1.4982518730644188,
+   "unrealized_pct": -0.14982518730642935,
+   "entry_utc": "2026-12-14T08:48:45Z",
+   "last_px_utc": "2026-12-11"
+  },
+  {
+   "sleeve": "stocks",
+   "symbol": "PLTR",
+   "name": "Palantir",
+   "qty": 5.552475882556018,
+   "avg_cost": 180.09983674880218,
+   "last_px": 179.8300018310547,
+   "value": 998.5017481269357,
+   "weight_pct": 9.994001600239537,
+   "unrealized_pnl": -1.4982518730644188,
+   "unrealized_pct": -0.14982518730644045,
+   "entry_utc": "2026-12-14T08:48:45Z",
+   "last_px_utc": "2026-12-11"
+  },
+  {
+   "sleeve": "stocks",
+   "symbol": "MA",
+   "name": "Mastercard",
+   "qty": 1.5098388434276773,
+   "avg_cost": 662.3223427804871,
+   "last_px": 661.3300170898438,
+   "value": 998.5017481269357,
+   "weight_pct": 9.994001600239537,
+   "unrealized_pnl": -1.4982518730646461,
+   "unrealized_pct": -0.14982518730646266,
+   "entry_utc": "2026-12-14T08:48:45Z",
+   "last_px_utc": "2026-12-11"
+  },
+  {
+   "sleeve": "stocks",
+   "symbol": "TMO",
+   "name": "Thermo Fisher Scientific",
+   "qty": 1.4873264041828103,
+   "avg_cost": 672.3473725657655,
+   "last_px": 671.3400268554688,
+   "value": 998.5017481269356,
+   "weight_pct": 9.994001600239535,
+   "unrealized_pnl": -1.4982518730646461,
+   "unrealized_pct": -0.14982518730646266,
+   "entry_utc": "2026-12-14T08:48:45Z",
+   "last_px_utc": "2026-12-11"
+  },
+  {
+   "sleeve": "stocks",
+   "symbol": "V",
+   "name": "Visa",
+   "qty": 2.325341784629006,
+   "avg_cost": 430.04430858732604,
+   "last_px": 429.3999938964844,
+   "value": 998.5017481269354,
+   "weight_pct": 9.994001600239532,
+   "unrealized_pnl": -1.4982518730644188,
+   "unrealized_pct": -0.14982518730644045,
+   "entry_utc": "2026-12-14T08:48:45Z",
+   "last_px_utc": "2026-12-11"
+  },
+  {
+   "sleeve": "crypto",
+   "symbol": "ALGO",
+   "name": "Algorand",
+   "qty": 5260.810053355825,
+   "avg_cost": 0.09504239745,
+   "last_px": 0.0949,
+   "value": 499.25087406346785,
+   "weight_pct": 4.9970008001197685,
+   "unrealized_pnl": -0.7491259365322094,
+   "unrealized_pct": -0.14982518730644045,
+   "entry_utc": "2026-12-14T08:48:45Z",
+   "last_px_utc": "2026-12-14T08:48:45Z"
+  },
+  {
+   "sleeve": "crypto",
+   "symbol": "LEO",
+   "name": "LEO Token",
+   "qty": 52.274485756964935,
+   "avg_cost": 9.5648956227825,
+   "last_px": 9.550565,
+   "value": 499.25087406346785,
+   "weight_pct": 4.9970008001197685,
+   "unrealized_pnl": -0.7491259365321525,
+   "unrealized_pct": -0.14982518730642935,
+   "entry_utc": "2026-12-14T08:48:45Z",
+   "last_px_utc": "2026-12-14T08:48:45Z"
+  }
+ ],
+ "open_positions": 7,
+ "trades_total": 7,
+ "trades_last_12h": 7,
+ "trades_last_12h_list": [
+  {
+   "time_utc": "2026-12-14T08:48:45Z",
+   "symbol": "TMO",
+   "side": "BUY",
+   "value": 999.0,
+   "reason": "BUY TMO: entered top 5 by 6-month momentum (+43.3%, rank #1 of 49 ranked), above SMA200. Initial portfolio built from the latest closing signals (2026-12-11)"
+  },
+  {
+   "time_utc": "2026-12-14T08:48:45Z",
+   "symbol": "PLTR",
+   "side": "BUY",
+   "value": 999.0,
+   "reason": "BUY PLTR: entered top 5 by 6-month momentum (+40.5%, rank #2 of 49 ranked), above SMA200. Initial portfolio built from the latest closing signals (2026-12-11)"
+  },
+  {
+   "time_utc": "2026-12-14T08:48:45Z",
+   "symbol": "MA",
+   "side": "BUY",
+   "value": 999.0,
+   "reason": "BUY MA: entered top 5 by 6-month momentum (+35.4%, rank #3 of 49 ranked), above SMA200. Initial portfolio built from the latest closing signals (2026-12-11)"
+  },
+  {
+   "time_utc": "2026-12-14T08:48:45Z",
+   "symbol": "AMGN",
+   "side": "BUY",
+   "value": 999.0,
+   "reason": "BUY AMGN: entered top 5 by 6-month momentum (+34.5%, rank #4 of 49 ranked), above SMA200. Initial portfolio built from the latest closing signals (2026-12-11)"
+  },
+  {
+   "time_utc": "2026-12-14T08:48:45Z",
+   "symbol": "V",
+   "side": "BUY",
+   "value": 999.0,
+   "reason": "BUY V: entered top 5 by 6-month momentum (+33.7%, rank #5 of 49 ranked), above SMA200. Initial portfolio built from the latest closing signals (2026-12-11)"
+  },
+  {
+   "time_utc": "2026-12-14T08:48:45Z",
+   "symbol": "ALGO",
+   "side": "BUY",
+   "value": 499.5,
+   "reason": "BUY ALGO: MACD 19/39/9 is on (MACD above its signal line and above zero), 6-month momentum +12.6%; slot 1/10 of the crypto sleeve. Initial portfolio built from today's signals (daily bar 2026-12-13)"
+  },
+  {
+   "time_utc": "2026-12-14T08:48:45Z",
+   "symbol": "LEO",
+   "side": "BUY",
+   "value": 499.5,
+   "reason": "BUY LEO: MACD 19/39/9 is on (MACD above its signal line and above zero), 6-month momentum +0.4%; slot 1/10 of the crypto sleeve. Initial portfolio built from today's signals (daily bar 2026-12-13)"
+  }
+ ],
+ "recent_trades": [
+  {
+   "time_utc": "2026-12-14T08:48:45Z",
+   "sleeve": "crypto",
+   "symbol": "LEO",
+   "name": "LEO Token",
+   "side": "BUY",
+   "qty": "52.274485756964935",
+   "price": "9.5553402825",
+   "ref_price": "9.550565",
+   "value": "499.50049950049953",
+   "fee": "0.4995004995004995",
+   "slippage_cost": "0.2496254370316776",
+   "realized_pnl": "",
+   "reason": "BUY LEO: MACD 19/39/9 is on (MACD above its signal line and above zero), 6-month momentum +0.4%; slot 1/10 of the crypto sleeve. Initial portfolio built from today's signals (daily bar 2026-12-13)"
+  },
+  {
+   "time_utc": "2026-12-14T08:48:45Z",
+   "sleeve": "crypto",
+   "symbol": "ALGO",
+   "name": "Algorand",
+   "side": "BUY",
+   "qty": "5260.810053355825",
+   "price": "0.09494744999999999",
+   "ref_price": "0.0949",
+   "value": "499.50049950049953",
+   "fee": "0.4995004995004995",
+   "slippage_cost": "0.24962543703168422",
+   "realized_pnl": "",
+   "reason": "BUY ALGO: MACD 19/39/9 is on (MACD above its signal line and above zero), 6-month momentum +12.6%; slot 1/10 of the crypto sleeve. Initial portfolio built from today's signals (daily bar 2026-12-13)"
+  },
+  {
+   "time_utc": "2026-12-14T08:48:45Z",
+   "sleeve": "stocks",
+   "symbol": "V",
+   "name": "Visa",
+   "side": "BUY",
+   "qty": "2.325341784629006",
+   "price": "429.6146938934326",
+   "ref_price": "429.3999938964844",
+   "value": "999.0009990009987",
+   "fee": "0.9990009990009987",
+   "slippage_cost": "0.49925087406346447",
+   "realized_pnl": "",
+   "reason": "BUY V: entered top 5 by 6-month momentum (+33.7%, rank #5 of 49 ranked), above SMA200. Initial portfolio built from the latest closing signals (2026-12-11)"
+  },
+  {
+   "time_utc": "2026-12-14T08:48:45Z",
+   "sleeve": "stocks",
+   "symbol": "AMGN",
+   "name": "Amgen",
+   "side": "BUY",
+   "qty": "2.1140365274459474",
+   "price": "472.5561673278808",
+   "ref_price": "472.32000732421875",
+   "value": "999.0009990009992",
+   "fee": "0.9990009990009991",
+   "slippage_cost": "0.49925087406337276",
+   "realized_pnl": "",
+   "reason": "BUY AMGN: entered top 5 by 6-month momentum (+34.5%, rank #4 of 49 ranked), above SMA200. Initial portfolio built from the latest closing signals (2026-12-11)"
+  },
+  {
+   "time_utc": "2026-12-14T08:48:45Z",
+   "sleeve": "stocks",
+   "symbol": "MA",
+   "name": "Mastercard",
+   "side": "BUY",
+   "qty": "1.5098388434276773",
+   "price": "661.6606820983886",
+   "ref_price": "661.3300170898438",
+   "value": "999.0009990009992",
+   "fee": "0.9990009990009991",
+   "slippage_cost": "0.4992508740634102",
+   "realized_pnl": "",
+   "reason": "BUY MA: entered top 5 by 6-month momentum (+35.4%, rank #3 of 49 ranked), above SMA200. Initial portfolio built from the latest closing signals (2026-12-11)"
+  },
+  {
+   "time_utc": "2026-12-14T08:48:45Z",
+   "sleeve": "stocks",
+   "symbol": "PLTR",
+   "name": "Palantir",
+   "side": "BUY",
+   "qty": "5.552475882556018",
+   "price": "179.9199168319702",
+   "ref_price": "179.8300018310547",
+   "value": "999.0009990009991",
+   "fee": "0.999000999000999",
+   "slippage_cost": "0.4992508740633757",
+   "realized_pnl": "",
+   "reason": "BUY PLTR: entered top 5 by 6-month momentum (+40.5%, rank #2 of 49 ranked), above SMA200. Initial portfolio built from the latest closing signals (2026-12-11)"
+  },
+  {
+   "time_utc": "2026-12-14T08:48:45Z",
+   "sleeve": "stocks",
+   "symbol": "TMO",
+   "name": "Thermo Fisher Scientific",
+   "side": "BUY",
+   "qty": "1.4873264041828103",
+   "price": "671.6756968688965",
+   "ref_price": "671.3400268554688",
+   "value": "999.0009990009991",
+   "fee": "0.999000999000999",
+   "slippage_cost": "0.49925087406344076",
+   "realized_pnl": "",
+   "reason": "BUY TMO: entered top 5 by 6-month momentum (+43.3%, rank #1 of 49 ranked), above SMA200. Initial portfolio built from the latest closing signals (2026-12-11)"
+  }
+ ],
+ "next": {
+  "stocks_rebalance_expected": "2027-01-04",
+  "text": "Stocks: next monthly rebalance on the first US market day of January 2027 (expected Mon 04 Jan 2027), using the month-end closes; between rebalances the stock slots are held. Crypto: re-checks MACD 19/39/9 on every run (hourly); signals flip when a new UTC daily bar closes (00:00 UTC = 01:00 Warsaw), and the crypto sleeve is re-equalised once a month (first run of the month). Right now 2 of 37 scanned coins have MACD on, so 2 crypto slot(s) of 10 are filled."
+ },
+ "watch_stocks": {
+  "asof": "2026-12-11",
+  "top": [
+   {
+    "sym": "TMO",
+    "roc": 0.4329229786157196,
+    "above": true,
+    "asof": "2026-12-11",
+    "close": 671.3400268554688,
+    "sma200": 569.8885781860351,
+    "rank": 1
+   },
+   {
+    "sym": "PLTR",
+    "roc": 0.4050316808541774,
+    "above": true,
+    "asof": "2026-12-11",
+    "close": 179.8300018310547,
+    "sma200": 156.85397441864015,
+    "rank": 2
+   },
+   {
+    "sym": "MA",
+    "roc": 0.3540201795316251,
+    "above": true,
+    "asof": "2026-12-11",
+    "close": 661.3300170898438,
+    "sma200": 553.0597508239746,
+    "rank": 3
+   },
+   {
+    "sym": "AMGN",
+    "roc": 0.34522583775325044,
+    "above": true,
+    "asof": "2026-12-11",
+    "close": 472.32000732421875,
+    "sma200": 386.29138748168947,
+    "rank": 4
+   },
+   {
+    "sym": "V",
+    "roc": 0.3368714789209126,
+    "above": true,
+    "asof": "2026-12-11",
+    "close": 429.3999938964844,
+    "sma200": 355.69876068115235,
+    "rank": 5
+   },
+   {
+    "sym": "ABBV",
+    "roc": 0.2938475602155155,
+    "above": true,
+    "asof": "2026-12-11",
+    "close": 290.7799987792969,
+    "sma200": 244.79245368957518,
+    "rank": 6
+   },
+   {
+    "sym": "LLY",
+    "roc": 0.21668223503003836,
+    "above": true,
+    "asof": "2026-12-11",
+    "close": 1374.8599853515625,
+    "sma200": 1140.8575283813477,
+    "rank": 7
+   },
+   {
+    "sym": "META",
+    "roc": 0.21436399435422238,
+    "above": true,
+    "asof": "2026-12-11",
+    "close": 687.3400268554688,
+    "sma200": 626.8519674682617,
+    "rank": 8
+   },
+   {
+    "sym": "TM",
+    "roc": 0.1971420754203712,
+    "above": true,
+    "asof": "2026-12-11",
+    "close": 209.44000244140625,
+    "sma200": 195.25949966430665,
+    "rank": 9
+   },
+   {
+    "sym": "MRK",
+    "roc": 0.18436107264879076,
+    "above": true,
+    "asof": "2026-12-11",
+    "close": 139.1699981689453,
+    "sma200": 129.79407417297364,
+    "rank": 10
+   }
+  ],
+  "selected": [
+   "TMO",
+   "PLTR",
+   "MA",
+   "AMGN",
+   "V"
+  ],
+  "qualifying": 25,
+  "ranked": 49
+ },
+ "watch_crypto": {
+  "asof": "2026-12-13",
+  "on": [
+   {
+    "sym": "ALGO",
+    "roc": 0.12590799031476996
+   },
+   {
+    "sym": "LEO",
+    "roc": 0.003783380453524998
+   }
+  ],
+  "selected": [
+   "ALGO",
+   "LEO"
+  ],
+  "scanned": 37,
+  "on_count": 2
+ },
+ "split": {
+  "stocks": 0.5,
+  "crypto": 0.5
+ },
+ "params": {
+  "fee": 0.001,
+  "slippage": 0.0005,
+  "stock_k": 5,
+  "crypto_cap": 10,
+  "macd": [
+   19,
+   39,
+   9
+  ],
+  "roc_days": 126,
+  "min_history_years": 3
+ },
+ "stocks_asof": "2026-12-11",
+ "universe_counts": {
+  "stocks": 49,
+  "crypto": 37
+ },
+ "issues": [],
+ "paused_by_kill_switch": false,
+ "disclaimer": "PAPER TRADING ONLY. Virtual money, no exchange keys, no real orders. Not financial advice."
+}

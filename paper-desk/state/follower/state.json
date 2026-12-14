@@ -1,0 +1,325 @@
+{
+ "version": 1,
+ "start_utc": "2026-12-14T08:48:45Z",
+ "start_equity": 10000.0,
+ "split": {
+  "stocks": 0.5,
+  "crypto": 0.5
+ },
+ "params": {
+  "fee": 0.001,
+  "slippage": 0.0005,
+  "stock_k": 5,
+  "crypto_cap": 10,
+  "macd": [
+   19,
+   39,
+   9
+  ],
+  "roc_days": 126,
+  "min_history_years": 3
+ },
+ "universe": {
+  "stocks": [
+   "AAPL",
+   "MSFT",
+   "GOOG",
+   "NVDA",
+   "AMZN",
+   "META",
+   "TSM",
+   "AVGO",
+   "TSLA",
+   "LLY",
+   "BRK-B",
+   "WMT",
+   "MU",
+   "JPM",
+   "V",
+   "AMD",
+   "XOM",
+   "JNJ",
+   "MA",
+   "ABBV",
+   "ASML",
+   "COST",
+   "CSCO",
+   "PLTR",
+   "KO",
+   "PG",
+   "CVX",
+   "GE",
+   "HD",
+   "MRK",
+   "BAC",
+   "UNH",
+   "ORCL",
+   "INTC",
+   "NVS",
+   "AZN",
+   "PM",
+   "RTX",
+   "HSBC",
+   "IBM",
+   "SHEL",
+   "AMGN",
+   "NFLX",
+   "MS",
+   "TXN",
+   "RY",
+   "TMO",
+   "AMAT",
+   "TM"
+  ],
+  "crypto": [
+   "BTC",
+   "ETH",
+   "BNB",
+   "XRP",
+   "SOL",
+   "TRX",
+   "ZEC",
+   "LEO",
+   "DOGE",
+   "XMR",
+   "WBT",
+   "LINK",
+   "ADA",
+   "XLM",
+   "BCH",
+   "NEAR",
+   "LTC",
+   "AVAX",
+   "SUI",
+   "UNI",
+   "HBAR",
+   "SHIB",
+   "OKB",
+   "QNT",
+   "CRO",
+   "PEPE",
+   "AAVE",
+   "JST",
+   "DOT",
+   "BGB",
+   "ALGO",
+   "ICP",
+   "ETC",
+   "WLD",
+   "GT",
+   "ARB",
+   "KAS"
+  ],
+  "universe_asof_stocks": "2026-12-11",
+  "universe_asof_crypto": "2026-12-13"
+ },
+ "stocks_asof": "2026-12-11",
+ "sleeves": {
+  "stocks": {
+   "cash": -2.2737367544323206e-13,
+   "positions": {
+    "TMO": {
+     "qty": 1.4873264041828103,
+     "avg_cost": 672.3473725657655,
+     "entry_utc": "2026-12-14T08:48:45Z",
+     "name": "Thermo Fisher Scientific",
+     "last_px": 671.3400268554688,
+     "last_px_utc": "2026-12-11"
+    },
+    "PLTR": {
+     "qty": 5.552475882556018,
+     "avg_cost": 180.09983674880218,
+     "entry_utc": "2026-12-14T08:48:45Z",
+     "name": "Palantir",
+     "last_px": 179.8300018310547,
+     "last_px_utc": "2026-12-11"
+    },
+    "MA": {
+     "qty": 1.5098388434276773,
+     "avg_cost": 662.3223427804871,
+     "entry_utc": "2026-12-14T08:48:45Z",
+     "name": "Mastercard",
+     "last_px": 661.3300170898438,
+     "last_px_utc": "2026-12-11"
+    },
+    "AMGN": {
+     "qty": 2.1140365274459474,
+     "avg_cost": 473.0287234952087,
+     "entry_utc": "2026-12-14T08:48:45Z",
+     "name": "Amgen",
+     "last_px": 472.32000732421875,
+     "last_px_utc": "2026-12-11"
+    },
+    "V": {
+     "qty": 2.325341784629006,
+     "avg_cost": 430.04430858732604,
+     "entry_utc": "2026-12-14T08:48:45Z",
+     "name": "Visa",
+     "last_px": 429.3999938964844,
+     "last_px_utc": "2026-12-11"
+    }
+   },
+   "last_rebalance_month": "2026-12",
+   "last_signal_asof": "2026-12-11"
+  },
+  "crypto": {
+   "cash": 4000.0,
+   "positions": {
+    "ALGO": {
+     "qty": 5260.810053355825,
+     "avg_cost": 0.09504239745,
+     "entry_utc": "2026-12-14T08:48:45Z",
+     "name": "Algorand",
+     "last_px": 0.0949,
+     "last_px_utc": "2026-12-14T08:48:45Z"
+    },
+    "LEO": {
+     "qty": 52.274485756964935,
+     "avg_cost": 9.5648956227825,
+     "entry_utc": "2026-12-14T08:48:45Z",
+     "name": "LEO Token",
+     "last_px": 9.550565,
+     "last_px_utc": "2026-12-14T08:48:45Z"
+    }
+   },
+   "last_rebalance_month": "2026-12"
+  }
+ },
+ "bench": {
+  "spy_qty": 7.078661112693596,
+  "btc_qty": 0.10616287409742425,
+  "spy_entry": 705.6426230163573,
+  "btc_entry": 47050.39343999999,
+  "spy_px": 705.2899780273438,
+  "btc_px": 47026.88,
+  "spy_date": "2026-12-11",
+  "note": "50/50 SPY/BTC buy-and-hold from the same start, same 0.1% fee + 5 bp slippage at entry"
+ },
+ "issues": [],
+ "watch_stocks": {
+  "asof": "2026-12-11",
+  "top": [
+   {
+    "sym": "TMO",
+    "roc": 0.4329229786157196,
+    "above": true,
+    "asof": "2026-12-11",
+    "close": 671.3400268554688,
+    "sma200": 569.8885781860351,
+    "rank": 1
+   },
+   {
+    "sym": "PLTR",
+    "roc": 0.4050316808541774,
+    "above": true,
+    "asof": "2026-12-11",
+    "close": 179.8300018310547,
+    "sma200": 156.85397441864015,
+    "rank": 2
+   },
+   {
+    "sym": "MA",
+    "roc": 0.3540201795316251,
+    "above": true,
+    "asof": "2026-12-11",
+    "close": 661.3300170898438,
+    "sma200": 553.0597508239746,
+    "rank": 3
+   },
+   {
+    "sym": "AMGN",
+    "roc": 0.34522583775325044,
+    "above": true,
+    "asof": "2026-12-11",
+    "close": 472.32000732421875,
+    "sma200": 386.29138748168947,
+    "rank": 4
+   },
+   {
+    "sym": "V",
+    "roc": 0.3368714789209126,
+    "above": true,
+    "asof": "2026-12-11",
+    "close": 429.3999938964844,
+    "sma200": 355.69876068115235,
+    "rank": 5
+   },
+   {
+    "sym": "ABBV",
+    "roc": 0.2938475602155155,
+    "above": true,
+    "asof": "2026-12-11",
+    "close": 290.7799987792969,
+    "sma200": 244.79245368957518,
+    "rank": 6
+   },
+   {
+    "sym": "LLY",
+    "roc": 0.21668223503003836,
+    "above": true,
+    "asof": "2026-12-11",
+    "close": 1374.8599853515625,
+    "sma200": 1140.8575283813477,
+    "rank": 7
+   },
+   {
+    "sym": "META",
+    "roc": 0.21436399435422238,
+    "above": true,
+    "asof": "2026-12-11",
+    "close": 687.3400268554688,
+    "sma200": 626.8519674682617,
+    "rank": 8
+   },
+   {
+    "sym": "TM",
+    "roc": 0.1971420754203712,
+    "above": true,
+    "asof": "2026-12-11",
+    "close": 209.44000244140625,
+    "sma200": 195.25949966430665,
+    "rank": 9
+   },
+   {
+    "sym": "MRK",
+    "roc": 0.18436107264879076,
+    "above": true,
+    "asof": "2026-12-11",
+    "close": 139.1699981689453,
+    "sma200": 129.79407417297364,
+    "rank": 10
+   }
+  ],
+  "selected": [
+   "TMO",
+   "PLTR",
+   "MA",
+   "AMGN",
+   "V"
+  ],
+  "qualifying": 25,
+  "ranked": 49
+ },
+ "watch_crypto": {
+  "asof": "2026-12-13",
+  "on": [
+   {
+    "sym": "ALGO",
+    "roc": 0.12590799031476996
+   },
+   {
+    "sym": "LEO",
+    "roc": 0.003783380453524998
+   }
+  ],
+  "selected": [
+   "ALGO",
+   "LEO"
+  ],
+  "scanned": 37,
+  "on_count": 2
+ },
+ "last_run_utc": "2026-12-14T08:48:45Z",
+ "kill_pause": false,
+ "runtime_s": 33.4
+}
