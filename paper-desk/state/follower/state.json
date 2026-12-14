@@ -170,16 +170,16 @@
      "avg_cost": 0.09504239745,
      "entry_utc": "2026-12-14T08:48:45Z",
      "name": "Algorand",
-     "last_px": 0.0933,
-     "last_px_utc": "2026-12-14T19:11:24Z"
+     "last_px": 0.0943,
+     "last_px_utc": "2026-12-14T20:09:47Z"
     },
     "LEO": {
      "qty": 52.274485756964935,
      "avg_cost": 9.5648956227825,
      "entry_utc": "2026-12-14T08:48:45Z",
      "name": "LEO Token",
-     "last_px": 9.571249,
-     "last_px_utc": "2026-12-14T19:11:24Z"
+     "last_px": 9.578695,
+     "last_px_utc": "2026-12-14T20:09:47Z"
     }
    },
    "last_rebalance_month": "2026-12"
@@ -191,7 +191,7 @@
   "spy_entry": 705.6426230163573,
   "btc_entry": 47050.39343999999,
   "spy_px": 705.2899780273438,
-  "btc_px": 46685.26,
+  "btc_px": 46666.67,
   "spy_date": "2026-12-11",
   "note": "50/50 SPY/BTC buy-and-hold from the same start, same 0.1% fee + 5 bp slippage at entry"
  },
@@ -319,7 +319,7 @@
   "scanned": 37,
   "on_count": 2
  },
- "last_run_utc": "2026-12-14T19:11:24Z",
+ "last_run_utc": "2026-12-14T20:09:47Z",
  "kill_pause": false,
- "runtime_s": 5.7
+ "runtime_s": 6.1
 }
