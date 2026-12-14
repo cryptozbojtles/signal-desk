@@ -95,5 +95,13 @@ $("rt").innerHTML='<div class="st" style="margin-bottom:4px">Last '+RU.length+' 
 })();
 </script></body></html>"""
 out=sys.argv[1] if len(sys.argv)>1 else os.path.join(H,"desk.html")
-open(out,"w",encoding="utf-8").write(html.replace("/*__DATA__*/null",json.dumps(D,separators=(",",":")).replace("</","<\\/")))
+html=html.replace("/*__DATA__*/null",json.dumps(D,separators=(",",":")).replace("</","<\\/"))
+try:  # Ask widget section (explainer + Ask Crypto form). Data: ASK_DATA_JSON from assemble_site.py, else the committed index.html
+    sys.path.insert(0,os.path.join(H,"..","ask")); from ask_inject import build_ask_data, inject
+    p=os.environ.get("ASK_DATA_JSON")
+    if p and os.path.exists(p): ask=json.load(open(p))
+    else: ask=build_ask_data(open(os.path.join(H,"..","index.html"),encoding="utf-8").read(),ST)
+    html=inject(html,ask,"desk")
+except Exception as ex: print("WARNING: ask widget not injected on desk page:",ex)
+open(out,"w",encoding="utf-8").write(html)
 print("wrote",out,os.path.getsize(out),"bytes")

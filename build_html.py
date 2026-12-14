@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Step 3: current signals, agent log, chart data -> signal-desk.html (single offline file)."""
-import json, os, numpy as np, pandas as pd, datetime as dt
+import json, os, sys, numpy as np, pandas as pd, datetime as dt
 HERE=os.path.dirname(os.path.abspath(__file__)); D=os.path.join(HERE,"data")
 U=json.load(open(os.path.join(D,"universe.json"))); BT=json.load(open(os.path.join(D,"backtest.json")))
 def sig(x,n=5):
@@ -91,6 +91,10 @@ if R:
 html=open(os.path.join(HERE,"template.html"),encoding="utf-8").read()
 payload=dict(bt=BT,assets=assets,log=log[:400],clusters=clusters,universe=dict(crypto_skipped=U["crypto_skipped"][:40],crypto_failed=U["crypto_failed"],stocks_skipped=U["stocks_skipped"][:40],stocks_failed=U["stocks_failed"]))
 out=html.replace("/*__DATA__*/null",json.dumps(payload,separators=(",",":"),default=float).replace("</","<\\/"))
+try:  # Ask widget (instant explainer + Ask Crypto form); also re-injected by paper-desk/assemble_site.py
+    sys.path.insert(0,os.path.join(HERE,"ask")); from ask_inject import build_ask_data, inject
+    out=inject(out,build_ask_data(out,os.path.join(HERE,"paper-desk","state")),"main")
+except Exception as ex: print("WARNING: ask widget not injected:",ex)
 open(os.path.join(HERE,"signal-desk.html"),"w",encoding="utf-8").write(out)
 json.dump({k:payload[k] for k in ["log","clusters"]}|{"signals":[{"sym":a["sym"],"cls":a["cls"],**a["cur"]} for a in assets]},open(os.path.join(D,"signals.json"),"w"),default=float,indent=0)
 print("html MB",round(len(out)/1e6,2))
