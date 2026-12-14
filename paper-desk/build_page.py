@@ -32,7 +32,7 @@ a{color:var(--bl)}
 <div class="right"><a href="index.html">&larr; Signal Desk</a><a href="brief.json">brief.json</a><span class="mono" id="asof"></span></div></nav>
 <div class="wrap">
 <div class="pan" id="runpanel"><h3>Last run / run history</h3><div id="lr"></div><div class="tw" id="rt" style="max-height:320px"></div>
-<div class="st" style="margin-top:6px">Scheduled: hourly at :17 UTC (:17 Warsaw too). Runs marked Manual were started by hand (workflow_dispatch). Staleness is measured from the end of the last run and updates live in your browser. Paper trading only, not financial advice.</div></div>
+<div class="st" style="margin-top:6px">Scheduled: hourly at :23 UTC (:23 Warsaw too). Runs marked Manual were started by hand (workflow_dispatch). Staleness is measured from the end of the last run and updates live in your browser. Paper trading only, not financial advice.</div></div>
 <div class="pan"><h3>Agent status board</h3><div class="ag" id="ag"></div></div>
 <div class="g2"><div class="pan"><h3>Paper equity (virtual 10,000 USD start)</h3><div class="kp" id="kp"></div><canvas id="cv" style="height:260px"></canvas><div class="st" id="eqn"></div></div>
 <div class="pan"><h3>Risk Officer gauges</h3><div id="risk"></div></div></div>
@@ -74,7 +74,7 @@ function P(n){return (n<10?"0":"")+n}
 function dt(iso,tz){if(!iso)return "–";var d=new Date(iso);if(isNaN(d))return e(iso);return new Intl.DateTimeFormat("en-GB",{timeZone:tz,year:"numeric",month:"short",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(d)}
 function hm(iso,tz){if(!iso)return "–";return new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(iso))}
 function ago(ms){var s=Math.max(0,Math.round(ms/1000));if(s<60)return s+" s ago";var m=Math.floor(s/60);if(m<60)return m+" min ago";var h=Math.floor(m/60);if(h<48)return h+" h "+(m%60)+" min ago";return Math.floor(h/24)+" d ago"}
-function nextSlot(){var n=new Date(),t=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),n.getUTCHours(),17,0));if(t<=n)t=new Date(t.getTime()+3600000);return t.toISOString()}
+function nextSlot(){var n=new Date(),t=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),n.getUTCHours(),23,0));if(t<=n)t=new Date(t.getTime()+3600000);return t.toISOString()}
 function okBadge(o){o=String(o==null?"–":o);return '<span class="badge '+(o==="ok"?"bg-g":o.indexOf("ok")===0?"bg-a":"bg-r")+'">'+e(o)+"</span>"}
 function render(){
  if(!L){$("lr").innerHTML='<div class="st">No run history recorded yet. It appears after the next Paper Desk run.</div>';$("rt").innerHTML="";return}

@@ -1,7 +1,7 @@
 name: Refresh Signal Desk
 on:
   schedule:
-    - cron: "30 5 * * *"   # 05:30 UTC = 06:30 Warsaw (winter) / 07:30 (summer)
+    - cron: "35 5 * * *"   # 05:35 UTC = 06:35 Warsaw (winter) / 07:35 (summer)
   workflow_dispatch:
 permissions:
   contents: read

@@ -68,9 +68,9 @@ def _desk_main():
 RUNS_KEEP=48; BRIEF_RUNS=10
 def _iso(ts): return pd.Timestamp(ts).tz_convert("UTC").strftime("%Y-%m-%dT%H:%M:%SZ")
 def next_scheduled_utc(now=None):
-    """Next hourly :17 UTC slot strictly after now (matches cron '17 * * * *')."""
+    """Next hourly :23 UTC slot strictly after now (matches cron '23 * * * *')."""
     now=pd.Timestamp.now("UTC") if now is None else pd.Timestamp(now)
-    t=now.floor("h")+pd.Timedelta(minutes=17)
+    t=now.floor("h")+pd.Timedelta(minutes=23)
     if t<=now: t+=pd.Timedelta(hours=1)
     return t
 def _trigger():
@@ -94,8 +94,8 @@ def _annotate_brief(runs):
     if not isinstance(b,dict): return
     last=runs[-1] if runs else None
     b["last_run"]=dict(last or {}, next_expected_scheduled_utc=_iso(next_scheduled_utc()),
-                       next_expected_note="next hourly :17 UTC slot; GitHub scheduled runs can be delayed, and if the schedule is not firing this time will pass without a run",
-                       schedule="hourly at :17 UTC (.github/workflows/paper-desk.yml), plus manual workflow_dispatch runs")
+                       next_expected_note="next hourly :23 UTC slot; GitHub scheduled runs can be delayed, and if the schedule is not firing this time will pass without a run",
+                       schedule="hourly at :23 UTC (.github/workflows/paper-desk.yml), plus manual workflow_dispatch runs")
     b["runs"]=list(reversed(runs[-BRIEF_RUNS:]))  # newest first
     A.save("brief.json",b)
 def main():

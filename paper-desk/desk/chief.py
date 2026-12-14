@@ -38,6 +38,6 @@ def write_brief(status,prices,fills):
                 daily_halt=rk.get("daily_halt"),approved_gross=rk.get("approved_gross"),max_gross=C.RISK["max_gross"],flags=rk.get("flags",[]),vetoes=rk.get("vetoes",[])),
       kill_switch=dict(on=bool(rk.get("kill",False)),file="paper-desk/state/kill.json",how='set {"kill": true} to flatten and stop; {"kill": false} to resume (takes effect next hourly run)'),
       agents=status.get("agents",{}), data=status.get("data",{}),
-      schedule=dict(desk_runs="hourly at :17 UTC",researcher="nightly 01:17 UTC (02:17 Warsaw winter)",signal_desk_refresh="05:30 UTC daily"),
+      schedule=dict(desk_runs="hourly at :23 UTC",researcher="nightly 01:23 UTC (02:23 Warsaw winter)",signal_desk_refresh="05:35 UTC daily"),
       disclaimer="PAPER TRADING ONLY. No exchange keys, no orders, no real money. Not financial advice.")
     save("brief.json",clean(b))
