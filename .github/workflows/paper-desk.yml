@@ -33,6 +33,12 @@ jobs:
           key: paper-data-${{ github.run_id }}
           restore-keys: paper-data-
       - name: Run the 7 agents (paper)
+        env:   # run metadata recorded in paper-desk/state/runs.json and brief.json (last_run / runs)
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_NUMBER: ${{ github.run_number }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_SERVER_URL: ${{ github.server_url }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           if [ "${{ inputs.research }}" = "true" ]; then python paper-desk/run.py --research; else python paper-desk/run.py; fi
       - name: Commit state

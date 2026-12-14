@@ -20,12 +20,19 @@ html=r"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="
 .g2{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}@media(max-width:1000px){.g2{grid-template-columns:1fr}}
 .gauge{margin:6px 0}.gauge .bar{height:8px;background:var(--p2);border-radius:5px;overflow:hidden}.gauge .bar i{display:block;height:100%}
 td{padding:4px 6px;border-bottom:1px solid var(--ln);text-align:right;font-family:var(--mono)}td:first-child,th:first-child{text-align:left}
+.lr{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:4px 0 10px}
+.lr .v{font-size:15px}.lr .x{color:var(--mu);font:11.5px var(--mono);margin-top:2px}
+.badge{display:inline-block;padding:2px 9px;border-radius:6px;font:700 12px var(--mono)}
+.bg-g{background:#19e68c22;color:var(--g);border:1px solid #19e68c66}.bg-a{background:#ff9f1c22;color:var(--or);border:1px solid #ff9f1c66}.bg-r{background:#ff3d7122;color:var(--r);border:1px solid #ff3d7166}.bg-n{background:#ffffff11;color:var(--mu);border:1px solid var(--ln)}
+#runpanel{border-left:4px solid var(--pu)}
 a{color:var(--bl)}
 </style></head><body>
 <div class="banner">PAPER TRADING &ndash; simulated money only &bull; no exchange keys, no orders &bull; not financial advice</div>
 <nav><div class="logo">&#9881; Paper Desk <span class="m" style="font-weight:400;font-size:12px">7-agent simulated trading desk</span></div>
 <div class="right"><a href="index.html">&larr; Signal Desk</a><a href="brief.json">brief.json</a><span class="mono" id="asof"></span></div></nav>
 <div class="wrap">
+<div class="pan" id="runpanel"><h3>Last run / run history</h3><div id="lr"></div><div class="tw" id="rt" style="max-height:320px"></div>
+<div class="st" style="margin-top:6px">Scheduled: hourly at :17 UTC (:17 Warsaw too). Runs marked Manual were started by hand (workflow_dispatch). Staleness is measured from the end of the last run and updates live in your browser. Paper trading only, not financial advice.</div></div>
 <div class="pan"><h3>Agent status board</h3><div class="ag" id="ag"></div></div>
 <div class="g2"><div class="pan"><h3>Paper equity (virtual 10,000 USD start)</h3><div class="kp" id="kp"></div><canvas id="cv" style="height:260px"></canvas><div class="st" id="eqn"></div></div>
 <div class="pan"><h3>Risk Officer gauges</h3><div id="risk"></div></div></div>
@@ -61,6 +68,31 @@ var Rs=D.research||{};$("rsn").textContent="Run "+(Rs.generated_utc||"–")+": "
 $("lead").innerHTML=tbl(["Strategy","Gate","Trades","Sharpe","Return","Max DD","PF","Win%","Failed tests"],(Rs.leaderboard||[]).map(function(s){return[e(s.id),'<span class="pill '+(s.passed?"BUY":"WAIT")+'">'+(s.passed?"PASS":"FAIL")+"</span>",s.trades,f(s.sharpe),pc(s.total_return),pc(s.max_dd),f(s.profit_factor),pc(s.win_rate,0),e((s.failed_tests||[]).join(", "))]}));
 var S=D.scout||{};$("sc").innerHTML='<div class="st">BTC regime: <b>'+e(S.btc_regime)+"</b> &bull; changes: "+e((S.changes||[]).join("; ")||"none")+"</div>"+tbl(["Market","Price","Trend (D)","Vol regime","ATR pct","Hurst","RSI14"],(S.markets||[]).map(function(m){return[m.symbol+' <span class="m">'+m.bar+"</span>",f(m.price,4),'<span class="'+(m.trend==="uptrend"?"g":m.trend==="downtrend"?"r":"o")+'">'+m.trend+"</span>",m.vol_regime,f(m.atr_percentile,0),f(m.hurst,2)+" "+m.hurst_label,f(m.rsi14,1)]}));
 $("tl").innerHTML=tbl(["Time UTC","Sym","Side","Qty","Price","Fee $","Slip $","P/L $","Reason"],(D.trades||[]).slice().reverse().map(function(t){return[e(t.time_utc),t.symbol,'<span class="'+(t.side==="BUY"?"g":"r")+'">'+t.side+"</span>",f(+t.qty,6),f(+t.price,4),f(+t.fee,2),f(+t.slippage_cost,2),t.realized_pnl===""?"–":f(+t.realized_pnl),e(t.reason)]}));
+(function(){
+var L=B.last_run||null,RU=B.runs||[];
+function P(n){return (n<10?"0":"")+n}
+function dt(iso,tz){if(!iso)return "–";var d=new Date(iso);if(isNaN(d))return e(iso);return new Intl.DateTimeFormat("en-GB",{timeZone:tz,year:"numeric",month:"short",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(d)}
+function hm(iso,tz){if(!iso)return "–";return new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(iso))}
+function ago(ms){var s=Math.max(0,Math.round(ms/1000));if(s<60)return s+" s ago";var m=Math.floor(s/60);if(m<60)return m+" min ago";var h=Math.floor(m/60);if(h<48)return h+" h "+(m%60)+" min ago";return Math.floor(h/24)+" d ago"}
+function nextSlot(){var n=new Date(),t=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),n.getUTCHours(),17,0));if(t<=n)t=new Date(t.getTime()+3600000);return t.toISOString()}
+function okBadge(o){o=String(o==null?"–":o);return '<span class="badge '+(o==="ok"?"bg-g":o.indexOf("ok")===0?"bg-a":"bg-r")+'">'+e(o)+"</span>"}
+function render(){
+ if(!L){$("lr").innerHTML='<div class="st">No run history recorded yet. It appears after the next Paper Desk run.</div>';$("rt").innerHTML="";return}
+ var end=L.end_utc||L.start_utc,age=Date.now()-new Date(end).getTime(),mins=age/60000;
+ var st=mins<75?["bg-g","Fresh (under 75 min)"]:mins<=180?["bg-a","Getting old (75 min to 3 h)"]:["bg-r","Data stale: scheduled runs may not be firing"];
+ var ns=nextSlot(),exp=L.next_expected_scheduled_utc,missed=exp&&new Date(exp).getTime()<Date.now()-5*60000;
+ var link=L.run_url?'<a href="'+e(L.run_url)+'" target="_blank" rel="noopener">Actions run #'+e(L.run_number)+' &#8599;</a>':'<span class="m">local run (no Actions link)</span>';
+ $("lr").innerHTML='<div class="lr">'+
+  '<div class="k"><div class="l">Last run finished (Warsaw time)</div><div class="v">'+e(dt(end,"Europe/Warsaw"))+'</div><div class="x">'+e(dt(end,"UTC"))+' UTC &bull; started '+e(hm(L.start_utc,"Europe/Warsaw"))+' Warsaw</div></div>'+
+  '<div class="k"><div class="l">How long ago</div><div class="v" id="lrago">'+e(ago(age))+'</div><div class="x">runtime '+e(L.runtime_s)+' s</div></div>'+
+  '<div class="k"><div class="l">Trigger</div><div class="v">'+e(L.trigger)+(L.run_number!=null?' <span class="m" style="font-size:12px">#'+e(L.run_number)+"</span>":"")+'</div><div class="x">'+link+"</div></div>"+
+  '<div class="k"><div class="l">Status</div><div class="v">'+okBadge(L.outcome)+'</div><div class="x">data fetched '+e(L.data_fetched)+' &bull; failed '+e(L.data_failed)+' &bull; research '+(L.research_ran?"ran":"not run")+"</div></div>"+
+  '<div class="k"><div class="l">Freshness</div><div class="v"><span class="badge '+st[0]+'" id="lrstale">'+e(st[1])+"</span></div></div>"+
+  '<div class="k"><div class="l">Next expected scheduled run</div><div class="v">'+e(hm(ns,"Europe/Warsaw"))+' Warsaw</div><div class="x">'+e(hm(ns,"UTC"))+' UTC'+(missed?'<br><span class="o">expected '+e(hm(exp,"Europe/Warsaw"))+' Warsaw slot has passed without a newer run</span>':"")+"</div></div>"+
+  "</div>"}
+render();setInterval(render,30000);
+$("rt").innerHTML='<div class="st" style="margin-bottom:4px">Last '+RU.length+' run(s), newest first</div>'+tbl(["#","Finished (Warsaw)","Finished (UTC)","Trigger","Status","Research","Data ok/failed","Runtime s","Actions run"],RU.map(function(r){return[r.run_number!=null?e(r.run_number):"–",e(dt(r.end_utc,"Europe/Warsaw")),e((r.end_utc||"").replace("T"," ").replace("Z","")),e(r.trigger),okBadge(r.outcome),r.research_ran?"yes":"no",e(r.data_fetched)+" / "+e(r.data_failed),e(r.runtime_s),r.run_url?'<a href="'+e(r.run_url)+'" target="_blank" rel="noopener">open &#8599;</a>':"–"]}));
+})();
 </script></body></html>"""
 out=sys.argv[1] if len(sys.argv)>1 else os.path.join(H,"desk.html")
 open(out,"w",encoding="utf-8").write(html.replace("/*__DATA__*/null",json.dumps(D,separators=(",",":")).replace("</","<\\/")))

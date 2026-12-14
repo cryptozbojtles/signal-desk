@@ -16,7 +16,7 @@ AG=[("00","Chief of Staff","Writes brief.json for the human briefs (2x daily), r
     ("04","Portfolio Manager","Hourly: merges correlated bets, inverse-vol sizing to ~12% vol, max 50% per position"),
     ("05","Risk Officer","Hourly: 3x max gross (final veto), -10% DD halves size, -20% DD flat, -2% day halt, kill switch"),
     ("06","Execution Trader","Hourly: paper fills at latest public price with 0.05% fee + 2bp slippage; ledger from 10,000 USD")]
-def main():
+def _desk_main():
     os.makedirs(C.STATE,exist_ok=True); t0=time.time()
     force="--research" in sys.argv
     status=A.load("agents.json",{}) or {}; status.setdefault("agents",{})
@@ -64,4 +64,77 @@ def main():
     status["last_run_utc"]=A.now_iso(); status["runtime_s"]=round(time.time()-t0,1)
     write_brief(status,prices,fills); mark("00",True,"brief.json written"); A.save("agents.json",status)
     print("runtime",round(time.time()-t0,1),"s"); return 0
+# ---------------- run history (paper-desk/state/runs.json, last 48 runs) ----------------
+RUNS_KEEP=48; BRIEF_RUNS=10
+def _iso(ts): return pd.Timestamp(ts).tz_convert("UTC").strftime("%Y-%m-%dT%H:%M:%SZ")
+def next_scheduled_utc(now=None):
+    """Next hourly :17 UTC slot strictly after now (matches cron '17 * * * *')."""
+    now=pd.Timestamp.now("UTC") if now is None else pd.Timestamp(now)
+    t=now.floor("h")+pd.Timedelta(minutes=17)
+    if t<=now: t+=pd.Timedelta(hours=1)
+    return t
+def _trigger():
+    ev=os.environ.get("GITHUB_EVENT_NAME","").strip()
+    if ev=="schedule": return "Scheduled"
+    if ev=="workflow_dispatch": return "Manual"
+    if ev: return ev
+    return "Local" if not os.environ.get("GITHUB_ACTIONS") else "Unknown"
+def _run_url():
+    rid=os.environ.get("GITHUB_RUN_ID","").strip(); repo=os.environ.get("GITHUB_REPOSITORY","").strip()
+    if not rid or not repo: return None
+    return os.environ.get("GITHUB_SERVER_URL","https://github.com").rstrip("/")+"/"+repo+"/actions/runs/"+rid
+def _record_run(entry):
+    runs=A.load("runs.json",[]) or []
+    if isinstance(runs,dict): runs=runs.get("runs",[])
+    runs=[r for r in runs if isinstance(r,dict)]+[entry]
+    runs=runs[-RUNS_KEEP:]
+    A.save("runs.json",runs); return runs
+def _annotate_brief(runs):
+    b=A.load("brief.json",None)
+    if not isinstance(b,dict): return
+    last=runs[-1] if runs else None
+    b["last_run"]=dict(last or {}, next_expected_scheduled_utc=_iso(next_scheduled_utc()),
+                       next_expected_note="next hourly :17 UTC slot; GitHub scheduled runs can be delayed, and if the schedule is not firing this time will pass without a run",
+                       schedule="hourly at :17 UTC (.github/workflows/paper-desk.yml), plus manual workflow_dispatch runs")
+    b["runs"]=list(reversed(runs[-BRIEF_RUNS:]))  # newest first
+    A.save("brief.json",b)
+def main():
+    os.makedirs(C.STATE,exist_ok=True)
+    start=pd.Timestamp.now("UTC"); before=(A.load("research.json",{}) or {}).get("generated_utc")
+    agents_before={k:(v or {}).get("last_run_utc") for k,v in ((A.load("agents.json",{}) or {}).get("agents") or {}).items()}
+    rc=1; outcome="error: run did not finish"
+    try:
+        rc=_desk_main()
+        st=A.load("agents.json",{}) or {}
+        if rc==0: outcome="ok"
+        else:
+            a01=(st.get("agents") or {}).get("01") or {}
+            outcome="error: "+(a01.get("output") or "exit code "+str(rc))
+        errs=[k+" "+str(v.get("name"))+": "+str(v.get("output")) for k,v in (st.get("agents") or {}).items()
+              if v.get("status")=="error" and v.get("last_run_utc")!=agents_before.get(k)]
+        if rc==0 and errs: outcome="ok (agent errors: "+"; ".join(errs)[:300]+")"
+    except BaseException as e:
+        rc=1; outcome="error: "+type(e).__name__+": "+str(e)[:200]
+        try: _finish(start,before,outcome)
+        finally: raise
+    _finish(start,before,outcome)
+    return rc
+def _finish(start,research_before,outcome):
+    try:
+        st=A.load("agents.json",{}) or {}; d=st.get("data") or {}
+        after=(A.load("research.json",{}) or {}).get("generated_utc")
+        research_ran=bool(after and after!=research_before)
+        fetched=d.get("fetched"); failed=d.get("failed") or []
+        num=os.environ.get("GITHUB_RUN_NUMBER","").strip()
+        entry=dict(start_utc=_iso(start), end_utc=_iso(pd.Timestamp.now("UTC")),
+                   trigger=_trigger(), event=os.environ.get("GITHUB_EVENT_NAME") or None,
+                   run_number=int(num) if num.isdigit() else None, run_id=os.environ.get("GITHUB_RUN_ID") or None,
+                   run_url=_run_url(), research_ran=research_ran,
+                   data_fetched=fetched, data_failed=len(failed) if isinstance(failed,list) else failed,
+                   runtime_s=round((pd.Timestamp.now("UTC")-start).total_seconds(),1), outcome=outcome)
+        runs=_record_run(entry); _annotate_brief(runs)
+        print("run logged:",json.dumps(entry),flush=True)
+    except Exception as e:
+        print("warning: could not record run history:",repr(e),flush=True)
 if __name__=="__main__": sys.exit(main())
+
