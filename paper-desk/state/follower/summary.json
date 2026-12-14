@@ -1,13 +1,13 @@
 {
  "title": "Signal Follower bot (PAPER TRADING - virtual money, not financial advice)",
- "generated_utc": "2026-12-14T20:09:47Z",
+ "generated_utc": "2026-12-14T21:07:53Z",
  "start_utc": "2026-12-14T08:48:45Z",
  "start_equity_usd": 10000.0,
- "equity_usd": 9989.32,
- "pnl_usd": -10.68,
- "pnl_pct": -0.107,
+ "equity_usd": 9980.65,
+ "pnl_usd": -19.35,
+ "pnl_pct": -0.194,
  "cash_usd": 4000.0,
- "invested_usd": 5989.32,
+ "invested_usd": 5980.65,
  "max_drawdown_pct": -0.196,
  "sleeves": {
   "stocks": {
@@ -18,7 +18,7 @@
    "rule": "SMA200 + 6m ROC, top 5 (monthly)"
   },
   "crypto": {
-   "equity_usd": 4996.82,
+   "equity_usd": 4988.14,
    "cash_usd": 4000.0,
    "positions": 2,
    "target_pct": 50.0,
@@ -27,12 +27,12 @@
  },
  "benchmark": {
   "name": "50% SPY / 50% BTC buy & hold",
-  "equity_usd": 9946.78,
-  "pnl_pct": -0.532,
-  "max_drawdown_pct": -0.69,
+  "equity_usd": 9911.85,
+  "pnl_pct": -0.882,
+  "max_drawdown_pct": -0.886,
   "spy_px": 705.2899780273438,
   "spy_date": "2026-12-11",
-  "btc_px": 46666.67
+  "btc_px": 46337.66
  },
  "positions": [
   {
@@ -43,7 +43,7 @@
    "avg_cost": 473.0287234952087,
    "last_px": 472.32000732421875,
    "value": 998.5017481269358,
-   "weight_pct": 9.995688394393957,
+   "weight_pct": 10.004376885013459,
    "unrealized_pnl": -1.4982518730644188,
    "unrealized_pct": -0.14982518730642935,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -57,7 +57,7 @@
    "avg_cost": 180.09983674880218,
    "last_px": 179.8300018310547,
    "value": 998.5017481269357,
-   "weight_pct": 9.995688394393955,
+   "weight_pct": 10.004376885013459,
    "unrealized_pnl": -1.4982518730644188,
    "unrealized_pct": -0.14982518730644045,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -71,7 +71,7 @@
    "avg_cost": 662.3223427804871,
    "last_px": 661.3300170898438,
    "value": 998.5017481269357,
-   "weight_pct": 9.995688394393955,
+   "weight_pct": 10.004376885013459,
    "unrealized_pnl": -1.4982518730646461,
    "unrealized_pct": -0.14982518730646266,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -85,7 +85,7 @@
    "avg_cost": 672.3473725657655,
    "last_px": 671.3400268554688,
    "value": 998.5017481269356,
-   "weight_pct": 9.995688394393953,
+   "weight_pct": 10.004376885013457,
    "unrealized_pnl": -1.4982518730646461,
    "unrealized_pct": -0.14982518730646266,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -99,7 +99,7 @@
    "avg_cost": 430.04430858732604,
    "last_px": 429.3999938964844,
    "value": 998.5017481269354,
-   "weight_pct": 9.99568839439395,
+   "weight_pct": 10.004376885013455,
    "unrealized_pnl": -1.4982518730644188,
    "unrealized_pct": -0.14982518730644045,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -111,13 +111,13 @@
    "name": "LEO Token",
    "qty": 52.274485756964935,
    "avg_cost": 9.5648956227825,
-   "last_px": 9.578695,
-   "value": 500.72135534781125,
-   "weight_pct": 5.012564724963361,
-   "unrealized_pnl": 0.7213553478112544,
-   "unrealized_pct": 0.14427106956225177,
+   "last_px": 9.583821,
+   "value": 500.98931436180146,
+   "weight_pct": 5.019606551157264,
+   "unrealized_pnl": 0.9893143618014619,
+   "unrealized_pct": 0.1978628723602993,
    "entry_utc": "2026-12-14T08:48:45Z",
-   "last_px_utc": "2026-12-14T20:09:47Z"
+   "last_px_utc": "2026-12-14T21:07:53Z"
   },
   {
    "sleeve": "crypto",
@@ -125,69 +125,19 @@
    "name": "Algorand",
    "qty": 5260.810053355825,
    "avg_cost": 0.09504239745,
-   "last_px": 0.0943,
-   "value": 496.0943880314543,
-   "weight_pct": 4.9662456037478915,
-   "unrealized_pnl": -3.90561196854577,
-   "unrealized_pct": -0.7811223937091438,
+   "last_px": 0.0926,
+   "value": 487.1510109407494,
+   "weight_pct": 4.880955213657778,
+   "unrealized_pnl": -12.848989059250641,
+   "unrealized_pct": -2.5697978118501164,
    "entry_utc": "2026-12-14T08:48:45Z",
-   "last_px_utc": "2026-12-14T20:09:47Z"
+   "last_px_utc": "2026-12-14T21:07:53Z"
   }
  ],
  "open_positions": 7,
  "trades_total": 7,
- "trades_last_12h": 7,
- "trades_last_12h_list": [
-  {
-   "time_utc": "2026-12-14T08:48:45Z",
-   "symbol": "TMO",
-   "side": "BUY",
-   "value": 999.0,
-   "reason": "BUY TMO: entered top 5 by 6-month momentum (+43.3%, rank #1 of 49 ranked), above SMA200. Initial portfolio built from the latest closing signals (2026-12-11)"
-  },
-  {
-   "time_utc": "2026-12-14T08:48:45Z",
-   "symbol": "PLTR",
-   "side": "BUY",
-   "value": 999.0,
-   "reason": "BUY PLTR: entered top 5 by 6-month momentum (+40.5%, rank #2 of 49 ranked), above SMA200. Initial portfolio built from the latest closing signals (2026-12-11)"
-  },
-  {
-   "time_utc": "2026-12-14T08:48:45Z",
-   "symbol": "MA",
-   "side": "BUY",
-   "value": 999.0,
-   "reason": "BUY MA: entered top 5 by 6-month momentum (+35.4%, rank #3 of 49 ranked), above SMA200. Initial portfolio built from the latest closing signals (2026-12-11)"
-  },
-  {
-   "time_utc": "2026-12-14T08:48:45Z",
-   "symbol": "AMGN",
-   "side": "BUY",
-   "value": 999.0,
-   "reason": "BUY AMGN: entered top 5 by 6-month momentum (+34.5%, rank #4 of 49 ranked), above SMA200. Initial portfolio built from the latest closing signals (2026-12-11)"
-  },
-  {
-   "time_utc": "2026-12-14T08:48:45Z",
-   "symbol": "V",
-   "side": "BUY",
-   "value": 999.0,
-   "reason": "BUY V: entered top 5 by 6-month momentum (+33.7%, rank #5 of 49 ranked), above SMA200. Initial portfolio built from the latest closing signals (2026-12-11)"
-  },
-  {
-   "time_utc": "2026-12-14T08:48:45Z",
-   "symbol": "ALGO",
-   "side": "BUY",
-   "value": 499.5,
-   "reason": "BUY ALGO: MACD 19/39/9 is on (MACD above its signal line and above zero), 6-month momentum +12.6%; slot 1/10 of the crypto sleeve. Initial portfolio built from today's signals (daily bar 2026-12-13)"
-  },
-  {
-   "time_utc": "2026-12-14T08:48:45Z",
-   "symbol": "LEO",
-   "side": "BUY",
-   "value": 499.5,
-   "reason": "BUY LEO: MACD 19/39/9 is on (MACD above its signal line and above zero), 6-month momentum +0.4%; slot 1/10 of the crypto sleeve. Initial portfolio built from today's signals (daily bar 2026-12-13)"
-  }
- ],
+ "trades_last_12h": 0,
+ "trades_last_12h_list": [],
  "recent_trades": [
   {
    "time_utc": "2026-12-14T08:48:45Z",
