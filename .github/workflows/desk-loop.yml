@@ -1,0 +1,46 @@
+name: Desk loop (self-chaining hourly, paper trading only)
+# Keeps the Paper Desk running hourly without relying on GitHub's cron, which has never fired on this repo.
+# Each iteration dispatches paper-desk.yml, (once a day, from 05:35 UTC) refresh.yml, sleeps ~58 min, then dispatches itself again.
+# The loop commits nothing. Start it once with: gh workflow run desk-loop.yml
+# Stop it with: gh run cancel <active desk-loop run id>, then gh workflow disable desk-loop.yml
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 * * * *"     # backup only: restarts the loop if it ever stops (concurrency keeps a single loop)
+    - cron: "35 5 * * *"
+permissions:
+  actions: write
+concurrency:
+  group: desk-loop
+  cancel-in-progress: true
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Dispatch the Paper Desk
+        run: |
+          gh workflow run paper-desk.yml -R "$REPO" --ref main
+          echo "dispatched paper-desk.yml at $(date -u +%FT%TZ)"
+      - name: Daily Signal Desk refresh (once a day, from 05:35 UTC)
+        continue-on-error: true
+        run: |
+          now=$(date -u +%s); today=$(date -u +%F)
+          due=$(date -u -d "$today 05:35" +%s)
+          if [ "$now" -lt "$due" ]; then echo "before 05:35 UTC; daily refresh not due yet"; exit 0; fi
+          ran=$(gh run list -R "$REPO" --workflow refresh.yml -L 30 --json createdAt -q "[.[] | select(.createdAt | startswith(\"$today\"))] | length")
+          if [ "$ran" = "0" ]; then
+            gh workflow run refresh.yml -R "$REPO" --ref main && echo "dispatched refresh.yml"
+          else
+            echo "refresh.yml already ran today ($ran run(s))"
+          fi
+      - name: Wait about 58 minutes
+        run: sleep 3480
+      - name: Chain the next loop iteration
+        if: ${{ !cancelled() }}
+        run: |
+          gh workflow run desk-loop.yml -R "$REPO" --ref main
+          echo "chained desk-loop.yml at $(date -u +%FT%TZ)"

@@ -4,7 +4,7 @@ Simulated money only: public market data in, simulated fills out. No exchange ke
 
 - Page: https://cryptozbojtles.github.io/signal-desk/desk.html
 - Brief data: https://cryptozbojtles.github.io/signal-desk/brief.json (raw: https://raw.githubusercontent.com/cryptozbojtles/signal-desk/main/paper-desk/state/brief.json)
-- Runs hourly at :23 UTC (.github/workflows/paper-desk.yml); the 01:23 UTC run also runs the Strategy Researcher + Validator.
+- Runs hourly (self-chaining loop; GitHub cron as backup): .github/workflows/desk-loop.yml dispatches paper-desk.yml about once an hour; the 01:23 UTC run also runs the Strategy Researcher + Validator.
 - Kill switch: set paper-desk/state/kill.json to {"kill": true} (flatten + stop) or {"kill": false} (resume). Takes effect on the next hourly run.
 
 Agents: 00 Chief of Staff (brief.json), 01 Market Scout, 02 Strategy Researcher (6 families x 6 parameter sets, 7-test gate, in-sample 70%),

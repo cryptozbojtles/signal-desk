@@ -70,9 +70,7 @@ def _iso(ts): return pd.Timestamp(ts).tz_convert("UTC").strftime("%Y-%m-%dT%H:%M
 def next_scheduled_utc(now=None):
     """Next hourly :23 UTC slot strictly after now (matches cron '23 * * * *')."""
     now=pd.Timestamp.now("UTC") if now is None else pd.Timestamp(now)
-    t=now.floor("h")+pd.Timedelta(minutes=23)
-    if t<=now: t+=pd.Timedelta(hours=1)
-    return t
+    return now+pd.Timedelta(minutes=60)   # desk loop: roughly hourly from the dispatch, not tied to a cron minute
 def _trigger():
     ev=os.environ.get("GITHUB_EVENT_NAME","").strip()
     if ev=="schedule": return "Scheduled"
@@ -94,8 +92,8 @@ def _annotate_brief(runs):
     if not isinstance(b,dict): return
     last=runs[-1] if runs else None
     b["last_run"]=dict(last or {}, next_expected_scheduled_utc=_iso(next_scheduled_utc()),
-                       next_expected_note="next hourly :23 UTC slot; GitHub scheduled runs can be delayed, and if the schedule is not firing this time will pass without a run",
-                       schedule="hourly at :23 UTC (.github/workflows/paper-desk.yml), plus manual workflow_dispatch runs")
+                       next_expected_note="the desk loop dispatches the desk about 58-60 minutes after its previous dispatch; this is only a rough estimate",
+                       schedule="hourly (self-chaining loop; GitHub cron as backup): .github/workflows/desk-loop.yml dispatches paper-desk.yml about once an hour; runs it starts show as Manual (workflow_dispatch). GitHub cron 23 * * * * is kept as backup")
     b["runs"]=list(reversed(runs[-BRIEF_RUNS:]))  # newest first
     try:
         import follower as FW

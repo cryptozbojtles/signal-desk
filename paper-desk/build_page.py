@@ -40,7 +40,7 @@ a{color:var(--bl)}
 <div class="right"><a href="index.html">&larr; Signal Desk</a><a href="#follower">Follower bot</a><a href="brief.json">brief.json</a><span class="mono" id="asof"></span></div></nav>
 <div class="wrap">
 <div class="pan" id="runpanel"><h3>Last run / run history</h3><div id="lr"></div><div class="tw" id="rt" style="max-height:320px"></div>
-<div class="st" style="margin-top:6px">Scheduled: hourly at :23 UTC (:23 Warsaw too). Runs marked Manual were started by hand (workflow_dispatch). Staleness is measured from the end of the last run and updates live in your browser. Paper trading only, not financial advice.</div></div>
+<div class="st" style="margin-top:6px">Scheduled: hourly (self-chaining loop; GitHub cron as backup). Runs marked Manual were started by hand or by the desk loop (both use workflow_dispatch). Staleness is measured from the end of the last run and updates live in your browser. Paper trading only, not financial advice.</div></div>
 <div class="pan" id="follower"><h3>Signal Follower bot (fake $10,000) <span class="badge bg-n" style="margin-left:6px">PAPER ONLY</span></h3>
 <div class="st" id="fsub"></div><div class="kp" id="fkp"></div>
 <div class="fnext" id="fnext"></div>
@@ -89,7 +89,7 @@ function P(n){return (n<10?"0":"")+n}
 function dt(iso,tz){if(!iso)return "–";var d=new Date(iso);if(isNaN(d))return e(iso);return new Intl.DateTimeFormat("en-GB",{timeZone:tz,year:"numeric",month:"short",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(d)}
 function hm(iso,tz){if(!iso)return "–";return new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(iso))}
 function ago(ms){var s=Math.max(0,Math.round(ms/1000));if(s<60)return s+" s ago";var m=Math.floor(s/60);if(m<60)return m+" min ago";var h=Math.floor(m/60);if(h<48)return h+" h "+(m%60)+" min ago";return Math.floor(h/24)+" d ago"}
-function nextSlot(){var n=new Date(),t=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),n.getUTCHours(),23,0));if(t<=n)t=new Date(t.getTime()+3600000);return t.toISOString()}
+function nextSlot(){var L0=(B.last_run||{});var e=L0.end_utc?new Date(L0.end_utc).getTime():Date.now();return new Date(e+60*60000).toISOString()}
 function okBadge(o){o=String(o==null?"–":o);return '<span class="badge '+(o==="ok"?"bg-g":o.indexOf("ok")===0?"bg-a":"bg-r")+'">'+e(o)+"</span>"}
 function render(){
  if(!L){$("lr").innerHTML='<div class="st">No run history recorded yet. It appears after the next Paper Desk run.</div>';$("rt").innerHTML="";return}
@@ -103,7 +103,7 @@ function render(){
   '<div class="k"><div class="l">Trigger</div><div class="v">'+e(L.trigger)+(L.run_number!=null?' <span class="m" style="font-size:12px">#'+e(L.run_number)+"</span>":"")+'</div><div class="x">'+link+"</div></div>"+
   '<div class="k"><div class="l">Status</div><div class="v">'+okBadge(L.outcome)+'</div><div class="x">data fetched '+e(L.data_fetched)+' &bull; failed '+e(L.data_failed)+' &bull; research '+(L.research_ran?"ran":"not run")+"</div></div>"+
   '<div class="k"><div class="l">Freshness</div><div class="v"><span class="badge '+st[0]+'" id="lrstale">'+e(st[1])+"</span></div></div>"+
-  '<div class="k"><div class="l">Next expected scheduled run</div><div class="v">'+e(hm(ns,"Europe/Warsaw"))+' Warsaw</div><div class="x">'+e(hm(ns,"UTC"))+' UTC'+(missed?'<br><span class="o">expected '+e(hm(exp,"Europe/Warsaw"))+' Warsaw slot has passed without a newer run</span>':"")+"</div></div>"+
+  '<div class="k"><div class="l">Next expected run (about hourly)</div><div class="v">'+e(hm(ns,"Europe/Warsaw"))+' Warsaw</div><div class="x">'+e(hm(ns,"UTC"))+' UTC'+(missed?'<br><span class="o">expected '+e(hm(exp,"Europe/Warsaw"))+' Warsaw slot has passed without a newer run</span>':"")+"</div></div>"+
   "</div>"}
 render();setInterval(render,30000);
 $("rt").innerHTML='<div class="st" style="margin-bottom:4px">Last '+RU.length+' run(s), newest first</div>'+tbl(["#","Finished (Warsaw)","Finished (UTC)","Trigger","Status","Research","Data ok/failed","Runtime s","Actions run"],RU.map(function(r){return[r.run_number!=null?e(r.run_number):"–",e(dt(r.end_utc,"Europe/Warsaw")),e((r.end_utc||"").replace("T"," ").replace("Z","")),e(r.trigger),okBadge(r.outcome),r.research_ran?"yes":"no",e(r.data_fetched)+" / "+e(r.data_failed),e(r.runtime_s),r.run_url?'<a href="'+e(r.run_url)+'" target="_blank" rel="noopener">open &#8599;</a>':"–"]}));
