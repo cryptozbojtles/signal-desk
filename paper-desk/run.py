@@ -97,6 +97,11 @@ def _annotate_brief(runs):
                        next_expected_note="next hourly :23 UTC slot; GitHub scheduled runs can be delayed, and if the schedule is not firing this time will pass without a run",
                        schedule="hourly at :23 UTC (.github/workflows/paper-desk.yml), plus manual workflow_dispatch runs")
     b["runs"]=list(reversed(runs[-BRIEF_RUNS:]))  # newest first
+    try:
+        import follower as FW
+        v=FW.brief_view()
+        if v: b["follower"]=v
+    except Exception as e: print("warning: follower brief view:",repr(e),flush=True)
     A.save("brief.json",b)
 def main():
     os.makedirs(C.STATE,exist_ok=True)
@@ -120,6 +125,13 @@ def main():
     _finish(start,before,outcome)
     return rc
 def _finish(start,research_before,outcome):
+    fstat="ok"   # Signal Follower bot (second paper bot, own state in paper-desk/state/follower/); never fails the desk run
+    try:
+        import follower as FW
+        fstat="ok" if FW.run() is not None else "waiting for data"
+    except Exception as e:
+        fstat="error: "+type(e).__name__+": "+str(e)[:150]; traceback.print_exc()
+    print("follower:",fstat,flush=True)
     try:
         st=A.load("agents.json",{}) or {}; d=st.get("data") or {}
         after=(A.load("research.json",{}) or {}).get("generated_utc")
@@ -131,7 +143,7 @@ def _finish(start,research_before,outcome):
                    run_number=int(num) if num.isdigit() else None, run_id=os.environ.get("GITHUB_RUN_ID") or None,
                    run_url=_run_url(), research_ran=research_ran,
                    data_fetched=fetched, data_failed=len(failed) if isinstance(failed,list) else failed,
-                   runtime_s=round((pd.Timestamp.now("UTC")-start).total_seconds(),1), outcome=outcome)
+                   runtime_s=round((pd.Timestamp.now("UTC")-start).total_seconds(),1), outcome=outcome, follower=fstat)
         runs=_record_run(entry); _annotate_brief(runs)
         print("run logged:",json.dumps(entry),flush=True)
     except Exception as e:

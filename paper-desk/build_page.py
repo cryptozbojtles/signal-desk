@@ -11,7 +11,13 @@ def rows(n):
 tpl=open(os.path.join(H,"..","template.html"),encoding="utf-8").read()
 css=re.search(r"<style>(.*?)</style>",tpl,re.S).group(1)
 eq=rows("equity.csv")
+def _feq(n=700):
+    r=rows("follower/equity.csv"); out=[[x["time_utc"],float(x["equity"]),float(x["bench"])] for x in r]
+    if len(out)>n:
+        k=len(out)/float(n); out=[out[int(i*k)] for i in range(n-1)]+[out[-1]]
+    return out
 D=dict(brief=j("brief.json"),scout=j("scout.json"),research=j("research.json"),validated=j("validated.json"),portfolio=j("portfolio.json"),risk=j("risk.json"),
+       follower=dict(summary=j("follower/summary.json"),equity=_feq(),trades=rows("follower/trades.csv")[-100:]),
        agents=j("agents.json"),trades=rows("trades.csv")[-300:],equity=[[r["time_utc"],float(r["equity"])] for r in eq][-5000:],kill=j("kill.json"))
 html=r"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paper Desk - 7 agents</title><style>"""+css+r"""
 .banner{background:#3a1020;border:1px solid var(--r);color:#ffd6e0;text-align:center;padding:8px;font:700 13px var(--mono);letter-spacing:.5px}
@@ -25,14 +31,23 @@ td{padding:4px 6px;border-bottom:1px solid var(--ln);text-align:right;font-famil
 .badge{display:inline-block;padding:2px 9px;border-radius:6px;font:700 12px var(--mono)}
 .bg-g{background:#19e68c22;color:var(--g);border:1px solid #19e68c66}.bg-a{background:#ff9f1c22;color:var(--or);border:1px solid #ff9f1c66}.bg-r{background:#ff3d7122;color:var(--r);border:1px solid #ff3d7166}.bg-n{background:#ffffff11;color:var(--mu);border:1px solid var(--ln)}
 #runpanel{border-left:4px solid var(--pu)}
+.fnext{background:var(--p2);border-left:3px solid var(--bl);border-radius:6px;padding:8px 10px;margin:6px 0 8px;font:12.5px/1.5 var(--mono);color:#cfd5de}
+#follower{border-left:4px solid var(--g)}#follower .tw td.rs{text-align:left;white-space:normal;min-width:260px;font:11.5px/1.4 system-ui,sans-serif;color:#cfd5de}
 a{color:var(--bl)}
 </style></head><body>
 <div class="banner">PAPER TRADING &ndash; simulated money only &bull; no exchange keys, no orders &bull; not financial advice</div>
 <nav><div class="logo">&#9881; Paper Desk <span class="m" style="font-weight:400;font-size:12px">7-agent simulated trading desk</span></div>
-<div class="right"><a href="index.html">&larr; Signal Desk</a><a href="brief.json">brief.json</a><span class="mono" id="asof"></span></div></nav>
+<div class="right"><a href="index.html">&larr; Signal Desk</a><a href="#follower">Follower bot</a><a href="brief.json">brief.json</a><span class="mono" id="asof"></span></div></nav>
 <div class="wrap">
 <div class="pan" id="runpanel"><h3>Last run / run history</h3><div id="lr"></div><div class="tw" id="rt" style="max-height:320px"></div>
 <div class="st" style="margin-top:6px">Scheduled: hourly at :23 UTC (:23 Warsaw too). Runs marked Manual were started by hand (workflow_dispatch). Staleness is measured from the end of the last run and updates live in your browser. Paper trading only, not financial advice.</div></div>
+<div class="pan" id="follower"><h3>Signal Follower bot (fake $10,000) <span class="badge bg-n" style="margin-left:6px">PAPER ONLY</span></h3>
+<div class="st" id="fsub"></div><div class="kp" id="fkp"></div>
+<div class="fnext" id="fnext"></div>
+<div class="g2"><div><div class="st" style="margin:6px 0 2px">Equity: bot vs benchmark (50% SPY / 50% BTC buy &amp; hold, same start and same costs)</div><canvas id="fcv" style="height:250px"></canvas><div class="st" id="fleg"></div></div>
+<div><div class="st" style="margin:6px 0 2px">Holdings</div><div class="tw" id="fpos" style="max-height:330px"></div></div></div>
+<div class="st" style="margin:10px 0 2px">Recent actions (latest 20 trades, newest first; time in Warsaw, UTC underneath)</div><div class="tw" id="ftr" style="max-height:420px"></div>
+<div class="st" id="fnote" style="margin-top:8px"></div></div>
 <div class="pan"><h3>Agent status board</h3><div class="ag" id="ag"></div></div>
 <div class="g2"><div class="pan"><h3>Paper equity (virtual 10,000 USD start)</h3><div class="kp" id="kp"></div><canvas id="cv" style="height:260px"></canvas><div class="st" id="eqn"></div></div>
 <div class="pan"><h3>Risk Officer gauges</h3><div id="risk"></div></div></div>
@@ -92,6 +107,34 @@ function render(){
   "</div>"}
 render();setInterval(render,30000);
 $("rt").innerHTML='<div class="st" style="margin-bottom:4px">Last '+RU.length+' run(s), newest first</div>'+tbl(["#","Finished (Warsaw)","Finished (UTC)","Trigger","Status","Research","Data ok/failed","Runtime s","Actions run"],RU.map(function(r){return[r.run_number!=null?e(r.run_number):"–",e(dt(r.end_utc,"Europe/Warsaw")),e((r.end_utc||"").replace("T"," ").replace("Z","")),e(r.trigger),okBadge(r.outcome),r.research_ran?"yes":"no",e(r.data_fetched)+" / "+e(r.data_failed),e(r.runtime_s),r.run_url?'<a href="'+e(r.run_url)+'" target="_blank" rel="noopener">open &#8599;</a>':"–"]}));
+})();
+
+(function(){
+var F=D.follower||{},S=F.summary;
+function w(iso,tz,full){if(!iso)return "–";var d=new Date(iso);if(isNaN(d))return e(iso);var o={timeZone:tz,month:"short",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false};if(full)o.year="numeric";return new Intl.DateTimeFormat("en-GB",o).format(d)}
+function sg(x,d){return (x>=0?"+":"")+f(x,d)}
+function cl(x){return x>=0?"g":"r"}
+if(!S){$("fkp").innerHTML='<div class="st">The Signal Follower bot builds its first portfolio on the next Paper Desk run. Check back shortly.</div>';return}
+var bm=S.benchmark||{},sl=S.sleeves||{};
+$("fsub").innerHTML="Follows the Signal Desk's two winning rules with its own virtual 10,000 USD. <b>Split: 50% stocks / 50% crypto</b> (two independent sleeves of 5,000 USD, not rebalanced against each other). Stocks sleeve: SMA200 trend filter + 6-month momentum, top 5, 20% of the sleeve each, rebalanced monthly. Crypto sleeve: MACD 19/39/9 long when on, 1/10 of the sleeve per slot, max 10 positions. Started "+e(w(S.start_utc,"Europe/Warsaw",true))+" Warsaw ("+e((S.start_utc||"").replace("T"," ").replace("Z",""))+" UTC).";
+$("fkp").innerHTML=[["Equity",f(S.equity_usd)+" $"],["P&L since start",'<span class="'+cl(S.pnl_usd)+'">'+sg(S.pnl_usd)+" $ ("+sg(S.pnl_pct,2)+"%)</span>"],["Max drawdown",f(S.max_drawdown_pct,2)+"%"],["Cash",f(S.cash_usd)+" $"],["Positions",S.open_positions+" ("+sl.stocks.positions+" stocks / "+sl.crypto.positions+" crypto)"],["Trades",S.trades_total+" ("+S.trades_last_12h+" in last 12 h)"],["Benchmark 50/50 SPY/BTC",f(bm.equity_usd)+" $ ("+sg(bm.pnl_pct,2)+"%)"]].map(function(k){return'<div class="k"><div class="l">'+k[0]+'</div><div class="v">'+k[1]+"</div></div>"}).join("");
+$("fnext").innerHTML="<b>What it's doing next:</b> "+e((S.next||{}).text||"–");
+$("fpos").innerHTML=tbl(["Symbol","Sleeve","Qty","Avg cost (incl. fee)","Last","Value $","Weight","Unreal. $","Unreal. %","Since (Warsaw)"],(S.positions||[]).map(function(p){return['<span title="'+e(p.name)+'">'+e(p.symbol)+"</span>",e(p.sleeve),f(p.qty,p.qty>=100?2:4),f(p.avg_cost,4),f(p.last_px,4),f(p.value),f(p.weight_pct,1)+"%",'<span class="'+cl(p.unrealized_pnl)+'">'+sg(p.unrealized_pnl)+"</span>",'<span class="'+cl(p.unrealized_pnl)+'">'+sg(p.unrealized_pct,2)+"%</span>",e(w(p.entry_utc,"Europe/Warsaw"))]}).concat([["<b>Cash</b>","","","","",f(S.cash_usd),f(S.cash_usd/S.equity_usd*100,1)+"%","","",""]]));
+$("ftr").innerHTML=tbl(["Time (Warsaw)","Sym","Side","Qty","Fill price","Value $","Fee $","Reason"],(S.recent_trades||[]).map(function(t){return[e(w(t.time_utc,"Europe/Warsaw"))+'<br><span class="m" style="font-size:10.5px">'+e((t.time_utc||"").replace("T"," ").replace("Z",""))+" UTC</span>",e(t.symbol),'<span class="'+(t.side==="BUY"?"g":"r")+'">'+t.side+"</span>",f(+t.qty,+t.qty>=100?2:4),f(+t.price,4),f(+t.value),f(+t.fee,2),'<span class="rs">'+e(t.reason)+"</span>"]}));
+document.querySelectorAll("#ftr tr").forEach(function(r){var c=r.lastElementChild;if(c&&c.querySelector&&c.querySelector(".rs")){c.className="rs";c.innerHTML=c.querySelector(".rs").innerHTML}});
+(function(){var c=$("fcv"),p=F.equity||[],r=c.getBoundingClientRect(),dp=window.devicePixelRatio||1;c.width=r.width*dp;c.height=r.height*dp;var x=c.getContext("2d");x.scale(dp,dp);var W=r.width,H=r.height;
+ x.font="11px monospace";
+ if(p.length<2){x.fillStyle="#8a93a3";x.fillText("Equity curve fills in as runs accumulate ("+p.length+" point so far)",10,20);return}
+ var T=p.map(function(q){return new Date(q[0]).getTime()}),a=p.map(function(q){return q[1]}),b=p.map(function(q){return q[2]}),all=a.concat(b,[10000]),mn=Math.min.apply(0,all),mx=Math.max.apply(0,all);if(mx-mn<20){mx+=10;mn-=10}var pad=(mx-mn)*.08;mn-=pad;mx+=pad;
+ var t0=T[0],t1=T[T.length-1];if(t1-t0<1000)t1=t0+1000;
+ function X(t){return 48+(t-t0)/(t1-t0)*(W-56)}function Y(y){return H-22-(y-mn)/(mx-mn)*(H-34)}
+ x.strokeStyle="#262b33";x.beginPath();x.moveTo(48,Y(10000));x.lineTo(W-6,Y(10000));x.stroke();x.fillStyle="#8a93a3";x.fillText(f(mx,0),2,12);x.fillText(f(mn,0),2,H-24);x.fillText("10,000",2,Y(10000)+4);
+ function line(v,col,dash){x.strokeStyle=col;x.lineWidth=2;x.setLineDash(dash||[]);x.beginPath();v.forEach(function(y,i){var px=X(T[i]);i?x.lineTo(px,Y(y)):x.moveTo(px,Y(y))});x.stroke();x.setLineDash([])}
+ line(b,"#8a93a3",[5,4]);line(a,a[a.length-1]>=10000?"#19e68c":"#ff3d71");
+ x.fillStyle="#8a93a3";x.fillText(w(p[0][0],"Europe/Warsaw"),48,H-6);var lt=w(p[p.length-1][0],"Europe/Warsaw");x.fillText(lt,W-8-x.measureText(lt).width,H-6);
+ $("fleg").innerHTML='<span style="color:#19e68c">&#9473;</span> Signal Follower bot: '+f(a[a.length-1])+' $ &nbsp; <span style="color:#8a93a3">&#9548;</span> 50/50 SPY/BTC buy &amp; hold: '+f(b[b.length-1])+" $ &nbsp;("+p.length+" points, Warsaw time)"})();
+var iss=(S.issues||[]).length?" Data notes this run: "+e(S.issues.join("; "))+".":"";
+$("fnote").innerHTML="Simulated fills at the latest available price with 0.1% fee + 5 bp slippage per side (fees and slippage are already inside the P&L). Crypto prices: latest Binance public price, updated every run. Stock prices: last completed US daily close ("+e(S.stocks_asof)+"); stocks only trade on US market days, so the stock side of the equity moves once per trading day. Universes = the Signal Desk's lists ("+S.universe_counts.stocks+" stocks, "+S.universe_counts.crypto+" crypto with at least 3 years of history). Unrealized P&amp;L is marked at market before exit costs. Benchmark: 50% SPY / 50% BTC bought at the same start. PAPER TRADING ONLY: virtual money, no real orders, no exchange keys. Not financial advice."+iss+(S.paused_by_kill_switch?' <b class="r">Kill switch is ON: the follower is not trading.</b>':"");
 })();
 </script></body></html>"""
 out=sys.argv[1] if len(sys.argv)>1 else os.path.join(H,"desk.html")
