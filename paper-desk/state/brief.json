@@ -1,6 +1,6 @@
 {
  "title": "Paper Desk brief data (PAPER TRADING - simulated money, not financial advice)",
- "generated_utc": "2026-12-14T00:02:44Z",
+ "generated_utc": "2026-12-14T07:03:19Z",
  "headline": "Flat (no open positions). 2 strategy(ies) approved by the Validator.",
  "how_to_read": "All money is simulated (virtual 10,000 USD start). Times are UTC (Warsaw = UTC+1 in winter). trades_last_24h lists every paper fill in the last 24 hours; filter by time_utc for 'since last brief'.",
  "urls": {
@@ -25,7 +25,11 @@
  "regime": {
   "btc_regime": "bear",
   "changes_last_run": [
-   "BCH: vol_regime low -> normal"
+   "XRP: vol_regime low -> normal",
+   "DOGE: vol_regime low -> normal",
+   "LINK: vol_regime low -> normal",
+   "DOT: vol_regime low -> normal",
+   "ENA: vol_regime low -> normal"
   ],
   "markets": [
    {
@@ -33,105 +37,105 @@
     "trend": "downtrend",
     "vol_regime": "normal",
     "hurst": "random-walk",
-    "rsi14": 42.329174
+    "rsi14": 44.936243
    },
    {
     "symbol": "ETH",
     "trend": "downtrend",
     "vol_regime": "normal",
     "hurst": "mean-reverting",
-    "rsi14": 45.764722
+    "rsi14": 55.624839
    },
    {
     "symbol": "SOL",
     "trend": "downtrend",
     "vol_regime": "normal",
     "hurst": "mean-reverting",
-    "rsi14": 44.829216
+    "rsi14": 53.431967
    },
    {
     "symbol": "XRP",
     "trend": "downtrend",
-    "vol_regime": "low",
+    "vol_regime": "normal",
     "hurst": "random-walk",
-    "rsi14": 50.413584
+    "rsi14": 50.447942
    },
    {
     "symbol": "BNB",
     "trend": "downtrend",
     "vol_regime": "normal",
     "hurst": "random-walk",
-    "rsi14": 42.562345
+    "rsi14": 44.285677
    },
    {
     "symbol": "DOGE",
     "trend": "downtrend",
-    "vol_regime": "low",
+    "vol_regime": "normal",
     "hurst": "mean-reverting",
-    "rsi14": 45.795212
+    "rsi14": 50.791657
    },
    {
     "symbol": "ADA",
     "trend": "downtrend",
     "vol_regime": "low",
     "hurst": "mean-reverting",
-    "rsi14": 43.894336
+    "rsi14": 57.979272
    },
    {
     "symbol": "LINK",
     "trend": "downtrend",
-    "vol_regime": "low",
+    "vol_regime": "normal",
     "hurst": "mean-reverting",
-    "rsi14": 47.559925
+    "rsi14": 59.642396
    },
    {
     "symbol": "AVAX",
     "trend": "downtrend",
     "vol_regime": "low",
     "hurst": "mean-reverting",
-    "rsi14": 41.82422
+    "rsi14": 53.485221
    },
    {
     "symbol": "LTC",
     "trend": "downtrend",
     "vol_regime": "high",
     "hurst": "random-walk",
-    "rsi14": 52.606306
+    "rsi14": 43.315028
    },
    {
     "symbol": "SUI",
     "trend": "downtrend",
     "vol_regime": "low",
     "hurst": "mean-reverting",
-    "rsi14": 39.599406
+    "rsi14": 52.803267
    },
    {
     "symbol": "BCH",
     "trend": "downtrend",
     "vol_regime": "normal",
     "hurst": "random-walk",
-    "rsi14": 47.362007
+    "rsi14": 50.836758
    },
    {
     "symbol": "DOT",
     "trend": "downtrend",
-    "vol_regime": "low",
+    "vol_regime": "normal",
     "hurst": "random-walk",
-    "rsi14": 57.318704
+    "rsi14": 69.144553
    },
    {
     "symbol": "NEAR",
     "trend": "mixed",
     "vol_regime": "normal",
     "hurst": "mean-reverting",
-    "rsi14": 47.027574
+    "rsi14": 49.822396
    },
    {
     "symbol": "ENA",
     "trend": "downtrend",
-    "vol_regime": "low",
+    "vol_regime": "normal",
     "hurst": "mean-reverting",
-    "rsi14": 58.813693
+    "rsi14": 59.834482
    },
    {
     "symbol": "SPY",
@@ -260,9 +264,9 @@
    "code": "01",
    "name": "Market Scout",
    "role": "Hourly: trend, volatility regime, Hurst, RSI, BTC regime. Never recommends trades",
-   "last_run_utc": "2026-12-14T00:02:43Z",
+   "last_run_utc": "2026-12-14T07:03:19Z",
    "status": "ok",
-   "output": "17 markets read, BTC regime bear, 1 regime changes"
+   "output": "17 markets read, BTC regime bear, 5 regime changes"
   },
   "02": {
    "code": "02",
@@ -284,7 +288,7 @@
    "code": "04",
    "name": "Portfolio Manager",
    "role": "Hourly: merges correlated bets, inverse-vol sizing to ~12% vol, max 50% per position",
-   "last_run_utc": "2026-12-14T00:02:44Z",
+   "last_run_utc": "2026-12-14T07:03:19Z",
    "status": "ok",
    "output": "2 strategies kept, 0 merged, gross target 0.00x"
   },
@@ -292,7 +296,7 @@
    "code": "05",
    "name": "Risk Officer",
    "role": "Hourly: 3x max gross (final veto), -10% DD halves size, -20% DD flat, -2% day halt, kill switch",
-   "last_run_utc": "2026-12-14T00:02:44Z",
+   "last_run_utc": "2026-12-14T07:03:19Z",
    "status": "ok",
    "output": "ok, drawdown 0.0%, day +0.00%, approved gross 0.00x"
   },
@@ -300,7 +304,7 @@
    "code": "06",
    "name": "Execution Trader",
    "role": "Hourly: paper fills at latest public price with 0.05% fee + 2bp slippage; ledger from 10,000 USD",
-   "last_run_utc": "2026-12-14T00:02:44Z",
+   "last_run_utc": "2026-12-14T07:03:19Z",
    "status": "ok",
    "output": "0 paper fills, equity 10,000.00 USD, 0 open positions"
   },
@@ -308,7 +312,7 @@
    "code": "00",
    "name": "Chief of Staff",
    "role": "Writes brief.json for the human briefs (2x daily), relays kill status",
-   "last_run_utc": "2026-12-13T23:53:03Z",
+   "last_run_utc": "2026-12-14T00:02:44Z",
    "status": "ok",
    "output": "brief.json written"
   }
