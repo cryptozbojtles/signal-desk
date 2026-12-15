@@ -596,5 +596,20 @@
   "runtime_s": 16.6,
   "outcome": "ok",
   "follower": "ok"
+ },
+ {
+  "start_utc": "2026-12-15T20:21:32Z",
+  "end_utc": "2026-12-15T20:21:47Z",
+  "trigger": "Manual",
+  "event": "workflow_dispatch",
+  "run_number": 45,
+  "run_id": "49638395075",
+  "run_url": "https://github.com/cryptozbojtles/signal-desk/actions/runs/49638395075",
+  "research_ran": false,
+  "data_fetched": 15,
+  "data_failed": 0,
+  "runtime_s": 14.7,
+  "outcome": "ok",
+  "follower": "ok"
  }
 ]
