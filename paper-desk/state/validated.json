@@ -1,6 +1,6 @@
 {
  "agent": "Validator",
- "generated_utc": "2026-12-15T01:00:23Z",
+ "generated_utc": "2026-12-16T01:12:30Z",
  "cost_multiplier": 1.5,
  "criteria": {
   "min_trades": 8,
@@ -161,8 +161,8 @@
     "win_rate": 0.255814,
     "best_trade": 0.47325,
     "sum_ex_best": -0.391777,
-    "half1": 0.250851,
-    "half2": -0.283657,
+    "half1": 0.193662,
+    "half2": -0.249336,
     "exposure": 0.274353
    }
   },
@@ -183,8 +183,8 @@
     "win_rate": 0.028571,
     "best_trade": 0.709549,
     "sum_ex_best": -0.356765,
-    "half1": 0.444127,
-    "half2": -0.174141,
+    "half1": 0.419456,
+    "half2": -0.159787,
     "exposure": 0.038432
    }
   },
@@ -212,32 +212,6 @@
     "half1": -0.074167,
     "half2": -0.125367,
     "exposure": 0.047945
-   }
-  },
-  {
-   "id": "vol_breakout:24-3.0-48:DOGE",
-   "family": "vol_breakout",
-   "symbol": "DOGE",
-   "verdict": "REJECT",
-   "reasons": [
-    "net_positive",
-    "sharpe",
-    "profit_factor"
-   ],
-   "oos": {
-    "trades": 25,
-    "total_return": -0.043855,
-    "cagr": -0.072018,
-    "sharpe": -0.379499,
-    "max_dd": -0.139383,
-    "profit_factor": 0.868145,
-    "expectancy": -0.001142,
-    "win_rate": 0.08,
-    "best_trade": 0.179174,
-    "sum_ex_best": -0.207718,
-    "half1": 0.066701,
-    "half2": -0.103643,
-    "exposure": 0.052511
    }
   }
  ],
