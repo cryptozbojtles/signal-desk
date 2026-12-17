@@ -1,13 +1,13 @@
 {
  "title": "Signal Follower bot (PAPER TRADING - virtual money, not financial advice)",
- "generated_utc": "2026-12-17T21:18:26Z",
+ "generated_utc": "2026-12-17T21:20:52Z",
  "start_utc": "2026-12-14T08:48:45Z",
  "start_equity_usd": 10000.0,
- "equity_usd": 10126.14,
- "pnl_usd": 126.14,
- "pnl_pct": 1.261,
+ "equity_usd": 10126.3,
+ "pnl_usd": 126.3,
+ "pnl_pct": 1.263,
  "cash_usd": 3498.23,
- "invested_usd": 6627.9,
+ "invested_usd": 6628.06,
  "max_drawdown_pct": -1.303,
  "sleeves": {
   "stocks": {
@@ -18,7 +18,7 @@
    "rule": "SMA200 + 6m ROC, top 5 (monthly)"
   },
   "crypto": {
-   "equity_usd": 5027.63,
+   "equity_usd": 5027.79,
    "cash_usd": 3498.23,
    "positions": 3,
    "target_pct": 50.0,
@@ -27,12 +27,12 @@
  },
  "benchmark": {
   "name": "50% SPY / 50% BTC buy & hold",
-  "equity_usd": 9970.3,
-  "pnl_pct": -0.297,
+  "equity_usd": 9971.33,
+  "pnl_pct": -0.287,
   "max_drawdown_pct": -6.007,
   "spy_px": 719.0499877929688,
   "spy_date": "2026-12-17",
-  "btc_px": 45970.79
+  "btc_px": 45980.47
  },
  "positions": [
   {
@@ -43,7 +43,7 @@
    "avg_cost": 180.09983674880218,
    "last_px": 194.8000030517578,
    "value": 1081.6223188667238,
-   "weight_pct": 10.68148809480609,
+   "weight_pct": 10.681320705154922,
    "unrealized_pnl": 81.62231886672373,
    "unrealized_pct": 8.162231886672377,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -57,7 +57,7 @@
    "avg_cost": 672.3473725657655,
    "last_px": 712.0499877929688,
    "value": 1059.05074794253,
-   "weight_pct": 10.458584071930101,
+   "weight_pct": 10.458420175408946,
    "unrealized_pnl": 59.050747942529824,
    "unrealized_pct": 5.905074794252996,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -71,7 +71,7 @@
    "avg_cost": 473.0287234952087,
    "last_px": 471.95001220703125,
    "value": 997.7195649342249,
-   "weight_pct": 9.852912119977427,
+   "weight_pct": 9.852757714944337,
    "unrealized_pnl": -2.2804350657753503,
    "unrealized_pct": -0.22804350657753547,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -85,7 +85,7 @@
    "avg_cost": 430.04430858732604,
    "last_px": 423.6400146484375,
    "value": 985.107827702856,
-   "weight_pct": 9.728365761473254,
+   "weight_pct": 9.728213308206746,
    "unrealized_pnl": -14.892172297143816,
    "unrealized_pct": -1.489217229714379,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -99,7 +99,7 @@
    "avg_cost": 662.3223427804871,
    "last_px": 645.77001953125,
    "value": 975.008659409331,
-   "weight_pct": 9.628632107670922,
+   "weight_pct": 9.628481217330979,
    "unrealized_pnl": -24.991340590669324,
    "unrealized_pct": -2.499134059066921,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -113,11 +113,11 @@
    "avg_cost": 0.09504239745,
    "last_px": 0.1036,
    "value": 545.0199215276635,
-   "weight_pct": 5.3823073929627565,
+   "weight_pct": 5.382223046797785,
    "unrealized_pnl": 45.019921527663485,
    "unrealized_pct": 9.003984305532686,
    "entry_utc": "2026-12-14T08:48:45Z",
-   "last_px_utc": "2026-12-17T21:18:26Z"
+   "last_px_utc": "2026-12-17T21:20:52Z"
   },
   {
    "sleeve": "crypto",
@@ -125,13 +125,13 @@
    "name": "JUST",
    "qty": 3173.7851553738574,
    "avg_cost": 0.15809686893,
-   "last_px": 0.16181,
-   "value": 513.550175991044,
-   "weight_pct": 5.07153004819774,
-   "unrealized_pnl": 11.78468026992357,
-   "unrealized_pct": 2.3486430155957416,
+   "last_px": 0.16186,
+   "value": 513.7088652488126,
+   "weight_pct": 5.0730176727056735,
+   "unrealized_pnl": 11.943369527692198,
+   "unrealized_pct": 2.3802691953793254,
    "entry_utc": "2026-12-16T00:14:18Z",
-   "last_px_utc": "2026-12-17T21:18:26Z"
+   "last_px_utc": "2026-12-17T21:20:52Z"
   },
   {
    "sleeve": "crypto",
@@ -141,11 +141,11 @@
    "avg_cost": 9.5648956227825,
    "last_px": 9.006787,
    "value": 470.8251587475169,
-   "weight_pct": 4.649602028521445,
+   "weight_pct": 4.649529164585755,
    "unrealized_pnl": -29.174841252483077,
    "unrealized_pct": -5.834968250496619,
    "entry_utc": "2026-12-14T08:48:45Z",
-   "last_px_utc": "2026-12-17T21:18:26Z"
+   "last_px_utc": "2026-12-17T21:20:52Z"
   }
  ],
  "open_positions": 8,
