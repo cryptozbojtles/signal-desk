@@ -1,6 +1,6 @@
 {
  "agent": "Validator",
- "generated_utc": "2026-12-16T01:12:30Z",
+ "generated_utc": "2026-12-17T01:03:40Z",
  "cost_multiplier": 1.5,
  "criteria": {
   "min_trades": 8,
@@ -51,19 +51,19 @@
     "profit_factor"
    ],
    "oos": {
-    "trades": 27,
-    "total_return": -0.253144,
-    "cagr": -0.385208,
-    "sharpe": -4.959004,
-    "max_dd": -0.253144,
+    "trades": 26,
+    "total_return": -0.240163,
+    "cagr": -0.367296,
+    "sharpe": -4.7752,
+    "max_dd": -0.240163,
     "profit_factor": 0.0,
-    "expectancy": -0.010716,
+    "expectancy": -0.010472,
     "win_rate": 0.0,
     "best_trade": -0.002098,
-    "sum_ex_best": -0.287234,
-    "half1": -0.126545,
+    "sum_ex_best": -0.270167,
+    "half1": -0.111364,
     "half2": -0.14494,
-    "exposure": 0.02188
+    "exposure": 0.021499
    }
   },
   {
@@ -87,8 +87,8 @@
     "win_rate": 0.7,
     "best_trade": 0.020758,
     "sum_ex_best": -0.020234,
-    "half1": 0.020232,
-    "half2": -0.02119,
+    "half1": 0.007785,
+    "half2": -0.009101,
     "exposure": 0.040906
    }
   },
@@ -135,8 +135,8 @@
     "win_rate": 0.316667,
     "best_trade": 0.029959,
     "sum_ex_best": -0.141543,
-    "half1": -0.024331,
-    "half2": -0.088253,
+    "half1": -0.040999,
+    "half2": -0.072406,
     "exposure": 0.063356
    }
   },
