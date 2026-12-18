@@ -1,6 +1,6 @@
 {
  "agent": "Market Scout",
- "generated_utc": "2026-12-18T22:52:34Z",
+ "generated_utc": "2026-12-18T22:54:09Z",
  "btc_regime": "bear",
  "markets": [
   {
@@ -293,11 +293,7 @@
    "rsi14_daily": 56.1668
   }
  ],
- "changes": [
-  "XRP: vol_regime normal -> high",
-  "DOGE: vol_regime normal -> high",
-  "ENA: trend downtrend -> mixed"
- ],
+ "changes": [],
  "sources": {
   "BTC": "https://data-api.binance.vision",
   "ETH": "https://data-api.binance.vision",
