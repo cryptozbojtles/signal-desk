@@ -8,8 +8,8 @@
    "entry_time": "2026-12-19T22:16:04Z",
    "strategy": "vol_breakout:24-3.0-48:ENA",
    "stop": 0.136226,
-   "last_px": 0.1372,
-   "last_checked": "2026-12-19T22:16:04Z"
+   "last_px": 0.1375,
+   "last_checked": "2026-12-19 22:00:00+00:00"
   }
  },
  "start_equity": 10000.0,
@@ -20,5 +20,5 @@
  },
  "created_utc": "2026-12-13T23:53:03Z",
  "next_trade_id": 4,
- "last_run_utc": "2026-12-19T22:16:04Z"
+ "last_run_utc": "2026-12-19T22:18:45Z"
 }
