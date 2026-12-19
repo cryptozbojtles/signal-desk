@@ -8,17 +8,17 @@
    "entry_time": "2026-12-19T01:47:24Z",
    "strategy": "vol_breakout:12-3.5-12:ADA",
    "stop": 0.130808,
-   "last_px": 0.1343,
-   "last_checked": "2026-12-19T01:47:24Z"
+   "last_px": 0.1349,
+   "last_checked": "2026-12-19 02:00:00+00:00"
   }
  },
  "start_equity": 10000.0,
- "peak_equity": 10000.0,
+ "peak_equity": 10003.791956,
  "day_start": {
   "date": "2026-12-19",
   "equity": 10000.0
  },
  "created_utc": "2026-12-13T23:53:03Z",
  "next_trade_id": 2,
- "last_run_utc": "2026-12-19T01:47:24Z"
+ "last_run_utc": "2026-12-19T02:17:57Z"
 }
