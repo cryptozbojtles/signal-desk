@@ -1,17 +1,6 @@
 {
- "cash": 9332.614143,
- "positions": {
-  "ENA": {
-   "qty": 4839.752771,
-   "avg_px": 0.137227,
-   "entry_fee_per_unit": 6.9e-05,
-   "entry_time": "2026-12-19T22:16:04Z",
-   "strategy": "vol_breakout:24-3.0-48:ENA",
-   "stop": 0.136226,
-   "last_px": 0.1375,
-   "last_checked": "2026-12-19 22:00:00+00:00"
-  }
- },
+ "cash": 9991.45286,
+ "positions": {},
  "start_equity": 10000.0,
  "peak_equity": 10011.286288,
  "day_start": {
@@ -19,6 +8,6 @@
   "equity": 10000.0
  },
  "created_utc": "2026-12-13T23:53:03Z",
- "next_trade_id": 4,
- "last_run_utc": "2026-12-19T22:18:45Z"
+ "next_trade_id": 5,
+ "last_run_utc": "2026-12-19T23:14:16Z"
 }
