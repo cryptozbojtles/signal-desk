@@ -1,6 +1,6 @@
 {
  "title": "Paper Desk brief data (PAPER TRADING - simulated money, not financial advice)",
- "generated_utc": "2026-12-19T15:16:00Z",
+ "generated_utc": "2026-12-19T16:14:10Z",
  "headline": "Flat (no open positions). 2 strategy(ies) approved by the Validator.",
  "how_to_read": "All money is simulated (virtual 10,000 USD start). Times are UTC (Warsaw = UTC+1 in winter). trades_last_24h lists every paper fill in the last 24 hours; filter by time_utc for 'since last brief'.",
  "urls": {
@@ -70,7 +70,7 @@
  "regime": {
   "btc_regime": "bear",
   "changes_last_run": [
-   "DOGE: hurst_label mean-reverting -> random-walk"
+   "BNB: vol_regime high -> normal"
   ],
   "markets": [
    {
@@ -78,105 +78,105 @@
     "trend": "downtrend",
     "vol_regime": "high",
     "hurst": "random-walk",
-    "rsi14": 68.302625
+    "rsi14": 67.173791
    },
    {
     "symbol": "ETH",
     "trend": "downtrend",
     "vol_regime": "high",
     "hurst": "mean-reverting",
-    "rsi14": 65.176448
+    "rsi14": 66.691547
    },
    {
     "symbol": "SOL",
     "trend": "downtrend",
     "vol_regime": "normal",
     "hurst": "mean-reverting",
-    "rsi14": 68.179677
+    "rsi14": 65.613415
    },
    {
     "symbol": "XRP",
     "trend": "downtrend",
     "vol_regime": "normal",
     "hurst": "random-walk",
-    "rsi14": 65.357795
+    "rsi14": 63.486666
    },
    {
     "symbol": "BNB",
     "trend": "downtrend",
-    "vol_regime": "high",
+    "vol_regime": "normal",
     "hurst": "random-walk",
-    "rsi14": 69.278838
+    "rsi14": 67.760986
    },
    {
     "symbol": "DOGE",
     "trend": "downtrend",
     "vol_regime": "normal",
     "hurst": "random-walk",
-    "rsi14": 64.803711
+    "rsi14": 68.714976
    },
    {
     "symbol": "ADA",
     "trend": "downtrend",
     "vol_regime": "normal",
     "hurst": "mean-reverting",
-    "rsi14": 53.291045
+    "rsi14": 58.42824
    },
    {
     "symbol": "LINK",
     "trend": "downtrend",
     "vol_regime": "normal",
     "hurst": "random-walk",
-    "rsi14": 59.24531
+    "rsi14": 59.32754
    },
    {
     "symbol": "AVAX",
     "trend": "downtrend",
     "vol_regime": "low",
     "hurst": "mean-reverting",
-    "rsi14": 57.290787
+    "rsi14": 57.810934
    },
    {
     "symbol": "LTC",
     "trend": "downtrend",
     "vol_regime": "high",
     "hurst": "random-walk",
-    "rsi14": 59.13203
+    "rsi14": 61.934047
    },
    {
     "symbol": "SUI",
     "trend": "downtrend",
     "vol_regime": "normal",
     "hurst": "mean-reverting",
-    "rsi14": 57.365671
+    "rsi14": 51.861628
    },
    {
     "symbol": "BCH",
     "trend": "downtrend",
     "vol_regime": "normal",
     "hurst": "random-walk",
-    "rsi14": 58.957738
+    "rsi14": 55.419531
    },
    {
     "symbol": "DOT",
     "trend": "downtrend",
     "vol_regime": "normal",
     "hurst": "random-walk",
-    "rsi14": 53.931912
+    "rsi14": 57.611348
    },
    {
     "symbol": "NEAR",
     "trend": "mixed",
     "vol_regime": "normal",
     "hurst": "mean-reverting",
-    "rsi14": 48.775515
+    "rsi14": 49.954205
    },
    {
     "symbol": "ENA",
     "trend": "mixed",
     "vol_regime": "normal",
     "hurst": "random-walk",
-    "rsi14": 65.325456
+    "rsi14": 68.246396
    },
    {
     "symbol": "SPY",
@@ -304,7 +304,7 @@
    "code": "01",
    "name": "Market Scout",
    "role": "Hourly: trend, volatility regime, Hurst, RSI, BTC regime. Never recommends trades",
-   "last_run_utc": "2026-12-19T15:15:59Z",
+   "last_run_utc": "2026-12-19T16:14:09Z",
    "status": "ok",
    "output": "17 markets read, BTC regime bear, 1 regime changes"
   },
@@ -328,7 +328,7 @@
    "code": "04",
    "name": "Portfolio Manager",
    "role": "Hourly: merges correlated bets, inverse-vol sizing to ~12% vol, max 50% per position",
-   "last_run_utc": "2026-12-19T15:16:00Z",
+   "last_run_utc": "2026-12-19T16:14:10Z",
    "status": "ok",
    "output": "2 strategies kept, 0 merged, gross target 0.00x"
   },
@@ -336,7 +336,7 @@
    "code": "05",
    "name": "Risk Officer",
    "role": "Hourly: 3x max gross (final veto), -10% DD halves size, -20% DD flat, -2% day halt, kill switch",
-   "last_run_utc": "2026-12-19T15:16:00Z",
+   "last_run_utc": "2026-12-19T16:14:10Z",
    "status": "ok",
    "output": "ok, drawdown -0.1%, day -0.03%, approved gross 0.00x"
   },
@@ -344,7 +344,7 @@
    "code": "06",
    "name": "Execution Trader",
    "role": "Hourly: paper fills at latest public price with 0.05% fee + 2bp slippage; ledger from 10,000 USD",
-   "last_run_utc": "2026-12-19T15:16:00Z",
+   "last_run_utc": "2026-12-19T16:14:10Z",
    "status": "ok",
    "output": "0 paper fills, equity 9,997.09 USD, 0 open positions"
   },
@@ -352,7 +352,7 @@
    "code": "00",
    "name": "Chief of Staff",
    "role": "Writes brief.json for the human briefs (2x daily), relays kill status",
-   "last_run_utc": "2026-12-19T14:21:04Z",
+   "last_run_utc": "2026-12-19T15:16:00Z",
    "status": "ok",
    "output": "brief.json written"
   }
@@ -371,24 +371,39 @@
  },
  "disclaimer": "PAPER TRADING ONLY. No exchange keys, no orders, no real money. Not financial advice.",
  "last_run": {
-  "start_utc": "2026-12-19T15:15:49Z",
-  "end_utc": "2026-12-19T15:16:07Z",
+  "start_utc": "2026-12-19T16:13:59Z",
+  "end_utc": "2026-12-19T16:14:17Z",
   "trigger": "Manual",
   "event": "workflow_dispatch",
-  "run_number": 164,
-  "run_id": "50503667188",
-  "run_url": "https://github.com/cryptozbojtles/signal-desk/actions/runs/50503667188",
+  "run_number": 165,
+  "run_id": "50509625630",
+  "run_url": "https://github.com/cryptozbojtles/signal-desk/actions/runs/50509625630",
   "research_ran": false,
   "data_fetched": 15,
   "data_failed": 0,
-  "runtime_s": 18.8,
+  "runtime_s": 18.2,
   "outcome": "ok",
   "follower": "ok",
-  "next_expected_scheduled_utc": "2026-12-19T16:16:07Z",
+  "next_expected_scheduled_utc": "2026-12-19T17:14:17Z",
   "next_expected_note": "the desk loop dispatches the desk about 58-60 minutes after its previous dispatch; this is only a rough estimate",
   "schedule": "hourly (self-chaining loop; GitHub cron as backup): .github/workflows/desk-loop.yml dispatches paper-desk.yml about once an hour; runs it starts show as Manual (workflow_dispatch). GitHub cron 23 * * * * is kept as backup"
  },
  "runs": [
+  {
+   "start_utc": "2026-12-19T16:13:59Z",
+   "end_utc": "2026-12-19T16:14:17Z",
+   "trigger": "Manual",
+   "event": "workflow_dispatch",
+   "run_number": 165,
+   "run_id": "50509625630",
+   "run_url": "https://github.com/cryptozbojtles/signal-desk/actions/runs/50509625630",
+   "research_ran": false,
+   "data_fetched": 15,
+   "data_failed": 0,
+   "runtime_s": 18.2,
+   "outcome": "ok",
+   "follower": "ok"
+  },
   {
    "start_utc": "2026-12-19T15:15:49Z",
    "end_utc": "2026-12-19T15:16:07Z",
@@ -523,27 +538,12 @@
    "runtime_s": 18.4,
    "outcome": "ok",
    "follower": "ok"
-  },
-  {
-   "start_utc": "2026-12-19T08:59:29Z",
-   "end_utc": "2026-12-19T08:59:43Z",
-   "trigger": "Manual",
-   "event": "workflow_dispatch",
-   "run_number": 155,
-   "run_id": "50468071126",
-   "run_url": "https://github.com/cryptozbojtles/signal-desk/actions/runs/50468071126",
-   "research_ran": false,
-   "data_fetched": 15,
-   "data_failed": 0,
-   "runtime_s": 13.5,
-   "outcome": "ok",
-   "follower": "ok"
   }
  ],
  "follower": {
-  "equity_usd": 10229.1,
-  "pnl_usd": 229.1,
-  "pnl_pct": 2.291,
+  "equity_usd": 10221.74,
+  "pnl_usd": 221.74,
+  "pnl_pct": 2.217,
   "cash_usd": 3970.06,
   "max_drawdown_pct": -1.303,
   "start_utc": "2026-12-14T08:48:45Z",
@@ -559,58 +559,58 @@
     "reason": "SELL LEO: MACD 19/39/9 turned off (MACD fell below its signal line or below zero); daily bar 2026-12-18"
    }
   ],
-  "generated_utc": "2026-12-19T15:16:00Z",
+  "generated_utc": "2026-12-19T16:14:10Z",
   "benchmark": {
    "name": "50% SPY / 50% BTC buy & hold",
-   "equity_usd": 10173.34,
-   "pnl_pct": 1.733,
+   "equity_usd": 10160.71,
+   "pnl_pct": 1.607,
    "max_drawdown_pct": -6.007,
    "spy_px": 727.3900146484375,
    "spy_date": "2026-12-18",
-   "btc_px": 47327.25
+   "btc_px": 47208.25
   },
   "positions": [
    {
     "symbol": "PLTR",
     "sleeve": "stocks",
     "value_usd": 1134.15,
-    "weight_pct": 11.09,
+    "weight_pct": 11.1,
     "unrealized_pnl_usd": 134.15
    },
    {
     "symbol": "TMO",
     "sleeve": "stocks",
     "value_usd": 1059.56,
-    "weight_pct": 10.36,
+    "weight_pct": 10.37,
     "unrealized_pnl_usd": 59.56
    },
    {
     "symbol": "AMGN",
     "sleeve": "stocks",
     "value_usd": 1005.31,
-    "weight_pct": 9.83,
+    "weight_pct": 9.84,
     "unrealized_pnl_usd": 5.31
    },
    {
     "symbol": "V",
     "sleeve": "stocks",
     "value_usd": 995.73,
-    "weight_pct": 9.73,
+    "weight_pct": 9.74,
     "unrealized_pnl_usd": -4.27
    },
    {
     "symbol": "MA",
     "sleeve": "stocks",
     "value_usd": 988.64,
-    "weight_pct": 9.66,
+    "weight_pct": 9.67,
     "unrealized_pnl_usd": -11.36
    },
    {
     "symbol": "ALGO",
     "sleeve": "crypto",
-    "value_usd": 557.12,
-    "weight_pct": 5.45,
-    "unrealized_pnl_usd": 57.12
+    "value_usd": 549.75,
+    "weight_pct": 5.38,
+    "unrealized_pnl_usd": 49.75
    },
    {
     "symbol": "JST",
