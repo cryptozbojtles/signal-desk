@@ -8,8 +8,8 @@
    "entry_time": "2026-12-19T01:47:24Z",
    "strategy": "vol_breakout:12-3.5-12:ADA",
    "stop": 0.130808,
-   "last_px": 0.1358,
-   "last_checked": "2026-12-19 06:00:00+00:00"
+   "last_px": 0.1354,
+   "last_checked": "2026-12-19 07:00:00+00:00"
   }
  },
  "start_equity": 10000.0,
@@ -20,5 +20,5 @@
  },
  "created_utc": "2026-12-13T23:53:03Z",
  "next_trade_id": 2,
- "last_run_utc": "2026-12-19T06:11:19Z"
+ "last_run_utc": "2026-12-19T07:09:52Z"
 }
