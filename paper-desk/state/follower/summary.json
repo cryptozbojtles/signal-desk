@@ -1,13 +1,13 @@
 {
  "title": "Signal Follower bot (PAPER TRADING - virtual money, not financial advice)",
- "generated_utc": "2026-12-19T19:30:51Z",
+ "generated_utc": "2026-12-19T20:29:00Z",
  "start_utc": "2026-12-14T08:48:45Z",
  "start_equity_usd": 10000.0,
- "equity_usd": 10215.17,
- "pnl_usd": 215.17,
- "pnl_pct": 2.152,
+ "equity_usd": 10214.75,
+ "pnl_usd": 214.75,
+ "pnl_pct": 2.147,
  "cash_usd": 3970.06,
- "invested_usd": 6245.11,
+ "invested_usd": 6244.69,
  "max_drawdown_pct": -1.303,
  "sleeves": {
   "stocks": {
@@ -18,7 +18,7 @@
    "rule": "SMA200 + 6m ROC, top 5 (monthly)"
   },
   "crypto": {
-   "equity_usd": 5031.78,
+   "equity_usd": 5031.36,
    "cash_usd": 3970.06,
    "positions": 2,
    "target_pct": 50.0,
@@ -27,12 +27,12 @@
  },
  "benchmark": {
   "name": "50% SPY / 50% BTC buy & hold",
-  "equity_usd": 10142.1,
-  "pnl_pct": 1.421,
+  "equity_usd": 10138.8,
+  "pnl_pct": 1.388,
   "max_drawdown_pct": -6.007,
   "spy_px": 727.3900146484375,
   "spy_date": "2026-12-18",
-  "btc_px": 47032.94
+  "btc_px": 47001.88
  },
  "positions": [
   {
@@ -43,7 +43,7 @@
    "avg_cost": 180.09983674880218,
    "last_px": 204.25999450683594,
    "value": 1134.1486932702312,
-   "weight_pct": 11.102592209338502,
+   "weight_pct": 11.103051125509804,
    "unrealized_pnl": 134.1486932702311,
    "unrealized_pct": 13.414869327023116,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -57,7 +57,7 @@
    "avg_cost": 672.3473725657655,
    "last_px": 712.3900146484375,
    "value": 1059.5564788628,
-   "weight_pct": 10.372382014263202,
+   "weight_pct": 10.37281074781943,
    "unrealized_pnl": 59.55647886279985,
    "unrealized_pct": 5.95564788627998,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -71,7 +71,7 @@
    "avg_cost": 473.0287234952087,
    "last_px": 475.5400085449219,
    "value": 1005.3089483259228,
-   "weight_pct": 9.841333295970422,
+   "weight_pct": 9.841740079081209,
    "unrealized_pnl": 5.308948325922529,
    "unrealized_pct": 0.5308948325922547,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -85,7 +85,7 @@
    "avg_cost": 430.04430858732604,
    "last_px": 428.2099914550781,
    "value": 995.7345857261229,
-   "weight_pct": 9.74760639380964,
+   "weight_pct": 9.748009302798932,
    "unrealized_pnl": -4.2654142738769,
    "unrealized_pct": -0.4265414273876944,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -99,7 +99,7 @@
    "avg_cost": 662.3223427804871,
    "last_px": 654.7999877929688,
    "value": 988.6424562457931,
-   "weight_pct": 9.678178970418722,
+   "weight_pct": 9.678579009684734,
    "unrealized_pnl": -11.3575437542072,
    "unrealized_pct": -1.1357543754207167,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -111,13 +111,13 @@
    "name": "Algorand",
    "qty": 5260.810053355825,
    "avg_cost": 0.09504239745,
-   "last_px": 0.104,
-   "value": 547.1242455490058,
-   "weight_pct": 5.355997341633616,
-   "unrealized_pnl": 47.12424554900571,
-   "unrealized_pct": 9.424849109801148,
+   "last_px": 0.1036,
+   "value": 545.0199215276635,
+   "weight_pct": 5.3356178859531065,
+   "unrealized_pnl": 45.019921527663485,
+   "unrealized_pct": 9.003984305532686,
    "entry_utc": "2026-12-14T08:48:45Z",
-   "last_px_utc": "2026-12-19T19:30:51Z"
+   "last_px_utc": "2026-12-19T20:29:00Z"
   },
   {
    "sleeve": "crypto",
@@ -125,27 +125,19 @@
    "name": "JUST",
    "qty": 3173.7851553738574,
    "avg_cost": 0.15809686893,
-   "last_px": 0.16214,
-   "value": 514.5975250923173,
-   "weight_pct": 5.037581497855259,
-   "unrealized_pnl": 12.832029371196882,
-   "unrealized_pct": 2.5573758021673276,
+   "last_px": 0.16267,
+   "value": 516.2796312246654,
+   "weight_pct": 5.054257148609164,
+   "unrealized_pnl": 14.514135503545049,
+   "unrealized_pct": 2.892613307873182,
    "entry_utc": "2026-12-16T00:14:18Z",
-   "last_px_utc": "2026-12-19T19:30:51Z"
+   "last_px_utc": "2026-12-19T20:29:00Z"
   }
  ],
  "open_positions": 7,
  "trades_total": 9,
- "trades_last_12h": 1,
- "trades_last_12h_list": [
-  {
-   "time_utc": "2026-12-19T08:01:05Z",
-   "symbol": "LEO",
-   "side": "SELL",
-   "value": 472.3,
-   "reason": "SELL LEO: MACD 19/39/9 turned off (MACD fell below its signal line or below zero); daily bar 2026-12-18"
-  }
- ],
+ "trades_last_12h": 0,
+ "trades_last_12h_list": [],
  "recent_trades": [
   {
    "time_utc": "2026-12-19T08:01:05Z",
