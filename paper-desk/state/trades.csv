@@ -1,2 +1,3 @@
 id,time_utc,symbol,side,qty,price,ref_price,notional,fee,slippage_cost,reason,strategy,realized_pnl
 1,2026-12-19T01:47:24Z,ADA,BUY,7494.33136455,0.13432686,0.1343,1006.69,0.5033,0.2013,approved target,vol_breakout:12-3.5-12:ADA,
+2,2026-12-19T13:53:55Z,ADA,SELL,7494.331365,0.13407318,0.1341,1004.79,0.5024,0.201,signal exit / target 0,vol_breakout:12-3.5-12:ADA,-2.91
