@@ -1,6 +1,6 @@
 {
  "agent": "Validator",
- "generated_utc": "2026-12-19T01:47:24Z",
+ "generated_utc": "2026-12-20T01:05:15Z",
  "cost_multiplier": 1.5,
  "criteria": {
   "min_trades": 8,
@@ -87,8 +87,8 @@
     "win_rate": 0.7,
     "best_trade": 0.020758,
     "sum_ex_best": -0.020234,
-    "half1": 0.013135,
-    "half2": -0.014333,
+    "half1": 0.018774,
+    "half2": -0.01979,
     "exposure": 0.040906
    }
   },
@@ -99,19 +99,19 @@
    "verdict": "ACCEPT",
    "reasons": [],
    "oos": {
-    "trades": 22,
-    "total_return": 0.131406,
-    "cagr": 0.228468,
-    "sharpe": 1.384374,
+    "trades": 23,
+    "total_return": 0.148085,
+    "cagr": 0.258801,
+    "sharpe": 1.527377,
     "max_dd": -0.096432,
-    "profit_factor": 2.070801,
-    "expectancy": 0.00599,
-    "win_rate": 0.272727,
+    "profit_factor": 2.18197,
+    "expectancy": 0.006325,
+    "win_rate": 0.304348,
     "best_trade": 0.077245,
-    "sum_ex_best": 0.054544,
+    "sum_ex_best": 0.068227,
     "half1": 0.097584,
-    "half2": 0.030814,
-    "exposure": 0.026636
+    "half2": 0.046011,
+    "exposure": 0.028919
    }
   },
   {
@@ -148,22 +148,23 @@
    "reasons": [
     "net_positive",
     "sharpe",
+    "profit_factor",
     "max_drawdown"
    ],
    "oos": {
-    "trades": 43,
-    "total_return": -0.109472,
-    "cagr": -0.175711,
-    "sharpe": 0.03704,
-    "max_dd": -0.496002,
-    "profit_factor": 1.05642,
-    "expectancy": 0.001711,
-    "win_rate": 0.255814,
+    "trades": 44,
+    "total_return": -0.15798,
+    "cagr": -0.249177,
+    "sharpe": -0.104875,
+    "max_dd": -0.519059,
+    "profit_factor": 1.011977,
+    "expectancy": 0.000367,
+    "win_rate": 0.25,
     "best_trade": 0.47325,
-    "sum_ex_best": -0.39968,
-    "half1": 0.147713,
-    "half2": -0.224084,
-    "exposure": 0.274163
+    "sum_ex_best": -0.457085,
+    "half1": 0.176664,
+    "half2": -0.2844,
+    "exposure": 0.275495
    }
   },
   {
@@ -173,19 +174,19 @@
    "verdict": "ACCEPT",
    "reasons": [],
    "oos": {
-    "trades": 35,
-    "total_return": 0.192645,
-    "cagr": 0.341278,
-    "sharpe": 1.096739,
-    "max_dd": -0.20566,
-    "profit_factor": 1.988844,
-    "expectancy": 0.01008,
-    "win_rate": 0.028571,
+    "trades": 36,
+    "total_return": 0.172271,
+    "cagr": 0.303307,
+    "sharpe": 1.002881,
+    "max_dd": -0.21923,
+    "profit_factor": 1.898048,
+    "expectancy": 0.009326,
+    "win_rate": 0.027778,
     "best_trade": 0.709549,
-    "sum_ex_best": -0.356765,
-    "half1": 0.419456,
-    "half2": -0.159787,
-    "exposure": 0.038432
+    "sum_ex_best": -0.373831,
+    "half1": 0.466048,
+    "half2": -0.200387,
+    "exposure": 0.038813
    }
   },
   {
