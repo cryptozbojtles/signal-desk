@@ -4,10 +4,10 @@
  "start_equity": 10000.0,
  "peak_equity": 10011.286288,
  "day_start": {
-  "date": "2026-12-19",
-  "equity": 10000.0
+  "date": "2026-12-20",
+  "equity": 9991.45
  },
  "created_utc": "2026-12-13T23:53:03Z",
  "next_trade_id": 5,
- "last_run_utc": "2026-12-19T23:14:16Z"
+ "last_run_utc": "2026-12-20T00:12:31Z"
 }
