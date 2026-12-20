@@ -1,6 +1,17 @@
 {
- "cash": 9991.45286,
- "positions": {},
+ "cash": 8976.673378,
+ "positions": {
+  "ADA": {
+   "qty": 7613.134623,
+   "avg_px": 0.133227,
+   "entry_fee_per_unit": 6.7e-05,
+   "entry_time": "2026-12-20T14:28:15Z",
+   "strategy": "vol_breakout:12-3.5-12:ADA",
+   "stop": 0.132384,
+   "last_px": 0.1332,
+   "last_checked": "2026-12-20T14:28:15Z"
+  }
+ },
  "start_equity": 10000.0,
  "peak_equity": 10011.286288,
  "day_start": {
@@ -8,6 +19,6 @@
   "equity": 9991.45
  },
  "created_utc": "2026-12-13T23:53:03Z",
- "next_trade_id": 5,
- "last_run_utc": "2026-12-20T13:32:16Z"
+ "next_trade_id": 6,
+ "last_run_utc": "2026-12-20T14:28:15Z"
 }
