@@ -1,24 +1,24 @@
 {
  "title": "Signal Follower bot (PAPER TRADING - virtual money, not financial advice)",
- "generated_utc": "2026-12-21T21:06:40Z",
+ "generated_utc": "2026-12-21T22:04:48Z",
  "start_utc": "2026-12-14T08:48:45Z",
  "start_equity_usd": 10000.0,
- "equity_usd": 10176.66,
- "pnl_usd": 176.66,
- "pnl_pct": 1.767,
+ "equity_usd": 10213.31,
+ "pnl_usd": 213.31,
+ "pnl_pct": 2.133,
  "cash_usd": 3970.06,
- "invested_usd": 6206.61,
+ "invested_usd": 6243.25,
  "max_drawdown_pct": -1.303,
  "sleeves": {
   "stocks": {
-   "equity_usd": 5183.39,
+   "equity_usd": 5217.81,
    "cash_usd": -0.0,
    "positions": 5,
    "target_pct": 50.0,
    "rule": "SMA200 + 6m ROC, top 5 (monthly)"
   },
   "crypto": {
-   "equity_usd": 4993.27,
+   "equity_usd": 4995.5,
    "cash_usd": 3970.06,
    "positions": 2,
    "target_pct": 50.0,
@@ -27,12 +27,12 @@
  },
  "benchmark": {
   "name": "50% SPY / 50% BTC buy & hold",
-  "equity_usd": 9913.7,
-  "pnl_pct": -0.863,
+  "equity_usd": 9955.02,
+  "pnl_pct": -0.45,
   "max_drawdown_pct": -6.007,
-  "spy_px": 727.3900146484375,
-  "spy_date": "2026-12-18",
-  "btc_px": 44881.52
+  "spy_px": 731.47998046875,
+  "spy_date": "2026-12-21",
+  "btc_px": 44998.02
  },
  "positions": [
   {
@@ -41,13 +41,13 @@
    "name": "Palantir",
    "qty": 5.552475882556018,
    "avg_cost": 180.09983674880218,
-   "last_px": 204.25999450683594,
-   "value": 1134.1486932702312,
-   "weight_pct": 11.144602569976177,
-   "unrealized_pnl": 134.1486932702311,
-   "unrealized_pct": 13.414869327023116,
+   "last_px": 207.0399932861328,
+   "value": 1149.5845694458123,
+   "weight_pct": 11.255749832599596,
+   "unrealized_pnl": 149.58456944581224,
+   "unrealized_pct": 14.958456944581222,
    "entry_utc": "2026-12-14T08:48:45Z",
-   "last_px_utc": "2026-12-18"
+   "last_px_utc": "2026-12-21"
   },
   {
    "sleeve": "stocks",
@@ -55,27 +55,13 @@
    "name": "Thermo Fisher Scientific",
    "qty": 1.4873264041828103,
    "avg_cost": 672.3473725657655,
-   "last_px": 712.3900146484375,
-   "value": 1059.5564788628,
-   "weight_pct": 10.411629381083037,
-   "unrealized_pnl": 59.55647886279985,
-   "unrealized_pct": 5.95564788627998,
+   "last_px": 721.5700073242188,
+   "value": 1073.2101243596944,
+   "weight_pct": 10.507956525050785,
+   "unrealized_pnl": 73.21012435969419,
+   "unrealized_pct": 7.3210124359694095,
    "entry_utc": "2026-12-14T08:48:45Z",
-   "last_px_utc": "2026-12-18"
-  },
-  {
-   "sleeve": "stocks",
-   "symbol": "AMGN",
-   "name": "Amgen",
-   "qty": 2.1140365274459474,
-   "avg_cost": 473.0287234952087,
-   "last_px": 475.5400085449219,
-   "value": 1005.3089483259228,
-   "weight_pct": 9.87857126284554,
-   "unrealized_pnl": 5.308948325922529,
-   "unrealized_pct": 0.5308948325922547,
-   "entry_utc": "2026-12-14T08:48:45Z",
-   "last_px_utc": "2026-12-18"
+   "last_px_utc": "2026-12-21"
   },
   {
    "sleeve": "stocks",
@@ -83,13 +69,13 @@
    "name": "Visa",
    "qty": 2.325341784629006,
    "avg_cost": 430.04430858732604,
-   "last_px": 428.2099914550781,
-   "value": 995.7345857261229,
-   "weight_pct": 9.784489713689984,
-   "unrealized_pnl": -4.2654142738769,
-   "unrealized_pct": -0.4265414273876944,
+   "last_px": 432.70001220703125,
+   "value": 1006.1754185944908,
+   "weight_pct": 9.851609964519973,
+   "unrealized_pnl": 6.1754185944910205,
+   "unrealized_pct": 0.6175418594491111,
    "entry_utc": "2026-12-14T08:48:45Z",
-   "last_px_utc": "2026-12-18"
+   "last_px_utc": "2026-12-21"
   },
   {
    "sleeve": "stocks",
@@ -97,13 +83,27 @@
    "name": "Mastercard",
    "qty": 1.5098388434276773,
    "avg_cost": 662.3223427804871,
-   "last_px": 654.7999877929688,
-   "value": 988.6424562457931,
-   "weight_pct": 9.71479958848675,
-   "unrealized_pnl": -11.3575437542072,
-   "unrealized_pct": -1.1357543754207167,
+   "last_px": 658.989990234375,
+   "value": 994.9686846858851,
+   "weight_pct": 9.741883201767246,
+   "unrealized_pnl": -5.031315314115204,
+   "unrealized_pct": -0.503131531411527,
    "entry_utc": "2026-12-14T08:48:45Z",
-   "last_px_utc": "2026-12-18"
+   "last_px_utc": "2026-12-21"
+  },
+  {
+   "sleeve": "stocks",
+   "symbol": "AMGN",
+   "name": "Amgen",
+   "qty": 2.1140365274459474,
+   "avg_cost": 473.0287234952087,
+   "last_px": 470.1300048828125,
+   "value": 993.8720029706072,
+   "weight_pct": 9.731145431479407,
+   "unrealized_pnl": -6.127997029392986,
+   "unrealized_pct": -0.6127997029392929,
+   "entry_utc": "2026-12-14T08:48:45Z",
+   "last_px_utc": "2026-12-21"
   },
   {
    "sleeve": "crypto",
@@ -111,13 +111,13 @@
    "name": "Algorand",
    "qty": 5260.810053355825,
    "avg_cost": 0.09504239745,
-   "last_px": 0.0977,
-   "value": 513.9811422128641,
-   "weight_pct": 5.050586040802281,
-   "unrealized_pnl": 13.981142212864086,
-   "unrealized_pct": 2.7962284425728123,
+   "last_px": 0.0979,
+   "value": 515.0333042235353,
+   "weight_pct": 5.042766040772375,
+   "unrealized_pnl": 15.033304223535254,
+   "unrealized_pct": 3.006660844707043,
    "entry_utc": "2026-12-14T08:48:45Z",
-   "last_px_utc": "2026-12-21T21:06:40Z"
+   "last_px_utc": "2026-12-21T22:04:48Z"
   },
   {
    "sleeve": "crypto",
@@ -125,13 +125,13 @@
    "name": "JUST",
    "qty": 3173.7851553738574,
    "avg_cost": 0.15809686893,
-   "last_px": 0.16045,
-   "value": 509.23382817973544,
-   "weight_pct": 5.003937018070052,
-   "unrealized_pnl": 7.468332458615066,
-   "unrealized_pct": 1.4884109254825972,
+   "last_px": 0.16082,
+   "value": 510.4081286872237,
+   "weight_pct": 4.99748027393777,
+   "unrealized_pnl": 8.64263296610335,
+   "unrealized_pct": 1.7224446558810058,
    "entry_utc": "2026-12-16T00:14:18Z",
-   "last_px_utc": "2026-12-21T21:06:40Z"
+   "last_px_utc": "2026-12-21T22:04:48Z"
   }
  ],
  "open_positions": 7,
@@ -280,96 +280,96 @@
   "text": "Stocks: next monthly rebalance on the first US market day of January 2027 (expected Mon 04 Jan 2027), using the month-end closes; between rebalances the stock slots are held. Crypto: re-checks MACD 19/39/9 on every run (hourly); signals flip when a new UTC daily bar closes (00:00 UTC = 01:00 Warsaw), and the crypto sleeve is re-equalised once a month (first run of the month). Right now 2 of 37 scanned coins have MACD on, so 2 crypto slot(s) of 10 are filled."
  },
  "watch_stocks": {
-  "asof": "2026-12-18",
+  "asof": "2026-12-21",
   "top": [
    {
     "sym": "PLTR",
-    "roc": 0.7092886569609702,
+    "roc": 0.7741216683832259,
     "above": true,
-    "asof": "2026-12-18",
-    "close": 204.25999450683594,
-    "sma200": 157.856124458313,
+    "asof": "2026-12-21",
+    "close": 207.0399932861328,
+    "sma200": 158.10552440643312,
     "rank": 1
    },
    {
     "sym": "TMO",
-    "roc": 0.5375416888551656,
+    "roc": 0.5396360259787956,
     "above": true,
-    "asof": "2026-12-18",
-    "close": 712.3900146484375,
-    "sma200": 573.9753521728516,
+    "asof": "2026-12-21",
+    "close": 721.5700073242188,
+    "sma200": 575.0820100402832,
     "rank": 2
    },
    {
     "sym": "AMGN",
-    "roc": 0.39557262335674803,
+    "roc": 0.37059068456490474,
     "above": true,
-    "asof": "2026-12-18",
-    "close": 475.5400085449219,
-    "sma200": 388.74888702392576,
+    "asof": "2026-12-21",
+    "close": 470.1300048828125,
+    "sma200": 389.28685806274416,
     "rank": 3
    },
    {
     "sym": "MA",
-    "roc": 0.35696238555869564,
+    "roc": 0.3545092360840254,
     "above": true,
-    "asof": "2026-12-18",
-    "close": 654.7999877929688,
-    "sma200": 556.2717803955078,
+    "asof": "2026-12-21",
+    "close": 658.989990234375,
+    "sma200": 556.9678126525879,
     "rank": 4
    },
    {
     "sym": "V",
-    "roc": 0.31598156445874337,
+    "roc": 0.32216959174264703,
     "above": true,
-    "asof": "2026-12-18",
-    "close": 428.2099914550781,
-    "sma200": 358.3189393615723,
+    "asof": "2026-12-21",
+    "close": 432.70001220703125,
+    "sma200": 358.90477783203124,
     "rank": 5
    },
    {
-    "sym": "META",
-    "roc": 0.2655268451133337,
+    "sym": "TM",
+    "roc": 0.3009627645572346,
     "above": true,
-    "asof": "2026-12-18",
-    "close": 712.4600219726562,
-    "sma200": 627.0573992919922,
+    "asof": "2026-12-21",
+    "close": 217.55999755859375,
+    "sma200": 194.54014961242675,
     "rank": 6
    },
    {
-    "sym": "ABBV",
-    "roc": 0.25630750137620484,
+    "sym": "META",
+    "roc": 0.28710938413192166,
     "above": true,
-    "asof": "2026-12-18",
-    "close": 285.1700134277344,
-    "sma200": 246.18121505737304,
+    "asof": "2026-12-21",
+    "close": 722.489990234375,
+    "sma200": 627.4562869262695,
     "rank": 7
    },
    {
-    "sym": "MSFT",
-    "roc": 0.23557546086864423,
+    "sym": "ABBV",
+    "roc": 0.2402112140950956,
     "above": true,
-    "asof": "2026-12-18",
-    "close": 452.1499938964844,
-    "sma200": 447.9497789001465,
+    "asof": "2026-12-21",
+    "close": 287.3299865722656,
+    "sma200": 246.49176094055176,
     "rank": 8
    },
    {
-    "sym": "TM",
-    "roc": 0.21516529306396182,
+    "sym": "MSFT",
+    "roc": 0.23151177611045504,
     "above": true,
-    "asof": "2026-12-18",
-    "close": 206.25,
-    "sma200": 194.54804962158204,
+    "asof": "2026-12-21",
+    "close": 458.760009765625,
+    "sma200": 448.21095886230466,
     "rank": 9
    },
    {
-    "sym": "PG",
-    "roc": 0.19679961070739105,
+    "sym": "SHEL",
+    "roc": 0.21849994780034554,
     "above": true,
-    "asof": "2026-12-18",
-    "close": 174.27999877929688,
-    "sma200": 150.01602699279786,
+    "asof": "2026-12-21",
+    "close": 95.27999877929688,
+    "sma200": 90.30989757537841,
     "rank": 10
    }
   ],
@@ -380,7 +380,7 @@
    "MA",
    "V"
   ],
-  "qualifying": 25,
+  "qualifying": 27,
   "ranked": 49
  },
  "watch_crypto": {
@@ -419,7 +419,7 @@
   "roc_days": 126,
   "min_history_years": 3
  },
- "stocks_asof": "2026-12-18",
+ "stocks_asof": "2026-12-21",
  "universe_counts": {
   "stocks": 49,
   "crypto": 37
