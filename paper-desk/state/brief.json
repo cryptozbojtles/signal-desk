@@ -1,6 +1,6 @@
 {
  "title": "Paper Desk brief data (PAPER TRADING - simulated money, not financial advice)",
- "generated_utc": "2026-12-21T02:17:12Z",
+ "generated_utc": "2026-12-21T02:20:29Z",
  "headline": "Flat (no open positions). 2 strategy(ies) approved by the Validator.",
  "how_to_read": "All money is simulated (virtual 10,000 USD start). Times are UTC (Warsaw = UTC+1 in winter). trades_last_24h lists every paper fill in the last 24 hours; filter by time_utc for 'since last brief'.",
  "urls": {
@@ -303,7 +303,7 @@
    "code": "01",
    "name": "Market Scout",
    "role": "Hourly: trend, volatility regime, Hurst, RSI, BTC regime. Never recommends trades",
-   "last_run_utc": "2026-12-21T02:17:11Z",
+   "last_run_utc": "2026-12-21T02:20:29Z",
    "status": "ok",
    "output": "17 markets read, BTC regime bear, 0 regime changes"
   },
@@ -327,7 +327,7 @@
    "code": "04",
    "name": "Portfolio Manager",
    "role": "Hourly: merges correlated bets, inverse-vol sizing to ~12% vol, max 50% per position",
-   "last_run_utc": "2026-12-21T02:17:12Z",
+   "last_run_utc": "2026-12-21T02:20:29Z",
    "status": "ok",
    "output": "2 strategies kept, 0 merged, gross target 0.00x"
   },
@@ -335,7 +335,7 @@
    "code": "05",
    "name": "Risk Officer",
    "role": "Hourly: 3x max gross (final veto), -10% DD halves size, -20% DD flat, -2% day halt, kill switch",
-   "last_run_utc": "2026-12-21T02:17:12Z",
+   "last_run_utc": "2026-12-21T02:20:29Z",
    "status": "ok",
    "output": "ok, drawdown -0.3%, day -0.00%, approved gross 0.00x"
   },
@@ -343,7 +343,7 @@
    "code": "06",
    "name": "Execution Trader",
    "role": "Hourly: paper fills at latest public price with 0.05% fee + 2bp slippage; ledger from 10,000 USD",
-   "last_run_utc": "2026-12-21T02:17:12Z",
+   "last_run_utc": "2026-12-21T02:20:29Z",
    "status": "ok",
    "output": "0 paper fills, equity 9,986.23 USD, 0 open positions"
   },
@@ -351,7 +351,7 @@
    "code": "00",
    "name": "Chief of Staff",
    "role": "Writes brief.json for the human briefs (2x daily), relays kill status",
-   "last_run_utc": "2026-12-21T01:26:33Z",
+   "last_run_utc": "2026-12-21T02:17:12Z",
    "status": "ok",
    "output": "brief.json written"
   }
@@ -370,24 +370,39 @@
  },
  "disclaimer": "PAPER TRADING ONLY. No exchange keys, no orders, no real money. Not financial advice.",
  "last_run": {
-  "start_utc": "2026-12-21T02:17:00Z",
-  "end_utc": "2026-12-21T02:17:20Z",
-  "trigger": "Manual",
-  "event": "workflow_dispatch",
-  "run_number": 211,
-  "run_id": "50713130697",
-  "run_url": "https://github.com/cryptozbojtles/signal-desk/actions/runs/50713130697",
+  "start_utc": "2026-12-21T02:20:22Z",
+  "end_utc": "2026-12-21T02:20:34Z",
+  "trigger": "Scheduled",
+  "event": "schedule",
+  "run_number": 212,
+  "run_id": "50713490166",
+  "run_url": "https://github.com/cryptozbojtles/signal-desk/actions/runs/50713490166",
   "research_ran": false,
   "data_fetched": 15,
   "data_failed": 0,
-  "runtime_s": 19.8,
+  "runtime_s": 12.7,
   "outcome": "ok",
   "follower": "ok",
-  "next_expected_scheduled_utc": "2026-12-21T03:17:20Z",
+  "next_expected_scheduled_utc": "2026-12-21T03:20:34Z",
   "next_expected_note": "the desk loop dispatches the desk about 58-60 minutes after its previous dispatch; this is only a rough estimate",
   "schedule": "hourly (self-chaining loop; GitHub cron as backup): .github/workflows/desk-loop.yml dispatches paper-desk.yml about once an hour; runs it starts show as Manual (workflow_dispatch). GitHub cron 23 * * * * is kept as backup"
  },
  "runs": [
+  {
+   "start_utc": "2026-12-21T02:20:22Z",
+   "end_utc": "2026-12-21T02:20:34Z",
+   "trigger": "Scheduled",
+   "event": "schedule",
+   "run_number": 212,
+   "run_id": "50713490166",
+   "run_url": "https://github.com/cryptozbojtles/signal-desk/actions/runs/50713490166",
+   "research_ran": false,
+   "data_fetched": 15,
+   "data_failed": 0,
+   "runtime_s": 12.7,
+   "outcome": "ok",
+   "follower": "ok"
+  },
   {
    "start_utc": "2026-12-21T02:17:00Z",
    "end_utc": "2026-12-21T02:17:20Z",
@@ -522,27 +537,12 @@
    "runtime_s": 12.8,
    "outcome": "ok",
    "follower": "ok"
-  },
-  {
-   "start_utc": "2026-12-20T19:31:55Z",
-   "end_utc": "2026-12-20T19:32:15Z",
-   "trigger": "Manual",
-   "event": "workflow_dispatch",
-   "run_number": 202,
-   "run_id": "50669994598",
-   "run_url": "https://github.com/cryptozbojtles/signal-desk/actions/runs/50669994598",
-   "research_ran": false,
-   "data_fetched": 15,
-   "data_failed": 0,
-   "runtime_s": 19.9,
-   "outcome": "ok",
-   "follower": "ok"
   }
  ],
  "follower": {
-  "equity_usd": 10225.96,
-  "pnl_usd": 225.96,
-  "pnl_pct": 2.26,
+  "equity_usd": 10226.83,
+  "pnl_usd": 226.83,
+  "pnl_pct": 2.268,
   "cash_usd": 3970.06,
   "max_drawdown_pct": -1.303,
   "start_utc": "2026-12-14T08:48:45Z",
@@ -550,15 +550,15 @@
   "trades_total": 9,
   "trades_last_12h": 0,
   "trades_last_12h_list": [],
-  "generated_utc": "2026-12-21T02:17:12Z",
+  "generated_utc": "2026-12-21T02:20:29Z",
   "benchmark": {
    "name": "50% SPY / 50% BTC buy & hold",
-   "equity_usd": 10054.37,
-   "pnl_pct": 0.544,
+   "equity_usd": 10053.14,
+   "pnl_pct": 0.531,
    "max_drawdown_pct": -6.007,
    "spy_px": 727.3900146484375,
    "spy_date": "2026-12-18",
-   "btc_px": 46206.6
+   "btc_px": 46195.0
   },
   "positions": [
    {
@@ -599,16 +599,16 @@
    {
     "symbol": "ALGO",
     "sleeve": "crypto",
-    "value_usd": 567.12,
+    "value_usd": 567.64,
     "weight_pct": 5.55,
-    "unrealized_pnl_usd": 67.12
+    "unrealized_pnl_usd": 67.64
    },
    {
     "symbol": "JST",
     "sleeve": "crypto",
-    "value_usd": 505.39,
-    "weight_pct": 4.94,
-    "unrealized_pnl_usd": 3.63
+    "value_usd": 505.74,
+    "weight_pct": 4.95,
+    "unrealized_pnl_usd": 3.98
    }
   ],
   "next": "Stocks: next monthly rebalance on the first US market day of January 2027 (expected Mon 04 Jan 2027), using the month-end closes; between rebalances the stock slots are held. Crypto: re-checks MACD 19/39/9 on every run (hourly); signals flip when a new UTC daily bar closes (00:00 UTC = 01:00 Warsaw), and the crypto sleeve is re-equalised once a month (first run of the month). Right now 2 of 37 scanned coins have MACD on, so 2 crypto slot(s) of 10 are filled.",
