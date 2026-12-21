@@ -1,6 +1,6 @@
 {
  "agent": "Risk Officer",
- "generated_utc": "2026-12-21T13:29:30Z",
+ "generated_utc": "2026-12-21T14:27:46Z",
  "kill": false,
  "equity": 9986.229259,
  "peak_equity": 10011.286288,
@@ -25,8 +25,8 @@
    "stop": null,
    "signal_entry": null,
    "signal_since": null,
-   "asset_vol": 0.792831,
-   "weight_if_in": 0.107025
+   "asset_vol": 0.789541,
+   "weight_if_in": 0.107471
   },
   "ENA": {
    "weight": 0.0,
@@ -34,8 +34,8 @@
    "stop": null,
    "signal_entry": null,
    "signal_since": null,
-   "asset_vol": 1.249328,
-   "weight_if_in": 0.067919
+   "asset_vol": 1.243421,
+   "weight_if_in": 0.068241
   }
  }
 }
