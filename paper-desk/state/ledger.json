@@ -1,6 +1,27 @@
 {
- "cash": 9986.229259,
- "positions": {},
+ "cash": 8258.027543,
+ "positions": {
+  "ENA": {
+   "qty": 5444.106195,
+   "avg_px": 0.123925,
+   "entry_fee_per_unit": 6.2e-05,
+   "entry_time": "2026-12-22T22:07:11Z",
+   "strategy": "vol_breakout:24-3.0-48:ENA",
+   "stop": 0.12145,
+   "last_px": 0.1239,
+   "last_checked": "2026-12-22T22:07:11Z"
+  },
+  "ADA": {
+   "qty": 8003.558109,
+   "avg_px": 0.131526,
+   "entry_fee_per_unit": 6.6e-05,
+   "entry_time": "2026-12-22T22:07:11Z",
+   "strategy": "vol_breakout:12-3.5-12:ADA",
+   "stop": 0.128936,
+   "last_px": 0.1315,
+   "last_checked": "2026-12-22T22:07:11Z"
+  }
+ },
  "start_equity": 10000.0,
  "peak_equity": 10011.286288,
  "day_start": {
@@ -8,6 +29,6 @@
   "equity": 9986.23
  },
  "created_utc": "2026-12-13T23:53:03Z",
- "next_trade_id": 7,
- "last_run_utc": "2026-12-22T21:47:03Z"
+ "next_trade_id": 9,
+ "last_run_utc": "2026-12-22T22:07:11Z"
 }

@@ -1,6 +1,6 @@
 {
  "agent": "Portfolio Manager",
- "generated_utc": "2026-12-22T21:47:03Z",
+ "generated_utc": "2026-12-22T22:07:11Z",
  "kept": [
   "vol_breakout:12-3.5-12:ADA",
   "vol_breakout:24-3.0-48:ENA"
@@ -8,39 +8,39 @@
  "merged": [],
  "targets": {
   "ADA": {
-   "weight": 0.0,
+   "weight": 0.105413,
    "strategy": "vol_breakout:12-3.5-12:ADA",
-   "stop": null,
-   "signal_entry": null,
-   "signal_since": null,
-   "asset_vol": 0.798479,
-   "weight_if_in": 0.106268
+   "stop": 0.128936,
+   "signal_entry": 0.1309,
+   "signal_since": "2026-12-22 21:00:00+00:00",
+   "asset_vol": 0.804959,
+   "weight_if_in": 0.105413
   },
   "ENA": {
-   "weight": 0.0,
+   "weight": 0.067559,
    "strategy": "vol_breakout:24-3.0-48:ENA",
-   "stop": null,
-   "signal_entry": null,
-   "signal_since": null,
-   "asset_vol": 1.252206,
-   "weight_if_in": 0.067763
+   "stop": 0.12145,
+   "signal_entry": 0.1233,
+   "signal_since": "2026-12-22 21:00:00+00:00",
+   "asset_vol": 1.255985,
+   "weight_if_in": 0.067559
   }
  },
- "gross": 0.0,
+ "gross": 0.172971,
  "detail": [
   {
    "strategy": "vol_breakout:12-3.5-12:ADA",
    "symbol": "ADA",
-   "in_position": false,
-   "weight": 0.0,
-   "asset_vol": 0.798479
+   "in_position": true,
+   "weight": 0.105413,
+   "asset_vol": 0.804959
   },
   {
    "strategy": "vol_breakout:24-3.0-48:ENA",
    "symbol": "ENA",
-   "in_position": false,
-   "weight": 0.0,
-   "asset_vol": 1.252206
+   "in_position": true,
+   "weight": 0.067559,
+   "asset_vol": 1.255985
   }
  ],
  "note": "Correlated (>0.7) or same-symbol strategies count as one bet; inverse-vol sizing to ~12% annual vol, max 50% per position."
