@@ -7,3 +7,5 @@ id,time_utc,symbol,side,qty,price,ref_price,notional,fee,slippage_cost,reason,st
 6,2026-12-20T15:26:53Z,ADA,SELL,7613.134623,0.13267346,0.1327,1010.06,0.505,0.2021,signal exit / target 0,vol_breakout:12-3.5-12:ADA,-5.23
 7,2026-12-22T22:07:11Z,ENA,BUY,5444.10619497,0.12392478,0.1239,674.66,0.3373,0.1349,approved target,vol_breakout:24-3.0-48:ENA,
 8,2026-12-22T22:07:11Z,ADA,BUY,8003.55810875,0.1315263,0.1315,1052.68,0.5263,0.2105,approved target,vol_breakout:12-3.5-12:ADA,
+9,2026-12-23 00:00:00Z,ENA,SELL,5444.106195,0.12142571,0.12145,661.05,0.3305,0.1322,stop hit (1h bar low),vol_breakout:24-3.0-48:ENA,-14.27
+10,2026-12-23T00:04:42Z,ADA,SELL,8003.558109,0.129974,0.13,1040.25,0.5201,0.2081,signal exit / target 0,vol_breakout:12-3.5-12:ADA,-13.47
