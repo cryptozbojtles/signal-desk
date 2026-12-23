@@ -1,6 +1,6 @@
 {
  "agent": "Market Scout",
- "generated_utc": "2026-12-23T17:26:38Z",
+ "generated_utc": "2026-12-23T17:57:52Z",
  "btc_regime": "bear",
  "markets": [
   {
@@ -262,40 +262,38 @@
    "symbol": "SPY",
    "kind": "stock",
    "bar": "1d",
-   "price": 730.470276,
+   "price": 731.349976,
    "last_bar_utc": "2026-12-23 00:00:00+00:00",
-   "sma50_d": 740.104001,
-   "sma200_d": 736.441051,
+   "sma50_d": 740.121595,
+   "sma200_d": 736.445449,
    "trend": "mixed",
-   "atr_pct": 1.712315,
+   "atr_pct": 1.714113,
    "atr_percentile": 91.666667,
    "vol_regime": "high",
-   "hurst": 0.467358,
+   "hurst": 0.467278,
    "hurst_label": "random-walk",
-   "rsi14": 52.664367,
-   "rsi14_daily": 52.664367
+   "rsi14": 53.08516,
+   "rsi14_daily": 53.08516
   },
   {
    "symbol": "QQQ",
    "kind": "stock",
    "bar": "1d",
-   "price": 672.397827,
+   "price": 673.580017,
    "last_bar_utc": "2026-12-23 00:00:00+00:00",
-   "sma50_d": 675.194557,
-   "sma200_d": 687.85549,
+   "sma50_d": 675.218201,
+   "sma200_d": 687.8614,
    "trend": "downtrend",
-   "atr_pct": 2.488871,
+   "atr_pct": 2.484503,
    "atr_percentile": 90.47619,
    "vol_regime": "high",
-   "hurst": 0.505007,
+   "hurst": 0.504942,
    "hurst_label": "random-walk",
-   "rsi14": 54.142066,
-   "rsi14_daily": 54.142066
+   "rsi14": 54.562778,
+   "rsi14_daily": 54.562778
   }
  ],
- "changes": [
-  "BCH: vol_regime high -> normal"
- ],
+ "changes": [],
  "sources": {
   "BTC": "https://data-api.binance.vision",
   "ETH": "https://data-api.binance.vision",
