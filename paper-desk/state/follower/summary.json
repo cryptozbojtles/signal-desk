@@ -1,13 +1,13 @@
 {
  "title": "Signal Follower bot (PAPER TRADING - virtual money, not financial advice)",
- "generated_utc": "2026-12-24T10:13:50Z",
+ "generated_utc": "2026-12-24T11:12:02Z",
  "start_utc": "2026-12-14T08:48:45Z",
  "start_equity_usd": 10000.0,
- "equity_usd": 10361.29,
- "pnl_usd": 361.29,
- "pnl_pct": 3.613,
+ "equity_usd": 10352.53,
+ "pnl_usd": 352.53,
+ "pnl_pct": 3.525,
  "cash_usd": 3970.06,
- "invested_usd": 6391.23,
+ "invested_usd": 6382.48,
  "max_drawdown_pct": -1.303,
  "sleeves": {
   "stocks": {
@@ -18,7 +18,7 @@
    "rule": "SMA200 + 6m ROC, top 5 (monthly)"
   },
   "crypto": {
-   "equity_usd": 5093.37,
+   "equity_usd": 5084.62,
    "cash_usd": 3970.06,
    "positions": 2,
    "target_pct": 50.0,
@@ -27,12 +27,12 @@
  },
  "benchmark": {
   "name": "50% SPY / 50% BTC buy & hold",
-  "equity_usd": 10322.7,
-  "pnl_pct": 3.227,
+  "equity_usd": 10320.25,
+  "pnl_pct": 3.202,
   "max_drawdown_pct": -6.007,
   "spy_px": 734.4400024414062,
   "spy_date": "2026-12-23",
-  "btc_px": 48264.04
+  "btc_px": 48240.95
  },
  "positions": [
   {
@@ -43,7 +43,7 @@
    "avg_cost": 180.09983674880218,
    "last_px": 207.8300018310547,
    "value": 1153.9710728385041,
-   "weight_pct": 11.137330004781456,
+   "weight_pct": 11.146751670138553,
    "unrealized_pnl": 153.97107283850403,
    "unrealized_pct": 15.397107283850398,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -57,7 +57,7 @@
    "avg_cost": 672.3473725657655,
    "last_px": 719.780029296875,
    "value": 1070.5478427767189,
-   "weight_pct": 10.332186734614808,
+   "weight_pct": 10.340927286055663,
    "unrealized_pnl": 70.54784277671865,
    "unrealized_pct": 7.054784277671877,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -71,7 +71,7 @@
    "avg_cost": 430.04430858732604,
    "last_px": 440.760009765625,
    "value": 1024.9176677014966,
-   "weight_pct": 9.891795870449856,
+   "weight_pct": 9.900163871616392,
    "unrealized_pnl": 24.91766770149684,
    "unrealized_pct": 2.4917667701496837,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -85,7 +85,7 @@
    "avg_cost": 662.3223427804871,
    "last_px": 673.3699951171875,
    "value": 1016.6801746266351,
-   "weight_pct": 9.812293289365943,
+   "weight_pct": 9.820594035031053,
    "unrealized_pnl": 16.680174626634766,
    "unrealized_pct": 1.6680174626634736,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -99,7 +99,7 @@
    "avg_cost": 473.0287234952087,
    "last_px": 473.8800048828125,
    "value": 1001.7996399485295,
-   "weight_pct": 9.668676669106997,
+   "weight_pct": 9.676855921762991,
    "unrealized_pnl": 1.7996399485292613,
    "unrealized_pct": 0.17996399485293857,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -111,13 +111,13 @@
    "name": "Algorand",
    "qty": 5260.810053355825,
    "avg_cost": 0.09504239745,
-   "last_px": 0.1109,
-   "value": 583.423834917161,
-   "weight_pct": 5.630803002838279,
-   "unrealized_pnl": 83.42383491716095,
-   "unrealized_pct": 16.684766983432198,
+   "last_px": 0.109,
+   "value": 573.428295815785,
+   "weight_pct": 5.5390147678197765,
+   "unrealized_pnl": 73.4282958157849,
+   "unrealized_pct": 14.685659163156984,
    "entry_utc": "2026-12-14T08:48:45Z",
-   "last_px_utc": "2026-12-24T10:13:50Z"
+   "last_px_utc": "2026-12-24T11:12:02Z"
   },
   {
    "sleeve": "crypto",
@@ -125,13 +125,13 @@
    "name": "JUST",
    "qty": 3173.7851553738574,
    "avg_cost": 0.15809686893,
-   "last_px": 0.17011,
-   "value": 539.892592780647,
-   "weight_pct": 5.210669586495481,
-   "unrealized_pnl": 38.12709705952659,
-   "unrealized_pct": 7.598588859668709,
+   "last_px": 0.1705,
+   "value": 541.1303689912427,
+   "weight_pct": 5.227033836713834,
+   "unrealized_pnl": 39.3648732701223,
+   "unrealized_pct": 7.845273061980573,
    "entry_utc": "2026-12-16T00:14:18Z",
-   "last_px_utc": "2026-12-24T10:13:50Z"
+   "last_px_utc": "2026-12-24T11:12:02Z"
   }
  ],
  "open_positions": 7,
