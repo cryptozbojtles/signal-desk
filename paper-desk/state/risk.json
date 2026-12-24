@@ -1,6 +1,6 @@
 {
  "agent": "Risk Officer",
- "generated_utc": "2026-12-24T15:41:38Z",
+ "generated_utc": "2026-12-24T16:39:45Z",
  "kill": false,
  "equity": 9958.48581,
  "peak_equity": 10011.286288,
@@ -8,7 +8,7 @@
  "day_pl": -0.0,
  "size_multiplier": 1.0,
  "daily_halt": false,
- "approved_gross": 0.0,
+ "approved_gross": 0.107671,
  "max_gross": 3.0,
  "limits": {
   "max_gross": 3.0,
@@ -20,13 +20,13 @@
  "vetoes": [],
  "approved_targets": {
   "ADA": {
-   "weight": 0.0,
+   "weight": 0.107671,
    "strategy": "vol_breakout:12-3.5-12:ADA",
-   "stop": null,
-   "signal_entry": null,
-   "signal_since": null,
-   "asset_vol": 0.789565,
-   "weight_if_in": 0.107468
+   "stop": 0.130808,
+   "signal_entry": 0.1328,
+   "signal_since": "2026-12-24 15:00:00+00:00",
+   "asset_vol": 0.788073,
+   "weight_if_in": 0.107671
   },
   "ENA": {
    "weight": 0.0,
@@ -34,8 +34,8 @@
    "stop": null,
    "signal_entry": null,
    "signal_since": null,
-   "asset_vol": 1.246498,
-   "weight_if_in": 0.068073
+   "asset_vol": 1.244432,
+   "weight_if_in": 0.068186
   }
  }
 }
