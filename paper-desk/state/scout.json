@@ -1,6 +1,6 @@
 {
  "agent": "Market Scout",
- "generated_utc": "2026-12-24T18:36:26Z",
+ "generated_utc": "2026-12-24T18:53:17Z",
  "btc_regime": "bear",
  "markets": [
   {
@@ -267,7 +267,7 @@
    "sma50_d": 738.609796,
    "sma200_d": 737.037999,
    "trend": "uptrend",
-   "atr_pct": 1.604927,
+   "atr_pct": 1.605023,
    "atr_percentile": 89.68254,
    "vol_regime": "high",
    "hurst": 0.467049,
