@@ -170,16 +170,16 @@
      "avg_cost": 0.09504239745,
      "entry_utc": "2026-12-14T08:48:45Z",
      "name": "Algorand",
-     "last_px": 0.1085,
-     "last_px_utc": "2026-12-23T23:14:36Z"
+     "last_px": 0.1086,
+     "last_px_utc": "2026-12-24T00:08:42Z"
     },
     "JST": {
      "qty": 3173.7851553738574,
      "avg_cost": 0.15809686893,
      "entry_utc": "2026-12-16T00:14:18Z",
      "name": "JUST",
-     "last_px": 0.16899,
-     "last_px_utc": "2026-12-23T23:14:36Z"
+     "last_px": 0.16905,
+     "last_px_utc": "2026-12-24T00:08:42Z"
     }
    },
    "last_rebalance_month": "2026-12"
@@ -191,7 +191,7 @@
   "spy_entry": 705.6426230163573,
   "btc_entry": 47050.39343999999,
   "spy_px": 734.4400024414062,
-  "btc_px": 47099.46,
+  "btc_px": 47055.93,
   "spy_date": "2026-12-23",
   "note": "50/50 SPY/BTC buy-and-hold from the same start, same 0.1% fee + 5 bp slippage at entry"
  },
@@ -301,15 +301,15 @@
   "ranked": 49
  },
  "watch_crypto": {
-  "asof": "2026-12-22",
+  "asof": "2026-12-23",
   "on": [
    {
     "sym": "JST",
-    "roc": 0.54751046998604
+    "roc": 0.6005113152163624
    },
    {
     "sym": "ALGO",
-    "roc": 0.40897435897435885
+    "roc": 0.3264311814859926
    }
   ],
   "selected": [
@@ -319,7 +319,7 @@
   "scanned": 37,
   "on_count": 2
  },
- "last_run_utc": "2026-12-23T23:14:36Z",
+ "last_run_utc": "2026-12-24T00:08:42Z",
  "kill_pause": false,
- "runtime_s": 5.8
+ "runtime_s": 6.9
 }
