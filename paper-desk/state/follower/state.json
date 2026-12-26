@@ -170,16 +170,16 @@
      "avg_cost": 0.09504239745,
      "entry_utc": "2026-12-14T08:48:45Z",
      "name": "Algorand",
-     "last_px": 0.1087,
-     "last_px_utc": "2026-12-26T00:11:26Z"
+     "last_px": 0.1091,
+     "last_px_utc": "2026-12-26T01:09:39Z"
     },
     "JST": {
      "qty": 3173.7851553738574,
      "avg_cost": 0.15809686893,
      "entry_utc": "2026-12-16T00:14:18Z",
      "name": "JUST",
-     "last_px": 0.16997,
-     "last_px_utc": "2026-12-26T00:11:26Z"
+     "last_px": 0.17,
+     "last_px_utc": "2026-12-26T01:09:39Z"
     }
    },
    "last_rebalance_month": "2026-12"
@@ -191,7 +191,7 @@
   "spy_entry": 705.6426230163573,
   "btc_entry": 47050.39343999999,
   "spy_px": 740.22998046875,
-  "btc_px": 49803.57,
+  "btc_px": 49813.04,
   "spy_date": "2026-12-24",
   "note": "50/50 SPY/BTC buy-and-hold from the same start, same 0.1% fee + 5 bp slippage at entry"
  },
@@ -319,7 +319,7 @@
   "scanned": 37,
   "on_count": 2
  },
- "last_run_utc": "2026-12-26T00:11:26Z",
+ "last_run_utc": "2026-12-26T01:09:39Z",
  "kill_pause": false,
- "runtime_s": 5.1
+ "runtime_s": 6.9
 }
