@@ -1,6 +1,6 @@
 {
  "title": "Signal Follower bot (PAPER TRADING - virtual money, not financial advice)",
- "generated_utc": "2026-12-25T23:49:26Z",
+ "generated_utc": "2026-12-26T00:11:26Z",
  "start_utc": "2026-12-14T08:48:45Z",
  "start_equity_usd": 10000.0,
  "equity_usd": 10402.91,
@@ -27,12 +27,12 @@
  },
  "benchmark": {
   "name": "50% SPY / 50% BTC buy & hold",
-  "equity_usd": 10541.65,
-  "pnl_pct": 5.416,
+  "equity_usd": 10527.13,
+  "pnl_pct": 5.271,
   "max_drawdown_pct": -6.007,
   "spy_px": 740.22998046875,
   "spy_date": "2026-12-24",
-  "btc_px": 49940.32
+  "btc_px": 49803.57
  },
  "positions": [
   {
@@ -117,7 +117,7 @@
    "unrealized_pnl": 71.85005279977821,
    "unrealized_pct": 14.370010559955638,
    "entry_utc": "2026-12-14T08:48:45Z",
-   "last_px_utc": "2026-12-25T23:49:26Z"
+   "last_px_utc": "2026-12-26T00:11:26Z"
   },
   {
    "sleeve": "crypto",
@@ -131,7 +131,7 @@
    "unrealized_pnl": 37.68276713777425,
    "unrealized_pct": 7.510035556274697,
    "entry_utc": "2026-12-16T00:14:18Z",
-   "last_px_utc": "2026-12-25T23:49:26Z"
+   "last_px_utc": "2026-12-26T00:11:26Z"
   }
  ],
  "open_positions": 7,
@@ -384,15 +384,15 @@
   "ranked": 49
  },
  "watch_crypto": {
-  "asof": "2026-12-24",
+  "asof": "2026-12-25",
   "on": [
    {
     "sym": "JST",
-    "roc": 0.5943449048152296
+    "roc": 0.5931170292573145
    },
    {
     "sym": "ALGO",
-    "roc": 0.26666666666666683
+    "roc": 0.11806981519507187
    }
   ],
   "selected": [
