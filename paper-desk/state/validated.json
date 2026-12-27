@@ -1,6 +1,6 @@
 {
  "agent": "Validator",
- "generated_utc": "2026-12-26T01:09:39Z",
+ "generated_utc": "2026-12-27T01:39:47Z",
  "cost_multiplier": 1.5,
  "criteria": {
   "min_trades": 8,
@@ -35,8 +35,8 @@
     "win_rate": 0.034483,
     "best_trade": 0.01648,
     "sum_ex_best": -0.340128,
-    "half1": -0.171267,
-    "half2": -0.12978,
+    "half1": -0.184568,
+    "half2": -0.115586,
     "exposure": 0.037291
    }
   },
@@ -61,9 +61,36 @@
     "win_rate": 0.0,
     "best_trade": -0.002098,
     "sum_ex_best": -0.270167,
-    "half1": -0.11324,
-    "half2": -0.143132,
+    "half1": -0.128388,
+    "half2": -0.128239,
     "exposure": 0.021499
+   }
+  },
+  {
+   "id": "macd:36-78-27:NEAR",
+   "family": "macd",
+   "symbol": "NEAR",
+   "verdict": "REJECT",
+   "reasons": [
+    "net_positive",
+    "sharpe",
+    "profit_factor",
+    "max_drawdown"
+   ],
+   "oos": {
+    "trades": 42,
+    "total_return": -0.287242,
+    "cagr": -0.431274,
+    "sharpe": -0.599901,
+    "max_dd": -0.535302,
+    "profit_factor": 0.856949,
+    "expectancy": -0.004374,
+    "win_rate": 0.238095,
+    "best_trade": 0.47325,
+    "sum_ex_best": -0.656939,
+    "half1": 0.165852,
+    "half2": -0.388638,
+    "exposure": 0.256469
    }
   },
   {
@@ -88,33 +115,6 @@
     "half1": 0.044682,
     "half2": -0.026904,
     "exposure": 0.03672
-   }
-  },
-  {
-   "id": "macd:36-78-27:NEAR",
-   "family": "macd",
-   "symbol": "NEAR",
-   "verdict": "REJECT",
-   "reasons": [
-    "net_positive",
-    "sharpe",
-    "profit_factor",
-    "max_drawdown"
-   ],
-   "oos": {
-    "trades": 42,
-    "total_return": -0.32905,
-    "cagr": -0.485778,
-    "sharpe": -0.743479,
-    "max_dd": -0.535302,
-    "profit_factor": 0.819364,
-    "expectancy": -0.005776,
-    "win_rate": 0.238095,
-    "best_trade": 0.47325,
-    "sum_ex_best": -0.715841,
-    "half1": 0.079843,
-    "half2": -0.378659,
-    "exposure": 0.258371
    }
   },
   {
@@ -150,19 +150,19 @@
     "profit_factor"
    ],
    "oos": {
-    "trades": 62,
-    "total_return": -0.110709,
-    "cagr": -0.177618,
-    "sharpe": -0.889386,
+    "trades": 61,
+    "total_return": -0.095256,
+    "cagr": -0.153664,
+    "sharpe": -0.747931,
     "max_dd": -0.142734,
-    "profit_factor": 0.708537,
-    "expectancy": -0.001798,
-    "win_rate": 0.306452,
+    "profit_factor": 0.741638,
+    "expectancy": -0.001547,
+    "win_rate": 0.311475,
     "best_trade": 0.029959,
-    "sum_ex_best": -0.141408,
-    "half1": -0.030745,
+    "sum_ex_best": -0.124342,
+    "half1": -0.013902,
     "half2": -0.0825,
-    "exposure": 0.064878
+    "exposure": 0.064307
    }
   },
   {
@@ -211,6 +211,31 @@
     "half1": -0.075824,
     "half2": -0.136946,
     "exposure": 0.047374
+   }
+  },
+  {
+   "id": "donchian:120-48:NEAR",
+   "family": "donchian",
+   "symbol": "NEAR",
+   "verdict": "REJECT",
+   "reasons": [
+    "sharpe",
+    "max_drawdown"
+   ],
+   "oos": {
+    "trades": 16,
+    "total_return": 0.048608,
+    "cagr": 0.082319,
+    "sharpe": 0.443588,
+    "max_dd": -0.408938,
+    "profit_factor": 1.430096,
+    "expectancy": 0.01835,
+    "win_rate": 0.25,
+    "best_trade": 0.800107,
+    "sum_ex_best": -0.506502,
+    "half1": -0.173731,
+    "half2": 0.269088,
+    "exposure": 0.204909
    }
   }
  ],
