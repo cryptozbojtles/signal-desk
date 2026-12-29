@@ -1,6 +1,6 @@
 {
  "agent": "Market Scout",
- "generated_utc": "2026-12-29T20:39:08Z",
+ "generated_utc": "2026-12-29T20:52:19Z",
  "btc_regime": "bear",
  "markets": [
   {
@@ -262,35 +262,35 @@
    "symbol": "SPY",
    "kind": "stock",
    "bar": "1d",
-   "price": 736.445007,
+   "price": 736.097473,
    "last_bar_utc": "2026-12-29 00:00:00+00:00",
-   "sma50_d": 737.409497,
-   "sma200_d": 737.771375,
+   "sma50_d": 737.402546,
+   "sma200_d": 737.769637,
    "trend": "downtrend",
-   "atr_pct": 1.48008,
+   "atr_pct": 1.480778,
    "atr_percentile": 83.333333,
    "vol_regime": "high",
-   "hurst": 0.466418,
+   "hurst": 0.466433,
    "hurst_label": "random-walk",
-   "rsi14": 54.636146,
-   "rsi14_daily": 54.636146
+   "rsi14": 54.441254,
+   "rsi14_daily": 54.441254
   },
   {
    "symbol": "QQQ",
    "kind": "stock",
    "bar": "1d",
-   "price": 674.859985,
+   "price": 674.150024,
    "last_bar_utc": "2026-12-29 00:00:00+00:00",
-   "sma50_d": 671.1566,
-   "sma200_d": 689.3654,
+   "sma50_d": 671.142401,
+   "sma200_d": 689.361851,
    "trend": "mixed",
-   "atr_pct": 2.169453,
+   "atr_pct": 2.171737,
    "atr_percentile": 78.174603,
    "vol_regime": "high",
-   "hurst": 0.504268,
+   "hurst": 0.50428,
    "hurst_label": "random-walk",
-   "rsi14": 54.091627,
-   "rsi14_daily": 54.091627
+   "rsi14": 53.801698,
+   "rsi14_daily": 53.801698
   }
  ],
  "changes": [],
