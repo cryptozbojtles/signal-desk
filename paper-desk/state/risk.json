@@ -1,6 +1,6 @@
 {
  "agent": "Risk Officer",
- "generated_utc": "2026-12-29T19:54:05Z",
+ "generated_utc": "2026-12-29T20:39:11Z",
  "kill": false,
  "equity": 9926.537356,
  "peak_equity": 10011.286288,
@@ -19,23 +19,50 @@
  "flags": [],
  "vetoes": [],
  "approved_targets": {
-  "ADA": {
+  "XRP": {
    "weight": 0.0,
-   "strategy": "vol_breakout:12-3.5-12:ADA",
+   "strategy": "vol_breakout:48-2.5-48:XRP",
    "stop": null,
    "signal_entry": null,
    "signal_since": null,
-   "asset_vol": 0.765131,
-   "weight_if_in": 0.1109
+   "asset_vol": 0.699096,
+   "weight_if_in": 0.076764
+  },
+  "SUI": {
+   "weight": 0.0,
+   "strategy": "vol_breakout:48-2.5-48:SUI",
+   "stop": null,
+   "signal_entry": null,
+   "signal_since": null,
+   "asset_vol": 0.844219,
+   "weight_if_in": 0.063568
   },
   "ENA": {
    "weight": 0.0,
-   "strategy": "vol_breakout:24-3.0-48:ENA",
+   "strategy": "vol_breakout:48-2.5-48:ENA",
    "stop": null,
    "signal_entry": null,
    "signal_since": null,
-   "asset_vol": 1.231221,
-   "weight_if_in": 0.068918
+   "asset_vol": 1.231501,
+   "weight_if_in": 0.043577
+  },
+  "DOT": {
+   "weight": 0.0,
+   "strategy": "vol_breakout:48-2.5-48:DOT",
+   "stop": null,
+   "signal_entry": null,
+   "signal_since": null,
+   "asset_vol": 0.925819,
+   "weight_if_in": 0.057966
+  },
+  "ETH": {
+   "weight": 0.0,
+   "strategy": "vol_breakout:48-2.5-48:ETH",
+   "stop": null,
+   "signal_entry": null,
+   "signal_since": null,
+   "asset_vol": 0.79459,
+   "weight_if_in": 0.067539
   }
  }
 }

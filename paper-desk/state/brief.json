@@ -1,7 +1,7 @@
 {
  "title": "Paper Desk brief data (PAPER TRADING - simulated money, not financial advice)",
- "generated_utc": "2026-12-29T19:54:05Z",
- "headline": "Flat (no open positions). 2 strategy(ies) approved by the Validator.",
+ "generated_utc": "2026-12-29T20:39:11Z",
+ "headline": "Flat (no open positions). 5 strategy(ies) approved by the Validator.",
  "how_to_read": "All money is simulated (virtual 10,000 USD start). Times are UTC (Warsaw = UTC+1 in winter). trades_last_24h lists every paper fill in the last 24 hours; filter by time_utc for 'since last brief'.",
  "urls": {
   "page": "https://cryptozbojtles.github.io/signal-desk/desk.html",
@@ -45,84 +45,84 @@
     "trend": "downtrend",
     "vol_regime": "normal",
     "hurst": "random-walk",
-    "rsi14": 33.436413
+    "rsi14": 31.254387
    },
    {
     "symbol": "ETH",
     "trend": "downtrend",
     "vol_regime": "normal",
     "hurst": "mean-reverting",
-    "rsi14": 33.940713
+    "rsi14": 32.647616
    },
    {
     "symbol": "SOL",
     "trend": "downtrend",
     "vol_regime": "normal",
     "hurst": "mean-reverting",
-    "rsi14": 42.498102
+    "rsi14": 38.780751
    },
    {
     "symbol": "XRP",
     "trend": "downtrend",
     "vol_regime": "normal",
     "hurst": "random-walk",
-    "rsi14": 30.810737
+    "rsi14": 30.533754
    },
    {
     "symbol": "BNB",
     "trend": "downtrend",
     "vol_regime": "normal",
     "hurst": "random-walk",
-    "rsi14": 40.199787
+    "rsi14": 36.735549
    },
    {
     "symbol": "DOGE",
     "trend": "downtrend",
     "vol_regime": "normal",
     "hurst": "random-walk",
-    "rsi14": 33.956772
+    "rsi14": 31.71958
    },
    {
     "symbol": "ADA",
     "trend": "downtrend",
     "vol_regime": "normal",
     "hurst": "mean-reverting",
-    "rsi14": 41.452614
+    "rsi14": 39.991174
    },
    {
     "symbol": "LINK",
     "trend": "downtrend",
     "vol_regime": "normal",
     "hurst": "random-walk",
-    "rsi14": 34.14468
+    "rsi14": 33.282475
    },
    {
     "symbol": "AVAX",
     "trend": "downtrend",
     "vol_regime": "low",
     "hurst": "mean-reverting",
-    "rsi14": 35.169386
+    "rsi14": 34.308228
    },
    {
     "symbol": "LTC",
     "trend": "downtrend",
     "vol_regime": "normal",
     "hurst": "random-walk",
-    "rsi14": 42.998408
+    "rsi14": 42.118351
    },
    {
     "symbol": "SUI",
     "trend": "downtrend",
     "vol_regime": "normal",
     "hurst": "mean-reverting",
-    "rsi14": 38.577239
+    "rsi14": 36.916497
    },
    {
     "symbol": "BCH",
     "trend": "downtrend",
     "vol_regime": "normal",
     "hurst": "random-walk",
-    "rsi14": 33.697131
+    "rsi14": 31.958611
    },
    {
     "symbol": "DOT",
@@ -136,123 +136,223 @@
     "trend": "downtrend",
     "vol_regime": "normal",
     "hurst": "mean-reverting",
-    "rsi14": 66.685021
+    "rsi14": 60.580998
    },
    {
     "symbol": "ENA",
     "trend": "mixed",
     "vol_regime": "normal",
     "hurst": "mean-reverting",
-    "rsi14": 29.86268
+    "rsi14": 26.294654
    },
    {
     "symbol": "SPY",
     "trend": "downtrend",
     "vol_regime": "high",
     "hurst": "random-walk",
-    "rsi14": 54.358979
+    "rsi14": 54.636146
    },
    {
     "symbol": "QQQ",
     "trend": "mixed",
     "vol_regime": "high",
     "hurst": "random-walk",
-    "rsi14": 53.850482
+    "rsi14": 54.091627
    }
   ]
  },
  "research": {
-  "generated_utc": "2026-12-29T01:01:44Z",
+  "generated_utc": "2026-12-29T20:39:11Z",
   "tested": 540,
-  "passed_gate": 18,
+  "passed_gate": 11,
   "candidates": [
+   "vol_breakout:48-2.5-48:ETH",
    "vol_breakout:48-2.5-48:SUI",
-   "vol_breakout:48-2.5-48:DOT",
    "macd:36-78-27:NEAR",
+   "vol_breakout:48-2.5-48:DOT",
    "rsi_mr:7-20-55:BNB",
-   "vol_breakout:12-3.5-12:ADA",
-   "donchian:120-48:NEAR",
-   "vol_breakout:4-2.5-8:LINK",
-   "vol_breakout:24-3.0-48:ENA",
-   "vol_breakout:24-3.0-48:AVAX"
+   "vol_breakout:48-2.5-48:XRP",
+   "vol_breakout:48-2.5-48:ENA"
   ],
   "fail_counts": {
-   "min_trades": 117,
-   "positive_expectancy": 390,
-   "sharpe": 505,
-   "max_drawdown": 337,
-   "profit_factor": 428,
-   "not_one_trade": 477,
-   "stable_halves": 494
+   "min_trades": 111,
+   "positive_expectancy": 427,
+   "sharpe": 515,
+   "max_drawdown": 339,
+   "profit_factor": 457,
+   "not_one_trade": 494,
+   "stable_halves": 510
   }
  },
  "validator": {
-  "generated_utc": "2026-12-29T01:01:44Z",
-  "approved": [
-   "vol_breakout:12-3.5-12:ADA",
-   "vol_breakout:24-3.0-48:ENA"
+  "generated_utc": "2026-12-29T20:39:11Z",
+  "window": "in-sample (first 75%) + holdout (most recent 25%)",
+  "holdout_window": [
+   "2026-06-30 08:00:00+00:00",
+   "2026-12-29 19:00:00+00:00"
   ],
-  "rejected": [
+  "approved": [
+   "vol_breakout:48-2.5-48:ETH",
+   "vol_breakout:48-2.5-48:SUI",
+   "vol_breakout:48-2.5-48:DOT",
+   "vol_breakout:48-2.5-48:XRP",
+   "vol_breakout:48-2.5-48:ENA"
+  ],
+  "approved_details": [
+   {
+    "id": "vol_breakout:48-2.5-48:ETH",
+    "holdout": {
+     "trades": 20,
+     "total_return": 0.078408,
+     "sharpe": 0.94728,
+     "profit_factor": 1.754393,
+     "max_dd": -0.12041,
+     "win_rate": 0.05
+    }
+   },
    {
     "id": "vol_breakout:48-2.5-48:SUI",
-    "reasons": [
-     "net_positive",
-     "sharpe",
-     "profit_factor"
-    ]
+    "holdout": {
+     "trades": 16,
+     "total_return": 0.193108,
+     "sharpe": 1.720448,
+     "profit_factor": 2.926993,
+     "max_dd": -0.079012,
+     "win_rate": 0.1875
+    }
    },
    {
     "id": "vol_breakout:48-2.5-48:DOT",
-    "reasons": [
-     "net_positive",
-     "sharpe",
-     "profit_factor"
-    ]
+    "holdout": {
+     "trades": 10,
+     "total_return": 0.087993,
+     "sharpe": 1.063286,
+     "profit_factor": 2.086467,
+     "max_dd": -0.147004,
+     "win_rate": 0.2
+    }
    },
+   {
+    "id": "vol_breakout:48-2.5-48:XRP",
+    "holdout": {
+     "trades": 17,
+     "total_return": 0.217348,
+     "sharpe": 1.815218,
+     "profit_factor": 2.826381,
+     "max_dd": -0.140643,
+     "win_rate": 0.117647
+    }
+   },
+   {
+    "id": "vol_breakout:48-2.5-48:ENA",
+    "holdout": {
+     "trades": 22,
+     "total_return": 0.225312,
+     "sharpe": 1.564984,
+     "profit_factor": 2.356642,
+     "max_dd": -0.218476,
+     "win_rate": 0.045455
+    }
+   }
+  ],
+  "rejected": [
    {
     "id": "macd:36-78-27:NEAR",
     "reasons": [
-     "net_positive",
-     "sharpe",
-     "profit_factor",
-     "max_drawdown"
-    ]
+     "holdout_net_positive",
+     "holdout_profit_factor"
+    ],
+    "holdout": {
+     "trades": 37,
+     "total_return": -0.301762,
+     "sharpe": -0.936925,
+     "profit_factor": 0.808245,
+     "max_dd": -0.535302,
+     "win_rate": 0.189189
+    }
    },
    {
     "id": "rsi_mr:7-20-55:BNB",
     "reasons": [
-     "sharpe"
-    ]
-   },
-   {
-    "id": "donchian:120-48:NEAR",
-    "reasons": [
-     "sharpe",
-     "max_drawdown"
-    ]
-   },
-   {
-    "id": "vol_breakout:4-2.5-8:LINK",
-    "reasons": [
-     "net_positive",
-     "sharpe",
-     "profit_factor"
-    ]
-   },
-   {
-    "id": "vol_breakout:24-3.0-48:AVAX",
-    "reasons": [
-     "net_positive",
-     "sharpe",
-     "profit_factor"
-    ]
+     "holdout_net_positive",
+     "holdout_profit_factor"
+    ],
+    "holdout": {
+     "trades": 18,
+     "total_return": -0.020189,
+     "sharpe": -0.611038,
+     "profit_factor": 0.784746,
+     "max_dd": -0.059072,
+     "win_rate": 0.666667
+    }
    }
-  ]
+  ],
+  "holdout": {
+   "vol_breakout:48-2.5-48:ETH": {
+    "trades": 20,
+    "total_return": 0.078408,
+    "sharpe": 0.94728,
+    "profit_factor": 1.754393,
+    "max_dd": -0.12041,
+    "win_rate": 0.05
+   },
+   "vol_breakout:48-2.5-48:SUI": {
+    "trades": 16,
+    "total_return": 0.193108,
+    "sharpe": 1.720448,
+    "profit_factor": 2.926993,
+    "max_dd": -0.079012,
+    "win_rate": 0.1875
+   },
+   "macd:36-78-27:NEAR": {
+    "trades": 37,
+    "total_return": -0.301762,
+    "sharpe": -0.936925,
+    "profit_factor": 0.808245,
+    "max_dd": -0.535302,
+    "win_rate": 0.189189
+   },
+   "vol_breakout:48-2.5-48:DOT": {
+    "trades": 10,
+    "total_return": 0.087993,
+    "sharpe": 1.063286,
+    "profit_factor": 2.086467,
+    "max_dd": -0.147004,
+    "win_rate": 0.2
+   },
+   "rsi_mr:7-20-55:BNB": {
+    "trades": 18,
+    "total_return": -0.020189,
+    "sharpe": -0.611038,
+    "profit_factor": 0.784746,
+    "max_dd": -0.059072,
+    "win_rate": 0.666667
+   },
+   "vol_breakout:48-2.5-48:XRP": {
+    "trades": 17,
+    "total_return": 0.217348,
+    "sharpe": 1.815218,
+    "profit_factor": 2.826381,
+    "max_dd": -0.140643,
+    "win_rate": 0.117647
+   },
+   "vol_breakout:48-2.5-48:ENA": {
+    "trades": 22,
+    "total_return": 0.225312,
+    "sharpe": 1.564984,
+    "profit_factor": 2.356642,
+    "max_dd": -0.218476,
+    "win_rate": 0.045455
+   }
+  }
  },
  "portfolio": {
   "kept": [
-   "vol_breakout:12-3.5-12:ADA",
-   "vol_breakout:24-3.0-48:ENA"
+   "vol_breakout:48-2.5-48:XRP",
+   "vol_breakout:48-2.5-48:SUI",
+   "vol_breakout:48-2.5-48:ENA",
+   "vol_breakout:48-2.5-48:DOT",
+   "vol_breakout:48-2.5-48:ETH"
   ],
   "merged": [],
   "gross_target": 0.0
@@ -278,7 +378,7 @@
    "code": "01",
    "name": "Market Scout",
    "role": "Hourly: trend, volatility regime, Hurst, RSI, BTC regime. Never recommends trades",
-   "last_run_utc": "2026-12-29T19:54:04Z",
+   "last_run_utc": "2026-12-29T20:39:08Z",
    "status": "ok",
    "output": "17 markets read, BTC regime bear, 0 regime changes"
   },
@@ -286,31 +386,31 @@
    "code": "02",
    "name": "Strategy Researcher",
    "role": "Nightly ~01:00 UTC: 6 strategy families x 6 parameter sets x each coin, 7-test gate on in-sample data",
-   "last_run_utc": "2026-12-29T01:01:44Z",
+   "last_run_utc": "2026-12-29T20:39:11Z",
    "status": "ok",
-   "output": "540 strategies tested, 18 passed the 7-test gate, 9 sent to the Validator"
+   "output": "540 strategies tested, 11 passed the 7-test gate, 7 sent to the Validator"
   },
   "03": {
    "code": "03",
    "name": "Validator",
    "role": "After research: re-tests gate winners on out-of-sample data at 1.5x costs. Accept/reject only",
-   "last_run_utc": "2026-12-29T01:01:44Z",
+   "last_run_utc": "2026-12-29T20:39:11Z",
    "status": "ok",
-   "output": "2 approved, 7 rejected"
+   "output": "5 approved, 2 rejected"
   },
   "04": {
    "code": "04",
    "name": "Portfolio Manager",
    "role": "Hourly: merges correlated bets, inverse-vol sizing to ~12% vol, max 50% per position",
-   "last_run_utc": "2026-12-29T19:54:05Z",
+   "last_run_utc": "2026-12-29T20:39:11Z",
    "status": "ok",
-   "output": "2 strategies kept, 0 merged, gross target 0.00x"
+   "output": "5 strategies kept, 0 merged, gross target 0.00x"
   },
   "05": {
    "code": "05",
    "name": "Risk Officer",
    "role": "Hourly: 3x max gross (final veto), -10% DD halves size, -20% DD flat, -2% day halt, kill switch",
-   "last_run_utc": "2026-12-29T19:54:05Z",
+   "last_run_utc": "2026-12-29T20:39:11Z",
    "status": "ok",
    "output": "ok, drawdown -0.8%, day -0.00%, approved gross 0.00x"
   },
@@ -318,7 +418,7 @@
    "code": "06",
    "name": "Execution Trader",
    "role": "Hourly: paper fills at latest public price with 0.05% fee + 2bp slippage; ledger from 10,000 USD",
-   "last_run_utc": "2026-12-29T19:54:05Z",
+   "last_run_utc": "2026-12-29T20:39:11Z",
    "status": "ok",
    "output": "0 paper fills, equity 9,926.54 USD, 0 open positions"
   },
@@ -326,7 +426,7 @@
    "code": "00",
    "name": "Chief of Staff",
    "role": "Writes brief.json for the human briefs (2x daily), relays kill status",
-   "last_run_utc": "2026-12-29T18:55:46Z",
+   "last_run_utc": "2026-12-29T19:54:05Z",
    "status": "ok",
    "output": "brief.json written"
   }
@@ -345,24 +445,39 @@
  },
  "disclaimer": "PAPER TRADING ONLY. No exchange keys, no orders, no real money. Not financial advice.",
  "last_run": {
-  "start_utc": "2026-12-29T19:53:54Z",
-  "end_utc": "2026-12-29T19:54:12Z",
+  "start_utc": "2026-12-29T20:38:57Z",
+  "end_utc": "2026-12-29T20:39:20Z",
   "trigger": "Manual",
   "event": "workflow_dispatch",
-  "run_number": 479,
-  "run_id": "52601037223",
-  "run_url": "https://github.com/cryptozbojtles/signal-desk/actions/runs/52601037223",
-  "research_ran": false,
+  "run_number": 480,
+  "run_id": "52609008945",
+  "run_url": "https://github.com/cryptozbojtles/signal-desk/actions/runs/52609008945",
+  "research_ran": true,
   "data_fetched": 15,
   "data_failed": 0,
-  "runtime_s": 17.6,
+  "runtime_s": 22.7,
   "outcome": "ok",
   "follower": "ok",
-  "next_expected_scheduled_utc": "2026-12-29T20:54:12Z",
+  "next_expected_scheduled_utc": "2026-12-29T21:39:20Z",
   "next_expected_note": "the desk loop dispatches the desk about 58-60 minutes after its previous dispatch; this is only a rough estimate",
   "schedule": "hourly (self-chaining loop; GitHub cron as backup): .github/workflows/desk-loop.yml dispatches paper-desk.yml about once an hour; runs it starts show as Manual (workflow_dispatch). GitHub cron 23 * * * * is kept as backup"
  },
  "runs": [
+  {
+   "start_utc": "2026-12-29T20:38:57Z",
+   "end_utc": "2026-12-29T20:39:20Z",
+   "trigger": "Manual",
+   "event": "workflow_dispatch",
+   "run_number": 480,
+   "run_id": "52609008945",
+   "run_url": "https://github.com/cryptozbojtles/signal-desk/actions/runs/52609008945",
+   "research_ran": true,
+   "data_fetched": 15,
+   "data_failed": 0,
+   "runtime_s": 22.7,
+   "outcome": "ok",
+   "follower": "ok"
+  },
   {
    "start_utc": "2026-12-29T19:53:54Z",
    "end_utc": "2026-12-29T19:54:12Z",
@@ -497,27 +612,12 @@
    "runtime_s": 12.8,
    "outcome": "ok",
    "follower": "ok"
-  },
-  {
-   "start_utc": "2026-12-29T13:11:24Z",
-   "end_utc": "2026-12-29T13:11:42Z",
-   "trigger": "Manual",
-   "event": "workflow_dispatch",
-   "run_number": 470,
-   "run_id": "52527768395",
-   "run_url": "https://github.com/cryptozbojtles/signal-desk/actions/runs/52527768395",
-   "research_ran": false,
-   "data_fetched": 15,
-   "data_failed": 0,
-   "runtime_s": 18.0,
-   "outcome": "ok",
-   "follower": "ok"
   }
  ],
  "follower": {
-  "equity_usd": 10427.54,
-  "pnl_usd": 427.54,
-  "pnl_pct": 4.275,
+  "equity_usd": 10428.89,
+  "pnl_usd": 428.89,
+  "pnl_pct": 4.289,
   "cash_usd": 3956.7,
   "max_drawdown_pct": -1.303,
   "start_utc": "2026-12-14T08:48:45Z",
@@ -525,15 +625,15 @@
   "trades_total": 11,
   "trades_last_12h": 0,
   "trades_last_12h_list": [],
-  "generated_utc": "2026-12-29T19:54:05Z",
+  "generated_utc": "2026-12-29T20:39:11Z",
   "benchmark": {
    "name": "50% SPY / 50% BTC buy & hold",
-   "equity_usd": 10306.27,
-   "pnl_pct": 3.063,
+   "equity_usd": 10316.77,
+   "pnl_pct": 3.168,
    "max_drawdown_pct": -6.007,
    "spy_px": 738.5800170898438,
    "spy_date": "2026-12-28",
-   "btc_px": 47833.22
+   "btc_px": 47932.11
   },
   "positions": [
    {
@@ -561,7 +661,7 @@
     "symbol": "MA",
     "sleeve": "stocks",
     "value_usd": 1029.73,
-    "weight_pct": 9.88,
+    "weight_pct": 9.87,
     "unrealized_pnl_usd": 29.73
    },
    {
@@ -574,16 +674,16 @@
    {
     "symbol": "ALGO",
     "sleeve": "crypto",
-    "value_usd": 595.0,
-    "weight_pct": 5.71,
-    "unrealized_pnl_usd": 95.0
+    "value_usd": 594.47,
+    "weight_pct": 5.7,
+    "unrealized_pnl_usd": 94.47
    },
    {
     "symbol": "JST",
     "sleeve": "crypto",
-    "value_usd": 572.68,
-    "weight_pct": 5.49,
-    "unrealized_pnl_usd": 70.91
+    "value_usd": 574.55,
+    "weight_pct": 5.51,
+    "unrealized_pnl_usd": 72.78
    }
   ],
   "next": "Stocks: next monthly rebalance on the first US market day of January 2027 (expected Mon 04 Jan 2027), using the month-end closes; between rebalances the stock slots are held. Crypto: re-checks MACD 19/39/9 on every run (hourly); signals flip when a new UTC daily bar closes (00:00 UTC = 01:00 Warsaw), and the crypto sleeve is re-equalised once a month (first run of the month). Right now 2 of 37 scanned coins have MACD on, so 2 crypto slot(s) of 10 are filled.",
