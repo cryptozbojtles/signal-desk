@@ -133,16 +133,18 @@ def stock_ranking(frames,cut=None):
     ok=[r for r in rows_ if r["above"] and r["roc"]>0]
     for i,r in enumerate(rows_,1): r["rank"]=i
     return ok[:STOCK_K],rows_,ok
-def crypto_signals(frames):
-    """MACD 19/39/9 long when MACD>signal and MACD>0 (completed daily bars); cap 10 by 6m ROC."""
-    f,s,g=MACD; rows_=[]
+def crypto_signals(frames,held=None):
+    """MACD 19/39/9 long when MACD>signal and MACD>0 (completed daily bars); new buys require 6m ROC > 0; existing holdings exit only on normal MACD rule; cap 10 by 6m ROC."""
+    held=set(held or ()); f,s,g=MACD; rows_=[]
     for sym,v in frames.items():
         c=v["df"].close
         if len(c)<200: continue
         m=c.ewm(span=f,adjust=False,min_periods=f).mean()-c.ewm(span=s,adjust=False,min_periods=s).mean(); sg=m.ewm(span=g,adjust=False).mean()
         on=bool((m.iloc[-1]>sg.iloc[-1]) and (m.iloc[-1]>0)); roc=float(c.iloc[-1]/c.iloc[-1-LOOK]-1) if len(c)>LOOK else float("nan")
-        rows_.append(dict(sym=sym,on=on,roc=roc,macd=float(m.iloc[-1]),signal=float(sg.iloc[-1]),asof=str(c.index[-1].date())))
-    on=[r for r in rows_ if r["on"]]; on.sort(key=lambda r:-(r["roc"] if np.isfinite(r["roc"]) else -1e9))
+        mom_ok=bool(np.isfinite(roc) and roc>0)
+        rows_.append(dict(sym=sym,on=on,roc=roc,mom_ok=mom_ok,macd=float(m.iloc[-1]),signal=float(sg.iloc[-1]),asof=str(c.index[-1].date())))
+    on=[r for r in rows_ if r["on"] and (r["sym"] in held or r["mom_ok"])]
+    on.sort(key=lambda r:-(r["roc"] if np.isfinite(r["roc"]) else -1e9))
     return on[:CRYPTO_CAP],on,rows_
 # ---------------- paper execution ----------------
 def sleeve_equity(sl): return sl["cash"]+sum(p["qty"]*p.get("last_px",p["avg_cost"]) for p in sl["positions"].values())
@@ -243,7 +245,7 @@ def run():
     for p_ in S["positions"].values():     # stock marks are completed US daily closes: label them with the bar date, not the run time
         if str(p_.get("last_px_utc","")).endswith("Z"): p_["last_px_utc"]=st["stocks_asof"] if first or sfr is not None else p_["last_px_utc"]
     # ---- crypto sleeve ----
-    csel,con,crows=crypto_signals(crypto); cr_by={r["sym"]:r for r in crows}; selsyms=[r["sym"] for r in csel]; pxc={s:v["px"] for s,v in crypto.items()}
+    csel,con,crows=crypto_signals(crypto,held=Cr["positions"].keys()); cr_by={r["sym"]:r for r in crows}; selsyms=[r["sym"] for r in csel]; pxc={s:v["px"] for s,v in crypto.items()}
     for s,p in Cr["positions"].items():
         if s in pxc: p["last_px"]=pxc[s]; p["last_px_utc"]=iso(now)
     mon_c=str(now.tz_localize(None).to_period("M")); rebal_c=(not first) and mon_c>Cr["last_rebalance_month"]
@@ -260,7 +262,8 @@ def run():
             if s not in pxc: continue
             r=cr_by[s]
             if s not in Cr["positions"]:
-                capn=f", ranked in the top {CRYPTO_CAP} by 6-month momentum ({pct(r['roc'])})" if len(con)>CRYPTO_CAP else f", 6-month momentum {pct(r['roc'])}"
+                if not r.get("mom_ok"): continue
+                capn=f", ranked in the top {CRYPTO_CAP} by 6-month momentum ({pct(r['roc'])}, > 0)" if len(con)>CRYPTO_CAP else f", 6-month momentum {pct(r['roc'])} (> 0)"
                 do_buy(Cr,"crypto",s,names.get(s,s),slot,pxc[s],f"BUY {s}: MACD 19/39/9 is on (MACD above its signal line and above zero){capn}; slot 1/{CRYPTO_CAP} of the crypto sleeve"+(f". Initial portfolio built from today's signals (daily bar {r['asof']})" if first else f"; daily bar {r['asof']}"),now,tr)
             elif rebal_c:
                 p=Cr["positions"][s]; diff=slot-p["qty"]*pxc[s]
@@ -301,7 +304,7 @@ def write_summary(st,names,now):
              equity_usd=round(eq,2),pnl_usd=round(eq-st["start_equity"],2),pnl_pct=round((eq/st["start_equity"]-1)*100,3),cash_usd=round(S["cash"]+Cr["cash"],2),
              invested_usd=round(eq-S["cash"]-Cr["cash"],2),max_drawdown_pct=round(mdd*100,3),
              sleeves=dict(stocks=dict(equity_usd=round(eq_s,2),cash_usd=round(S["cash"],2),positions=len(S["positions"]),target_pct=SPLIT["stocks"]*100,rule="SMA200 + 6m ROC, top 5 (monthly)"),
-                          crypto=dict(equity_usd=round(eq_c,2),cash_usd=round(Cr["cash"],2),positions=len(Cr["positions"]),target_pct=SPLIT["crypto"]*100,rule="MACD 19/39/9, max 10 positions")),
+                          crypto=dict(equity_usd=round(eq_c,2),cash_usd=round(Cr["cash"],2),positions=len(Cr["positions"]),target_pct=SPLIT["crypto"]*100,rule="MACD 19/39/9 + 6m ROC > 0 (new buys), max 10 positions")),
              benchmark=dict(name="50% SPY / 50% BTC buy & hold",equity_usd=round(beq,2),pnl_pct=round((beq/st["start_equity"]-1)*100,3),max_drawdown_pct=round(bmdd*100,3),spy_px=b["spy_px"],spy_date=b["spy_date"],btc_px=b["btc_px"]),
              positions=pos,open_positions=len(pos),trades_total=len(trs),trades_last_12h=len(last12),trades_last_12h_list=t12,
              recent_trades=list(reversed(trs[-20:])),next=nxt,watch_stocks=ws,watch_crypto=wc,split=SPLIT,params=st["params"],stocks_asof=st["stocks_asof"],

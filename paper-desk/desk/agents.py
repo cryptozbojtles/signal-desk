@@ -66,10 +66,10 @@ def gate(m):
 def researcher(data):
     cost=C.FEE+C.SLIP; btc=data["BTC"][0]; rows=[]
     for sym,(df,src) in data.items():
-        IS,_=split(df); bIS=btc.reindex(IS.index)
+        IS,_=split(df)
         for fam,(fn,grid) in FAMILIES.items():
             for p in grid:
-                r,tr,_=run_strategy(IS,bIS,fam,p,cost); m=BT.metrics(r,tr); ok,fails=gate(m)
+                r,tr,_=run_strategy(IS,btc,fam,p,cost); m=BT.metrics(r,tr); ok,fails=gate(m)
                 rows.append(dict(id=sid(fam,p,sym),family=fam,params=list(p),symbol=sym,passed=ok,failed_tests=fails,**m))
     df=pd.DataFrame(rows)
     cand=df[df.passed].sort_values("sharpe",ascending=False).groupby(["family","symbol"]).head(1)
@@ -89,14 +89,20 @@ def validator(data,research):
     for s in research.get("candidates",[]):
         fam,p,sym=parse(s)
         if sym not in data: verdicts.append(dict(id=s,verdict="REJECT",reasons=["no data"])); continue
-        _,OOS=split(data[sym][0]); r,tr,_=run_strategy(OOS,btc.reindex(OOS.index),fam,p,cost); m=BT.metrics(r,tr)
-        t=[("min_trades",m["trades"]>=C.VALID["min_trades"]),("net_positive",m["total_return"]>0),("sharpe",m["sharpe"]>C.VALID["min_sharpe"]),
-           ("profit_factor",m["profit_factor"]>C.VALID["min_pf"]),("max_drawdown",m["max_dd"]>C.VALID["max_dd"])]
+        IS,HO=split(data[sym][0])
+        r_is,tr_is,_=run_strategy(IS,btc,fam,p,cost); m_is=BT.metrics(r_is,tr_is)
+        r_ho,tr_ho,_=run_strategy(HO,btc,fam,p,cost); m_ho=BT.metrics(r_ho,tr_ho)
+        t=[("is_min_trades",m_is["trades"]>=C.GATE["min_trades"]),("is_net_positive",m_is["total_return"]>0),
+           ("is_sharpe",m_is["sharpe"]>C.GATE["min_sharpe"]),("is_profit_factor",m_is["profit_factor"]>C.GATE["min_pf"]),
+           ("is_max_drawdown",m_is["max_dd"]>C.GATE["max_dd"]),
+           ("holdout_net_positive",m_ho["total_return"]>C.HOLDOUT["min_return"]),
+           ("holdout_profit_factor",m_ho["profit_factor"]>C.HOLDOUT["min_pf"])]
         fails=[k for k,v in t if not v]
-        verdicts.append(dict(id=s,family=fam,symbol=sym,verdict="ACCEPT" if not fails else "REJECT",reasons=fails,oos=m))
+        verdicts.append(dict(id=s,family=fam,symbol=sym,verdict="ACCEPT" if not fails else "REJECT",reasons=fails,in_sample=m_is,holdout=m_ho,oos=m_ho))
     acc=[v["id"] for v in verdicts if v["verdict"]=="ACCEPT"]
-    res=clean(dict(agent="Validator",generated_utc=now_iso(),cost_multiplier=C.VALIDATOR_COST_MULT,criteria=C.VALID,window="out-of-sample (most recent 30%)",
-                   approved=acc,verdicts=verdicts,note="Accept/reject only; never edits a strategy."))
+    res=clean(dict(agent="Validator",generated_utc=now_iso(),cost_multiplier=C.VALIDATOR_COST_MULT,
+                   criteria=dict(in_sample=C.GATE,holdout=C.HOLDOUT),window="in-sample (first 75%) + holdout (most recent 25%)",
+                   approved=acc,verdicts=verdicts,note="Accept/reject only; never edits a strategy. Must pass gate on in-sample and be net positive with PF > 1 on 25% holdout."))
     save("validated.json",res); return res,f"{len(acc)} approved, {len(verdicts)-len(acc)} rejected"
 # ---------------- 04 Portfolio Manager ----------------
 def portfolio(data,validated):
@@ -106,7 +112,7 @@ def portfolio(data,validated):
     for s in appr:
         fam,p,sym=parse(s)
         if sym not in data: continue
-        df=data[sym][0]; r,tr,st=run_strategy(df,btc.reindex(df.index),fam,p,cost)
+        df=data[sym][0]; r,tr,st=run_strategy(df,btc,fam,p,cost)
         rets[s]=pd.Series(r,index=df.index).iloc[-24*180:]; states[s]=(st,df)
     kept=[]; merged=[]
     for s in rets:

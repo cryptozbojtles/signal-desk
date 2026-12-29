@@ -11,9 +11,10 @@ START_EQUITY=10000.0
 FEE=0.0005                                # 0.05% per side
 SLIP=0.0002                               # 2 bp per side
 VALIDATOR_COST_MULT=1.5
-IS_FRACTION=0.70                          # first 70% in-sample (research), last 30% out-of-sample (validator)
+IS_FRACTION=0.75                          # first 75% in-sample (research), most recent 25% holdout (validator)
 GATE=dict(min_trades=30,min_sharpe=0.8,max_dd=-0.35,min_pf=1.10)
 VALID=dict(min_trades=8,min_sharpe=0.5,max_dd=-0.30,min_pf=1.05)
+HOLDOUT=dict(min_return=0.0,min_pf=1.0)
 PORTFOLIO=dict(target_vol=0.12,max_position=0.50,corr_cap=0.70,vol_lookback_h=24*30,rebalance_band=0.02)
 RISK=dict(max_gross=3.0,dd_half=-0.10,dd_flat=-0.20,daily_halt=-0.02)
 RESEARCH_HOUR_UTC=1

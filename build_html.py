@@ -89,7 +89,8 @@ if R:
     while left:
         s0=left.pop(0); grp=[s0]+[s for s in left if cm.loc[s0,s]>0.7]; left=[s for s in left if s not in grp]; clusters.append(grp)
 html=open(os.path.join(HERE,"template.html"),encoding="utf-8").read()
-payload=dict(bt=BT,assets=assets,log=log[:400],clusters=clusters,universe=dict(crypto_skipped=U["crypto_skipped"][:40],crypto_failed=U["crypto_failed"],stocks_skipped=U["stocks_skipped"][:40],stocks_failed=U["stocks_failed"]))
+pit_p=os.path.join(D,"pit_stocks_backtest.json"); pit_stocks=json.load(open(pit_p)) if os.path.exists(pit_p) else None
+payload=dict(bt=BT,pit_stocks=pit_stocks,assets=assets,log=log[:400],clusters=clusters,universe=dict(crypto_skipped=U["crypto_skipped"][:40],crypto_failed=U["crypto_failed"],stocks_skipped=U["stocks_skipped"][:40],stocks_failed=U["stocks_failed"]))
 out=html.replace("/*__DATA__*/null",json.dumps(payload,separators=(",",":"),default=float).replace("</","<\\/"))
 try:  # Ask widget (instant explainer + Ask Crypto form); also re-injected by paper-desk/assemble_site.py
     sys.path.insert(0,os.path.join(HERE,"ask")); from ask_inject import build_ask_data, inject
