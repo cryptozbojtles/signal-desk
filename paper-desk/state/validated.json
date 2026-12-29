@@ -1,6 +1,6 @@
 {
  "agent": "Validator",
- "generated_utc": "2026-12-28T01:18:18Z",
+ "generated_utc": "2026-12-29T01:01:44Z",
  "cost_multiplier": 1.5,
  "criteria": {
   "min_trades": 8,
@@ -88,8 +88,8 @@
     "win_rate": 0.243902,
     "best_trade": 0.47325,
     "sum_ex_best": -0.624226,
-    "half1": 0.231455,
-    "half2": -0.401632,
+    "half1": 0.140365,
+    "half2": -0.353836,
     "exposure": 0.253995
    }
   },
@@ -102,19 +102,19 @@
     "sharpe"
    ],
    "oos": {
-    "trades": 18,
-    "total_return": 0.016576,
-    "cagr": 0.027779,
-    "sharpe": 0.479557,
+    "trades": 20,
+    "total_return": 0.003437,
+    "cagr": 0.005735,
+    "sharpe": 0.121078,
     "max_dd": -0.059072,
-    "profit_factor": 1.257171,
-    "expectancy": 0.000968,
-    "win_rate": 0.722222,
+    "profit_factor": 1.05268,
+    "expectancy": 0.000235,
+    "win_rate": 0.7,
     "best_trade": 0.013413,
-    "sum_ex_best": 0.004019,
-    "half1": 0.044682,
-    "half2": -0.026904,
-    "exposure": 0.03672
+    "sum_ex_best": -0.008705,
+    "half1": -0.00306,
+    "half2": 0.006516,
+    "exposure": 0.039384
    }
   },
   {
@@ -137,6 +137,31 @@
     "half1": 0.12154,
     "half2": -0.00031,
     "exposure": 0.030441
+   }
+  },
+  {
+   "id": "donchian:120-48:NEAR",
+   "family": "donchian",
+   "symbol": "NEAR",
+   "verdict": "REJECT",
+   "reasons": [
+    "sharpe",
+    "max_drawdown"
+   ],
+   "oos": {
+    "trades": 16,
+    "total_return": 0.048608,
+    "cagr": 0.082319,
+    "sharpe": 0.443588,
+    "max_dd": -0.408938,
+    "profit_factor": 1.430096,
+    "expectancy": 0.01835,
+    "win_rate": 0.25,
+    "best_trade": 0.800107,
+    "sum_ex_best": -0.506502,
+    "half1": -0.134454,
+    "half2": 0.211498,
+    "exposure": 0.204909
    }
   },
   {
@@ -163,31 +188,6 @@
     "half1": 0.003236,
     "half2": -0.084432,
     "exposure": 0.065259
-   }
-  },
-  {
-   "id": "donchian:120-48:NEAR",
-   "family": "donchian",
-   "symbol": "NEAR",
-   "verdict": "REJECT",
-   "reasons": [
-    "sharpe",
-    "max_drawdown"
-   ],
-   "oos": {
-    "trades": 16,
-    "total_return": 0.048608,
-    "cagr": 0.082319,
-    "sharpe": 0.443588,
-    "max_dd": -0.408938,
-    "profit_factor": 1.430096,
-    "expectancy": 0.01835,
-    "win_rate": 0.25,
-    "best_trade": 0.800107,
-    "sum_ex_best": -0.506502,
-    "half1": -0.062025,
-    "half2": 0.117948,
-    "exposure": 0.204909
    }
   },
   {
