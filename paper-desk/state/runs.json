@@ -705,17 +705,17 @@
   "follower": "ok"
  },
  {
-  "start_utc": "2026-12-29T11:14:29Z",
-  "end_utc": "2026-12-29T11:14:47Z",
+  "start_utc": "2026-12-29T11:15:17Z",
+  "end_utc": "2026-12-29T11:15:31Z",
   "trigger": "Manual",
   "event": "workflow_dispatch",
-  "run_number": 467,
-  "run_id": "52508530690",
-  "run_url": "https://github.com/cryptozbojtles/signal-desk/actions/runs/52508530690",
+  "run_number": 468,
+  "run_id": "52508619791",
+  "run_url": "https://github.com/cryptozbojtles/signal-desk/actions/runs/52508619791",
   "research_ran": false,
   "data_fetched": 15,
   "data_failed": 0,
-  "runtime_s": 18.4,
+  "runtime_s": 14.0,
   "outcome": "ok",
   "follower": "ok"
  }
