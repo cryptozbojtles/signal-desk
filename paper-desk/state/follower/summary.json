@@ -1,13 +1,13 @@
 {
  "title": "Signal Follower bot (PAPER TRADING - virtual money, not financial advice)",
- "generated_utc": "2026-12-28T23:05:12Z",
+ "generated_utc": "2026-12-29T00:03:45Z",
  "start_utc": "2026-12-14T08:48:45Z",
  "start_equity_usd": 10000.0,
- "equity_usd": 10359.12,
- "pnl_usd": 359.12,
- "pnl_pct": 3.591,
- "cash_usd": 3463.25,
- "invested_usd": 6895.87,
+ "equity_usd": 10365.46,
+ "pnl_usd": 365.46,
+ "pnl_pct": 3.655,
+ "cash_usd": 3956.7,
+ "invested_usd": 6408.76,
  "max_drawdown_pct": -1.303,
  "sleeves": {
   "stocks": {
@@ -18,21 +18,21 @@
    "rule": "SMA200 + 6m ROC, top 5 (monthly)"
   },
   "crypto": {
-   "equity_usd": 5055.95,
-   "cash_usd": 3463.25,
-   "positions": 3,
+   "equity_usd": 5062.29,
+   "cash_usd": 3956.7,
+   "positions": 2,
    "target_pct": 50.0,
    "rule": "MACD 19/39/9, max 10 positions"
   }
  },
  "benchmark": {
   "name": "50% SPY / 50% BTC buy & hold",
-  "equity_usd": 10392.32,
-  "pnl_pct": 3.923,
+  "equity_usd": 10442.14,
+  "pnl_pct": 4.421,
   "max_drawdown_pct": -6.007,
   "spy_px": 738.5800170898438,
   "spy_date": "2026-12-28",
-  "btc_px": 48643.77
+  "btc_px": 49113.05
  },
  "positions": [
   {
@@ -43,7 +43,7 @@
    "avg_cost": 180.09983674880218,
    "last_px": 206.82000732421875,
    "value": 1148.3631026977837,
-   "weight_pct": 11.085528124977028,
+   "weight_pct": 11.0787506570586,
    "unrealized_pnl": 148.36310269778357,
    "unrealized_pct": 14.836310269778341,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -57,7 +57,7 @@
    "avg_cost": 672.3473725657655,
    "last_px": 727.25,
    "value": 1081.6581274419489,
-   "weight_pct": 10.441602978359827,
+   "weight_pct": 10.435219193265876,
    "unrealized_pnl": 81.65812744194864,
    "unrealized_pct": 8.165812744194856,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -71,7 +71,7 @@
    "avg_cost": 430.04430858732604,
    "last_px": 447.0799865722656,
    "value": 1039.6137738478642,
-   "weight_pct": 10.035734953543669,
+   "weight_pct": 10.029599307959744,
    "unrealized_pnl": 39.61377384786442,
    "unrealized_pct": 3.9613773847864575,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -85,7 +85,7 @@
    "avg_cost": 662.3223427804871,
    "last_px": 682.010009765625,
    "value": 1029.72520435063,
-   "weight_pct": 9.940277327798071,
+   "weight_pct": 9.934200043077857,
    "unrealized_pnl": 29.725204350629724,
    "unrealized_pct": 2.9725204350629753,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -99,7 +99,7 @@
    "avg_cost": 473.0287234952087,
    "last_px": 474.8299865722656,
    "value": 1003.8079359404383,
-   "weight_pct": 9.690089380093369,
+   "weight_pct": 9.68416505522947,
    "unrealized_pnl": 3.8079359404380284,
    "unrealized_pct": 0.38079359404381563,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -111,13 +111,13 @@
    "name": "Algorand",
    "qty": 5260.810053355825,
    "avg_cost": 0.09504239745,
-   "last_px": 0.1064,
-   "value": 559.7501896770598,
-   "weight_pct": 5.403453364226805,
-   "unrealized_pnl": 59.75018967705972,
-   "unrealized_pct": 11.950037935411938,
+   "last_px": 0.107,
+   "value": 562.9066757090733,
+   "weight_pct": 5.430601774581558,
+   "unrealized_pnl": 62.90667570907323,
+   "unrealized_pct": 12.581335141814654,
    "entry_utc": "2026-12-14T08:48:45Z",
-   "last_px_utc": "2026-12-28T23:05:12Z"
+   "last_px_utc": "2026-12-29T00:03:45Z"
   },
   {
    "sleeve": "crypto",
@@ -125,34 +125,43 @@
    "name": "JUST",
    "qty": 3173.7851553738574,
    "avg_cost": 0.15809686893,
-   "last_px": 0.171,
-   "value": 542.7172615689296,
-   "weight_pct": 5.239028886333179,
-   "unrealized_pnl": 40.95176584780927,
-   "unrealized_pct": 8.1615348598163,
+   "last_px": 0.17099,
+   "value": 542.6855237173759,
+   "weight_pct": 5.235519661277665,
+   "unrealized_pnl": 40.9200279962555,
+   "unrealized_pct": 8.15520962385956,
    "entry_utc": "2026-12-16T00:14:18Z",
-   "last_px_utc": "2026-12-28T23:05:12Z"
-  },
+   "last_px_utc": "2026-12-29T00:03:45Z"
+  }
+ ],
+ "open_positions": 7,
+ "trades_total": 11,
+ "trades_last_12h": 1,
+ "trades_last_12h_list": [
   {
+   "time_utc": "2026-12-29T00:03:45Z",
+   "symbol": "PEPE",
+   "side": "SELL",
+   "value": 493.94,
+   "reason": "SELL PEPE: MACD 19/39/9 turned off (MACD fell below its signal line or below zero); daily bar 2026-12-28"
+  }
+ ],
+ "recent_trades": [
+  {
+   "time_utc": "2026-12-29T00:03:45Z",
    "sleeve": "crypto",
    "symbol": "PEPE",
    "name": "Pepe",
-   "qty": 131784021.52942173,
-   "avg_cost": 3.845761919999999e-06,
-   "last_px": 3.72e-06,
-   "value": 490.23656008944886,
-   "weight_pct": 4.732415350159321,
-   "unrealized_pnl": -16.573411572861232,
-   "unrealized_pct": -3.2701431502030864,
-   "entry_utc": "2026-12-27T00:54:25Z",
-   "last_px_utc": "2026-12-28T23:05:12Z"
-  }
- ],
- "open_positions": 8,
- "trades_total": 10,
- "trades_last_12h": 0,
- "trades_last_12h_list": [],
- "recent_trades": [
+   "side": "SELL",
+   "qty": "131784021.52942173",
+   "price": "3.7481250000000002e-06",
+   "ref_price": "3.75e-06",
+   "value": "493.94298569496385",
+   "fee": "0.49394298569496387",
+   "slippage_cost": "0.24709504036764943",
+   "realized_pnl": "-13.360928953041196",
+   "reason": "SELL PEPE: MACD 19/39/9 turned off (MACD fell below its signal line or below zero); daily bar 2026-12-28"
+  },
   {
    "time_utc": "2026-12-27T00:54:25Z",
    "sleeve": "crypto",
@@ -306,7 +315,7 @@
  ],
  "next": {
   "stocks_rebalance_expected": "2027-01-04",
-  "text": "Stocks: next monthly rebalance on the first US market day of January 2027 (expected Mon 04 Jan 2027), using the month-end closes; between rebalances the stock slots are held. Crypto: re-checks MACD 19/39/9 on every run (hourly); signals flip when a new UTC daily bar closes (00:00 UTC = 01:00 Warsaw), and the crypto sleeve is re-equalised once a month (first run of the month). Right now 3 of 37 scanned coins have MACD on, so 3 crypto slot(s) of 10 are filled."
+  "text": "Stocks: next monthly rebalance on the first US market day of January 2027 (expected Mon 04 Jan 2027), using the month-end closes; between rebalances the stock slots are held. Crypto: re-checks MACD 19/39/9 on every run (hourly); signals flip when a new UTC daily bar closes (00:00 UTC = 01:00 Warsaw), and the crypto sleeve is re-equalised once a month (first run of the month). Right now 2 of 37 scanned coins have MACD on, so 2 crypto slot(s) of 10 are filled."
  },
  "watch_stocks": {
   "asof": "2026-12-28",
@@ -413,28 +422,23 @@
   "ranked": 49
  },
  "watch_crypto": {
-  "asof": "2026-12-27",
+  "asof": "2026-12-28",
   "on": [
    {
     "sym": "JST",
-    "roc": 0.6413813172955669
+    "roc": 0.6956694083837083
    },
    {
     "sym": "ALGO",
-    "roc": 0.09042553191489344
-   },
-   {
-    "sym": "PEPE",
-    "roc": -0.08292682926829265
+    "roc": 0.16230936819172115
    }
   ],
   "selected": [
    "JST",
-   "ALGO",
-   "PEPE"
+   "ALGO"
   ],
   "scanned": 37,
-  "on_count": 3
+  "on_count": 2
  },
  "split": {
   "stocks": 0.5,
