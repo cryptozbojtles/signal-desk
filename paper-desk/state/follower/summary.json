@@ -1,13 +1,13 @@
 {
  "title": "Signal Follower bot (PAPER TRADING - virtual money, not financial advice)",
- "generated_utc": "2026-12-29T23:47:09Z",
+ "generated_utc": "2026-12-30T00:45:42Z",
  "start_utc": "2026-12-14T08:48:45Z",
  "start_equity_usd": 10000.0,
- "equity_usd": 10453.91,
- "pnl_usd": 453.91,
- "pnl_pct": 4.539,
+ "equity_usd": 10445.91,
+ "pnl_usd": 445.91,
+ "pnl_pct": 4.459,
  "cash_usd": 3956.7,
- "invested_usd": 6497.21,
+ "invested_usd": 6489.21,
  "max_drawdown_pct": -1.303,
  "sleeves": {
   "stocks": {
@@ -18,7 +18,7 @@
    "rule": "SMA200 + 6m ROC, top 5 (monthly)"
   },
   "crypto": {
-   "equity_usd": 5132.63,
+   "equity_usd": 5124.63,
    "cash_usd": 3956.7,
    "positions": 2,
    "target_pct": 50.0,
@@ -27,12 +27,12 @@
  },
  "benchmark": {
   "name": "50% SPY / 50% BTC buy & hold",
-  "equity_usd": 10318.01,
-  "pnl_pct": 3.18,
+  "equity_usd": 10324.45,
+  "pnl_pct": 3.244,
   "max_drawdown_pct": -6.007,
   "spy_px": 736.27001953125,
   "spy_date": "2026-12-29",
-  "btc_px": 48097.85
+  "btc_px": 48158.49
  },
  "positions": [
   {
@@ -43,7 +43,7 @@
    "avg_cost": 180.09983674880218,
    "last_px": 208.52999877929688,
    "value": 1157.8577890114818,
-   "weight_pct": 11.075838559957367,
+   "weight_pct": 11.084315771106281,
    "unrealized_pnl": 157.8577890114817,
    "unrealized_pct": 15.785778901148163,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -57,7 +57,7 @@
    "avg_cost": 672.3473725657655,
    "last_px": 729.6500244140625,
    "value": 1085.2277471236673,
-   "weight_pct": 10.381073947077608,
+   "weight_pct": 10.389019400175851,
    "unrealized_pnl": 85.22774712366709,
    "unrealized_pct": 8.52277471236671,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -71,7 +71,7 @@
    "avg_cost": 430.04430858732604,
    "last_px": 446.8900146484375,
    "value": 1039.1720241954804,
-   "weight_pct": 9.940514012381115,
+   "weight_pct": 9.9481222702801,
    "unrealized_pnl": 39.17202419548062,
    "unrealized_pct": 3.9172024195480493,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -85,7 +85,7 @@
    "avg_cost": 662.3223427804871,
    "last_px": 683.1799926757812,
    "value": 1031.4916899945306,
-   "weight_pct": 9.867045454753788,
+   "weight_pct": 9.874597481382116,
    "unrealized_pnl": 31.491689994530248,
    "unrealized_pct": 3.1491689994530336,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -99,7 +99,7 @@
    "avg_cost": 473.0287234952087,
    "last_px": 476.5899963378906,
    "value": 1007.5286608736311,
-   "weight_pct": 9.637819858597258,
+   "weight_pct": 9.645196440832022,
    "unrealized_pnl": 7.5286608736308835,
    "unrealized_pct": 0.752866087363091,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -111,13 +111,13 @@
    "name": "Algorand",
    "qty": 5260.810053355825,
    "avg_cost": 0.09504239745,
-   "last_px": 0.1133,
-   "value": 596.049779045215,
-   "weight_pct": 5.701694274595924,
-   "unrealized_pnl": 96.04977904521496,
-   "unrealized_pct": 19.209955809042988,
+   "last_px": 0.1121,
+   "value": 589.736806981188,
+   "weight_pct": 5.645623367964942,
+   "unrealized_pnl": 89.73680698118795,
+   "unrealized_pct": 17.947361396237604,
    "entry_utc": "2026-12-14T08:48:45Z",
-   "last_px_utc": "2026-12-29T23:47:09Z"
+   "last_px_utc": "2026-12-30T00:45:42Z"
   },
   {
    "sleeve": "crypto",
@@ -125,13 +125,13 @@
    "name": "JUST",
    "qty": 3173.7851553738574,
    "avg_cost": 0.15809686893,
-   "last_px": 0.18271,
-   "value": 579.8822857383575,
-   "weight_pct": 5.547039231908147,
-   "unrealized_pnl": 78.11679001723712,
-   "unrealized_pct": 15.568386165128857,
+   "last_px": 0.18218,
+   "value": 578.2001796060093,
+   "weight_pct": 5.5351818077201,
+   "unrealized_pnl": 76.43468388488895,
+   "unrealized_pct": 15.23314865942298,
    "entry_utc": "2026-12-16T00:14:18Z",
-   "last_px_utc": "2026-12-29T23:47:09Z"
+   "last_px_utc": "2026-12-30T00:45:42Z"
   }
  ],
  "open_positions": 7,
@@ -414,15 +414,15 @@
   "ranked": 49
  },
  "watch_crypto": {
-  "asof": "2026-12-28",
+  "asof": "2026-12-29",
   "on": [
    {
     "sym": "JST",
-    "roc": 0.6956694083837083
+    "roc": 0.8393808422957081
    },
    {
     "sym": "ALGO",
-    "roc": 0.16230936819172115
+    "roc": 0.27609427609427617
    }
   ],
   "selected": [
