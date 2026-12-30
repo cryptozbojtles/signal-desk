@@ -113,7 +113,7 @@
   "universe_asof_stocks": "2026-12-11",
   "universe_asof_crypto": "2026-12-13"
  },
- "stocks_asof": "2026-12-29",
+ "stocks_asof": "2026-12-30",
  "sleeves": {
   "stocks": {
    "cash": -2.2737367544323206e-13,
@@ -123,44 +123,64 @@
      "avg_cost": 672.3473725657655,
      "entry_utc": "2026-12-14T08:48:45Z",
      "name": "Thermo Fisher Scientific",
-     "last_px": 729.6500244140625,
-     "last_px_utc": "2026-12-29"
+     "last_px": 724.7899780273438,
+     "last_px_utc": "2026-12-30",
+     "peak_close": 729.6500244140625,
+     "rsi_ob": false,
+     "pp_stage": 0,
+     "pp_sigs": []
     },
     "PLTR": {
      "qty": 5.552475882556018,
      "avg_cost": 180.09983674880218,
      "entry_utc": "2026-12-14T08:48:45Z",
      "name": "Palantir",
-     "last_px": 208.52999877929688,
-     "last_px_utc": "2026-12-29"
+     "last_px": 212.9199981689453,
+     "last_px_utc": "2026-12-30",
+     "peak_close": 212.9199981689453,
+     "rsi_ob": true,
+     "pp_stage": 0,
+     "pp_sigs": []
     },
     "MA": {
      "qty": 1.5098388434276773,
      "avg_cost": 662.3223427804871,
      "entry_utc": "2026-12-14T08:48:45Z",
      "name": "Mastercard",
-     "last_px": 683.1799926757812,
-     "last_px_utc": "2026-12-29"
+     "last_px": 676.52001953125,
+     "last_px_utc": "2026-12-30",
+     "peak_close": 685.489990234375,
+     "rsi_ob": false,
+     "pp_stage": 0,
+     "pp_sigs": []
     },
     "AMGN": {
      "qty": 2.1140365274459474,
      "avg_cost": 473.0287234952087,
      "entry_utc": "2026-12-14T08:48:45Z",
      "name": "Amgen",
-     "last_px": 476.5899963378906,
-     "last_px_utc": "2026-12-29"
+     "last_px": 472.8900146484375,
+     "last_px_utc": "2026-12-30",
+     "peak_close": 476.5899963378906,
+     "rsi_ob": false,
+     "pp_stage": 0,
+     "pp_sigs": []
     },
     "V": {
      "qty": 2.325341784629006,
      "avg_cost": 430.04430858732604,
      "entry_utc": "2026-12-14T08:48:45Z",
      "name": "Visa",
-     "last_px": 446.8900146484375,
-     "last_px_utc": "2026-12-29"
+     "last_px": 443.1099853515625,
+     "last_px_utc": "2026-12-30",
+     "peak_close": 447.4100036621094,
+     "rsi_ob": false,
+     "pp_stage": 0,
+     "pp_sigs": []
     }
    },
    "last_rebalance_month": "2026-12",
-   "last_signal_asof": "2026-12-29"
+   "last_signal_asof": "2026-12-30"
   },
   "crypto": {
    "cash": 3956.6963602611177,
@@ -170,16 +190,16 @@
      "avg_cost": 0.09504239745,
      "entry_utc": "2026-12-14T08:48:45Z",
      "name": "Algorand",
-     "last_px": 0.1173,
-     "last_px_utc": "2026-12-30T20:41:38Z"
+     "last_px": 0.1148,
+     "last_px_utc": "2026-12-30T21:39:50Z"
     },
     "JST": {
      "qty": 3173.7851553738574,
      "avg_cost": 0.15809686893,
      "entry_utc": "2026-12-16T00:14:18Z",
      "name": "JUST",
-     "last_px": 0.18744,
-     "last_px_utc": "2026-12-30T20:41:38Z"
+     "last_px": 0.18611,
+     "last_px_utc": "2026-12-30T21:39:50Z"
     }
    },
    "last_rebalance_month": "2026-12"
@@ -190,112 +210,162 @@
   "btc_qty": 0.10616287409742425,
   "spy_entry": 705.6426230163573,
   "btc_entry": 47050.39343999999,
-  "spy_px": 736.27001953125,
-  "btc_px": 48355.91,
-  "spy_date": "2026-12-29",
+  "spy_px": 729.6099853515625,
+  "btc_px": 48874.13,
+  "spy_date": "2026-12-30",
   "note": "50/50 SPY/BTC buy-and-hold from the same start, same 0.1% fee + 5 bp slippage at entry"
  },
  "issues": [],
  "watch_stocks": {
-  "asof": "2026-12-29",
+  "asof": "2026-12-30",
   "top": [
    {
     "sym": "PLTR",
-    "roc": 0.7873489504759625,
+    "roc": 0.6934700746367513,
+    "score": 0.7434700746367513,
+    "pead_boost": 0.05,
     "above": true,
-    "asof": "2026-12-29",
-    "close": 208.52999877929688,
-    "sma200": 159.47287448883057,
+    "asof": "2026-12-30",
+    "close": 212.9199981689453,
+    "sma200": 159.77387447357177,
+    "next_earnings": "2027-02-01",
+    "last_earnings": "2026-11-02",
+    "eps_surprise_pct": 8.41,
     "rank": 1
    },
    {
     "sym": "TMO",
-    "roc": 0.4574758022292289,
+    "roc": 0.41400829213047796,
+    "score": 0.41400829213047796,
+    "pead_boost": 0.0,
     "above": true,
-    "asof": "2026-12-29",
-    "close": 729.6500244140625,
-    "sma200": 581.0067611694336,
+    "asof": "2026-12-30",
+    "close": 724.7899780273438,
+    "sma200": 582.2865005493164,
+    "next_earnings": "2027-01-28",
+    "last_earnings": "2026-10-21",
+    "eps_surprise_pct": 4.33,
     "rank": 2
    },
    {
-    "sym": "MA",
-    "roc": 0.3344288237611146,
+    "sym": "AMGN",
+    "roc": 0.3240000786078212,
+    "score": 0.3740000786078212,
+    "pead_boost": 0.05,
     "above": true,
-    "asof": "2026-12-29",
-    "close": 683.1799926757812,
-    "sma200": 561.340724029541,
+    "asof": "2026-12-30",
+    "close": 472.8900146484375,
+    "sma200": 392.5544331359863,
+    "next_earnings": "2027-02-02",
+    "last_earnings": "2026-11-03",
+    "eps_surprise_pct": 11.55,
     "rank": 3
    },
    {
-    "sym": "AMGN",
-    "roc": 0.3314481049955411,
+    "sym": "TM",
+    "roc": 0.31103376090199353,
+    "score": 0.3610337609019935,
+    "pead_boost": 0.05,
     "above": true,
-    "asof": "2026-12-29",
-    "close": 476.5899963378906,
-    "sma200": 391.98656967163083,
+    "asof": "2026-12-30",
+    "close": 222.42999267578125,
+    "sma200": 194.66014961242675,
+    "next_earnings": "2027-02-04",
+    "last_earnings": "2026-11-05",
+    "eps_surprise_pct": 50.63,
     "rank": 4
    },
    {
-    "sym": "CVX",
-    "roc": 0.32003840994224286,
+    "sym": "SHEL",
+    "roc": 0.31203021154525357,
+    "score": 0.31203021154525357,
+    "pead_boost": 0.0,
     "above": true,
-    "asof": "2026-12-29",
-    "close": 215.1300048828125,
-    "sma200": 196.5817261505127,
+    "asof": "2026-12-30",
+    "close": 98.80000305175781,
+    "sma200": 90.69285175323486,
+    "next_earnings": "2027-02-04",
+    "last_earnings": "2026-10-29",
+    "eps_surprise_pct": 5.05,
     "rank": 5
    },
    {
-    "sym": "V",
-    "roc": 0.3073799328315414,
+    "sym": "CVX",
+    "roc": 0.3082574111156009,
+    "score": 0.3082574111156009,
+    "pead_boost": 0.0,
     "above": true,
-    "asof": "2026-12-29",
-    "close": 446.8900146484375,
-    "sma200": 362.2888020324707,
+    "asof": "2026-12-30",
+    "close": 213.1199951171875,
+    "sma200": 196.68845901489257,
+    "next_earnings": "2027-01-29",
+    "last_earnings": "2026-10-30",
+    "eps_surprise_pct": 8.47,
     "rank": 6
    },
    {
-    "sym": "TM",
-    "roc": 0.3054269267347087,
+    "sym": "MA",
+    "roc": 0.29906097899570305,
+    "score": 0.29906097899570305,
+    "pead_boost": 0.0,
     "above": true,
-    "asof": "2026-12-29",
-    "close": 219.86000061035156,
-    "sma200": 194.61414962768555,
+    "asof": "2026-12-30",
+    "close": 676.52001953125,
+    "sma200": 562.1932693481446,
+    "next_earnings": "2027-01-28",
+    "last_earnings": "2026-10-29",
+    "eps_surprise_pct": 2.69,
     "rank": 7
    },
    {
-    "sym": "SHEL",
-    "roc": 0.3015181030919831,
+    "sym": "V",
+    "roc": 0.2668192975159491,
+    "score": 0.2668192975159491,
+    "pead_boost": 0.0,
     "above": true,
-    "asof": "2026-12-29",
-    "close": 99.25,
-    "sma200": 90.63976821899413,
+    "asof": "2026-12-30",
+    "close": 443.1099853515625,
+    "sma200": 362.96273361206056,
+    "next_earnings": "2027-01-26",
+    "last_earnings": "2026-10-27",
+    "eps_surprise_pct": 1.14,
     "rank": 8
    },
    {
-    "sym": "META",
-    "roc": 0.28387198085824905,
+    "sym": "COST",
+    "roc": 0.17529581755892676,
+    "score": 0.22529581755892675,
+    "pead_boost": 0.05,
     "above": true,
-    "asof": "2026-12-29",
-    "close": 722.0700073242188,
-    "sma200": 629.7202966308594,
+    "asof": "2026-12-30",
+    "close": 1053.8299560546875,
+    "sma200": 962.3128768920899,
+    "next_earnings": "2027-03-04",
+    "last_earnings": "2026-12-10",
+    "eps_surprise_pct": 14.51,
     "rank": 9
    },
    {
     "sym": "MSFT",
-    "roc": 0.2428375502910083,
+    "roc": 0.2072825882635425,
+    "score": 0.2072825882635425,
+    "pead_boost": 0.0,
     "above": true,
-    "asof": "2026-12-29",
-    "close": 461.8399963378906,
-    "sma200": 449.7403436279297,
+    "asof": "2026-12-30",
+    "close": 462.1700134277344,
+    "sma200": 450.0633541870117,
+    "next_earnings": "2027-01-27",
+    "last_earnings": "2026-10-28",
+    "eps_surprise_pct": 3.59,
     "rank": 10
    }
   ],
   "selected": [
    "PLTR",
    "TMO",
-   "MA",
    "AMGN",
-   "CVX"
+   "TM",
+   "SHEL"
   ],
   "qualifying": 27,
   "ranked": 49
@@ -319,7 +389,401 @@
   "scanned": 37,
   "on_count": 2
  },
- "last_run_utc": "2026-12-30T20:41:38Z",
+ "last_run_utc": "2026-12-30T21:39:50Z",
  "kill_pause": false,
- "runtime_s": 6.0
+ "runtime_s": 32.8,
+ "stock_earnings": {
+  "AAPL": {
+   "next_earnings": "2027-01-28",
+   "is_estimate": true,
+   "last_earnings": "2026-11-02",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 5.8,
+   "beat": true
+  },
+  "MSFT": {
+   "next_earnings": "2027-01-27",
+   "is_estimate": true,
+   "last_earnings": "2026-10-28",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 3.59,
+   "beat": true
+  },
+  "GOOG": {
+   "next_earnings": "2027-02-03",
+   "is_estimate": true,
+   "last_earnings": "2026-10-28",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": -10.53,
+   "beat": false
+  },
+  "NVDA": {
+   "next_earnings": "2027-02-24",
+   "is_estimate": true,
+   "last_earnings": "2026-11-17",
+   "last_quarter": "2026-10-31",
+   "eps_surprise_pct": 8.28,
+   "beat": true
+  },
+  "AMZN": {
+   "next_earnings": "2027-02-04",
+   "is_estimate": true,
+   "last_earnings": "2026-10-29",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": -3.47,
+   "beat": false
+  },
+  "META": {
+   "next_earnings": "2027-01-27",
+   "is_estimate": true,
+   "last_earnings": "2026-10-21",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": -29.33,
+   "beat": false
+  },
+  "TSM": {
+   "next_earnings": "2027-01-14",
+   "is_estimate": false,
+   "last_earnings": "2027-01-14",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 1.67,
+   "beat": true
+  },
+  "AVGO": {
+   "next_earnings": "2027-03-03",
+   "is_estimate": false,
+   "last_earnings": "2027-03-03",
+   "last_quarter": "2026-10-31",
+   "eps_surprise_pct": 2.14,
+   "beat": true
+  },
+  "TSLA": {
+   "next_earnings": "2027-01-27",
+   "is_estimate": true,
+   "last_earnings": "2026-10-21",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 6.4,
+   "beat": true
+  },
+  "LLY": {
+   "next_earnings": "2027-02-03",
+   "is_estimate": true,
+   "last_earnings": "2026-10-29",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 17.88,
+   "beat": true
+  },
+  "BRK-B": {
+   "next_earnings": "2027-03-01",
+   "is_estimate": true,
+   "last_earnings": "2026-11-04",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": -3.21,
+   "beat": false
+  },
+  "WMT": {
+   "next_earnings": "2027-02-18",
+   "is_estimate": false,
+   "last_earnings": "2027-02-18",
+   "last_quarter": "2026-10-31",
+   "eps_surprise_pct": 2.16,
+   "beat": true
+  },
+  "MU": {
+   "next_earnings": "2027-03-24",
+   "is_estimate": true,
+   "last_earnings": "2026-12-17",
+   "last_quarter": "2026-11-30",
+   "eps_surprise_pct": 3.87,
+   "beat": true
+  },
+  "JPM": {
+   "next_earnings": "2027-01-14",
+   "is_estimate": false,
+   "last_earnings": "2027-01-14",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": -3.24,
+   "beat": false
+  },
+  "V": {
+   "next_earnings": "2027-01-26",
+   "is_estimate": true,
+   "last_earnings": "2026-10-27",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 1.14,
+   "beat": true
+  },
+  "AMD": {
+   "next_earnings": "2027-02-02",
+   "is_estimate": true,
+   "last_earnings": "2026-11-03",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 7.44,
+   "beat": true
+  },
+  "XOM": {
+   "next_earnings": "2027-01-29",
+   "is_estimate": true,
+   "last_earnings": "2026-10-30",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 4.91,
+   "beat": true
+  },
+  "JNJ": {
+   "next_earnings": "2027-01-26",
+   "is_estimate": false,
+   "last_earnings": "2027-01-26",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 2.69,
+   "beat": true
+  },
+  "MA": {
+   "next_earnings": "2027-01-28",
+   "is_estimate": true,
+   "last_earnings": "2026-10-29",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 2.69,
+   "beat": true
+  },
+  "ABBV": {
+   "next_earnings": "2027-02-03",
+   "is_estimate": true,
+   "last_earnings": "2026-10-30",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 1.47,
+   "beat": true
+  },
+  "ASML": {
+   "next_earnings": "2027-01-27",
+   "is_estimate": false,
+   "last_earnings": "2026-10-14",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 9.86,
+   "beat": true
+  },
+  "COST": {
+   "next_earnings": "2027-03-04",
+   "is_estimate": false,
+   "last_earnings": "2026-12-10",
+   "last_quarter": "2026-11-30",
+   "eps_surprise_pct": 14.51,
+   "beat": true
+  },
+  "CSCO": {
+   "next_earnings": "2027-02-10",
+   "is_estimate": false,
+   "last_earnings": "2027-02-10",
+   "last_quarter": "2026-10-31",
+   "eps_surprise_pct": 5.68,
+   "beat": true
+  },
+  "PLTR": {
+   "next_earnings": "2027-02-01",
+   "is_estimate": true,
+   "last_earnings": "2026-11-02",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 8.41,
+   "beat": true
+  },
+  "KO": {
+   "next_earnings": "2027-02-09",
+   "is_estimate": true,
+   "last_earnings": "2026-10-27",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 3.3,
+   "beat": true
+  },
+  "PG": {
+   "next_earnings": "2027-01-22",
+   "is_estimate": false,
+   "last_earnings": "2027-01-22",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 5.66,
+   "beat": true
+  },
+  "CVX": {
+   "next_earnings": "2027-01-29",
+   "is_estimate": true,
+   "last_earnings": "2026-10-30",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 8.47,
+   "beat": true
+  },
+  "GE": {
+   "next_earnings": "2027-01-21",
+   "is_estimate": false,
+   "last_earnings": "2027-01-21",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 11.39,
+   "beat": true
+  },
+  "HD": {
+   "next_earnings": "2027-02-23",
+   "is_estimate": false,
+   "last_earnings": "2026-12-05",
+   "last_quarter": "2026-10-31",
+   "eps_surprise_pct": 0.57,
+   "beat": true
+  },
+  "MRK": {
+   "next_earnings": "2027-02-02",
+   "is_estimate": false,
+   "last_earnings": "2027-02-02",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 19.59,
+   "beat": true
+  },
+  "BAC": {
+   "next_earnings": "2027-01-15",
+   "is_estimate": false,
+   "last_earnings": "2027-01-15",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": -17.77,
+   "beat": false
+  },
+  "UNH": {
+   "next_earnings": "2027-01-15",
+   "is_estimate": false,
+   "last_earnings": "2027-01-15",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 13.26,
+   "beat": true
+  },
+  "ORCL": {
+   "next_earnings": "2027-03-11",
+   "is_estimate": true,
+   "last_earnings": "2026-12-14",
+   "last_quarter": "2026-11-30",
+   "eps_surprise_pct": 7.96,
+   "beat": true
+  },
+  "INTC": {
+   "next_earnings": "2027-01-28",
+   "is_estimate": true,
+   "last_earnings": "2026-10-29",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 30.29,
+   "beat": true
+  },
+  "NVS": {
+   "next_earnings": "2027-02-03",
+   "is_estimate": false,
+   "last_earnings": "2026-10-27",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 9.74,
+   "beat": true
+  },
+  "AZN": {
+   "next_earnings": "2027-02-09",
+   "is_estimate": false,
+   "last_earnings": "2027-02-09",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": -12.72,
+   "beat": false
+  },
+  "PM": {
+   "next_earnings": "2027-02-04",
+   "is_estimate": true,
+   "last_earnings": "2026-10-21",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 1.88,
+   "beat": true
+  },
+  "RTX": {
+   "next_earnings": "2027-01-26",
+   "is_estimate": true,
+   "last_earnings": "2026-10-20",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 27.03,
+   "beat": true
+  },
+  "HSBC": {
+   "next_earnings": "2027-02-23",
+   "is_estimate": false,
+   "last_earnings": "2026-10-27",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": -6.57,
+   "beat": false
+  },
+  "IBM": {
+   "next_earnings": "2027-01-27",
+   "is_estimate": true,
+   "last_earnings": "2026-10-21",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 2.71,
+   "beat": true
+  },
+  "SHEL": {
+   "next_earnings": "2027-02-04",
+   "is_estimate": false,
+   "last_earnings": "2026-10-29",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 5.05,
+   "beat": true
+  },
+  "AMGN": {
+   "next_earnings": "2027-02-02",
+   "is_estimate": true,
+   "last_earnings": "2026-11-03",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 11.55,
+   "beat": true
+  },
+  "NFLX": {
+   "next_earnings": "2027-01-21",
+   "is_estimate": false,
+   "last_earnings": "2027-01-21",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 5.75,
+   "beat": true
+  },
+  "MS": {
+   "next_earnings": "2027-01-14",
+   "is_estimate": false,
+   "last_earnings": "2027-01-14",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 3.74,
+   "beat": true
+  },
+  "TXN": {
+   "next_earnings": "2027-01-26",
+   "is_estimate": true,
+   "last_earnings": "2026-10-21",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 7.94,
+   "beat": true
+  },
+  "RY": {
+   "next_earnings": "2027-02-25",
+   "is_estimate": true,
+   "last_earnings": "2026-12-03",
+   "last_quarter": "2026-10-31",
+   "eps_surprise_pct": -0.5,
+   "beat": false
+  },
+  "TMO": {
+   "next_earnings": "2027-01-28",
+   "is_estimate": true,
+   "last_earnings": "2026-10-21",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 4.33,
+   "beat": true
+  },
+  "AMAT": {
+   "next_earnings": "2027-02-11",
+   "is_estimate": true,
+   "last_earnings": "2026-11-12",
+   "last_quarter": "2026-10-31",
+   "eps_surprise_pct": 2.6,
+   "beat": true
+  },
+  "TM": {
+   "next_earnings": "2027-02-04",
+   "is_estimate": true,
+   "last_earnings": "2026-11-05",
+   "last_quarter": "2026-09-30",
+   "eps_surprise_pct": 50.63,
+   "beat": true
+  }
+ }
 }
