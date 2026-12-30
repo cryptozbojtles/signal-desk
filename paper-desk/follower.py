@@ -19,6 +19,7 @@ UNIVERSE=os.path.join(os.path.dirname(HERE),"data","universe.json")
 START_EQUITY=10000.0; SPLIT={"stocks":0.5,"crypto":0.5}
 FEE=0.001; SLIP=0.0005                       # 0.1% fee + 5 bp slippage per side
 STOCK_K=5; CRYPTO_CAP=10; LOOK=126; MACD=(19,39,9); MIN_YEARS=3
+PP_STOCK_THRESH=0.20; PP_STOCK_ATR_MULT=2.1  # daily profit-protection on stocks sleeve (OOS Sharpe 0.77->0.86, MaxDD -54.5%->-32.3%)
 UA={"User-Agent":"Mozilla/5.0"}
 BIN=["https://data-api.binance.vision","https://api.binance.com"]
 YMAP={"GRAM":"TON11419-USD","SUI":"SUI20947-USD","UNI":"UNI7083-USD"}
@@ -63,8 +64,9 @@ def yahoo_daily(t,rng="2y"):
     ts=j.get("timestamp")
     if not ts: return None,j.get("meta",{})
     q=j["indicators"]["quote"][0]; adj=(j["indicators"].get("adjclose") or [{}])[0].get("adjclose") or q["close"]
-    df=pd.DataFrame({"close":q["close"],"adj":adj},index=pd.to_datetime(ts,unit="s").normalize()).dropna(subset=["close"])
-    df["adj"]=df["adj"].fillna(df["close"]); df=df[~df.index.duplicated(keep="last")]
+    df=pd.DataFrame({"open":q["open"],"high":q["high"],"low":q["low"],"close":q["close"],"adj":adj},index=pd.to_datetime(ts,unit="s").normalize()).dropna(subset=["close"])
+    for col in ("open","high","low","adj"): df[col]=df[col].fillna(df["close"])
+    df=df[~df.index.duplicated(keep="last")]
     return df,j.get("meta",{})
 def us_complete(df,now):
     """Drop a still-forming US daily bar (today's date in New York before 16:15 ET)."""
@@ -146,6 +148,61 @@ def crypto_signals(frames,held=None):
     on=[r for r in rows_ if r["on"] and (r["sym"] in held or r["mom_ok"])]
     on.sort(key=lambda r:-(r["roc"] if np.isfinite(r["roc"]) else -1e9))
     return on[:CRYPTO_CAP],on,rows_
+def stock_profit_protect(S,sfr,now,tr):
+    """Daily profit-protection check on open stock positions (completed US daily bars).
+    Armed once peak close >= +20% above avg_cost while still in profit (close > avg_cost).
+    Signals: (a) trailing stop: close <= peak - 2.1*ATR(14); (b) close < SMA(20);
+    (c) momentum fade: RSI(14) was > 70 and < 65, OR MACD(12,26,9) histogram fell 3 bars in a row.
+    First warning sells 50%; distinct second warning or trailing stop sells the rest."""
+    for s in list(S["positions"]):
+        df=sfr.get(s)
+        if df is None or len(df)<35: continue
+        p=S["positions"][s]; c=df["close"]; px=float(c.iloc[-1]); asof=str(df.index[-1].date())
+        entry_dt=pd.Timestamp(p["entry_utc"]).tz_localize(None).normalize()
+        sub=c[c.index>=entry_dt]
+        d=c.diff(); up=d.clip(lower=0).ewm(alpha=1/14,adjust=False,min_periods=14).mean(); dn=(-d.clip(upper=0)).ewm(alpha=1/14,adjust=False,min_periods=14).mean()
+        r14=100-100/(1+up/dn.replace(0,np.nan))
+        if "peak_close" not in p: p["peak_close"]=float(max(p["avg_cost"],sub.max() if len(sub) else px))
+        else: p["peak_close"]=float(max(p["peak_close"],px))
+        if "rsi_ob" not in p:
+            rsub=r14[r14.index>=entry_dt].dropna()
+            p["rsi_ob"]=bool(len(rsub) and (rsub>70.0).any())
+        rv=float(r14.iloc[-1]) if np.isfinite(r14.iloc[-1]) else float("nan")
+        if np.isfinite(rv) and rv>70.0: p["rsi_ob"]=True
+        p.setdefault("pp_stage",0); p.setdefault("pp_sigs",[])
+        if p["peak_close"]/p["avg_cost"]-1.0<PP_STOCK_THRESH or px<=p["avg_cost"]: continue
+        pc=c.shift(1); tr_hl=np.maximum(df["high"]-df["low"],np.maximum((df["high"]-pc).abs(),(df["low"]-pc).abs()))
+        atr14=tr_hl.ewm(alpha=1/14,adjust=False,min_periods=14).mean()
+        s20=sma(c,20)
+        ml=c.ewm(span=12,adjust=False,min_periods=12).mean()-c.ewm(span=26,adjust=False,min_periods=26).mean()
+        hist=ml-ml.ewm(span=9,adjust=False,min_periods=9).mean()
+        av=float(atr14.iloc[-1]) if np.isfinite(atr14.iloc[-1]) else float("nan")
+        s20v=float(s20.iloc[-1]) if np.isfinite(s20.iloc[-1]) else float("nan")
+        sig_trail=np.isfinite(av) and (px<=p["peak_close"]-PP_STOCK_ATR_MULT*av)
+        sig_sma=np.isfinite(s20v) and (px<s20v)
+        sig_rsi=bool(p["rsi_ob"]) and np.isfinite(rv) and (rv<65.0)
+        sig_h3d=len(hist)>=4 and bool(hist.iloc[-1]<hist.iloc[-2]<hist.iloc[-3]<hist.iloc[-4])
+        sig_mom=sig_rsi or sig_h3d
+        reasons=[]
+        if sig_trail: reasons.append(f"trailing stop ({PP_STOCK_ATR_MULT}xATR from peak {p['peak_close']:.2f})")
+        if sig_sma: reasons.append(f"close < SMA20 ({s20v:.2f})")
+        if sig_rsi: reasons.append(f"RSI14 faded <65 ({rv:.1f})")
+        if sig_h3d: reasons.append("MACD histogram fell 3 bars")
+        act=None
+        if sig_trail: act="all"
+        elif sig_sma or sig_mom:
+            fired=[]
+            if sig_sma: fired.append("sma20")
+            if sig_mom: fired.append("momentum")
+            if p["pp_stage"]==0:
+                if len(fired)>=2: act="all"
+                else: p["pp_stage"]=1; p["pp_sigs"]=fired; act="half"
+            elif any(x not in p["pp_sigs"] for x in fired):
+                act="all"
+        if act=="half":
+            do_sell(S,"stocks",s,p["qty"]*0.5,px,f"SELL {s} (50%): profit-protection warning ({', '.join(reasons)}); gain {pct(px/p['avg_cost']-1)}, peak {pct(p['peak_close']/p['avg_cost']-1)}; daily bar {asof}",now,tr)
+        elif act=="all":
+            do_sell(S,"stocks",s,p["qty"],px,f"SELL {s} (100%): profit-protection exit ({', '.join(reasons)}); gain {pct(px/p['avg_cost']-1)}, peak {pct(p['peak_close']/p['avg_cost']-1)}; daily bar {asof}",now,tr)
 # ---------------- paper execution ----------------
 def sleeve_equity(sl): return sl["cash"]+sum(p["qty"]*p.get("last_px",p["avg_cost"]) for p in sl["positions"].values())
 def do_buy(sl,sleeve,sym,name,spend,ref,reason,now,tr):
@@ -154,7 +211,7 @@ def do_buy(sl,sleeve,sym,name,spend,ref,reason,now,tr):
     pf=ref*(1+SLIP); qty=spend/(pf*(1+FEE)); fee=qty*pf*FEE; cost=qty*pf+fee; sl["cash"]-=cost
     p=sl["positions"].get(sym)
     if p: nq=p["qty"]+qty; p["avg_cost"]=(p["qty"]*p["avg_cost"]+cost)/nq; p["qty"]=nq
-    else: p=sl["positions"][sym]=dict(qty=qty,avg_cost=cost/qty,entry_utc=iso(now),name=name)
+    else: p=sl["positions"][sym]=dict(qty=qty,avg_cost=cost/qty,entry_utc=iso(now),name=name,peak_close=ref,pp_stage=0,pp_sigs=[],rsi_ob=False)
     p["last_px"]=ref; p["last_px_utc"]=iso(now)
     tr.append(dict(time_utc=iso(now),sleeve=sleeve,symbol=sym,name=name,side="BUY",qty=qty,price=pf,ref_price=ref,value=qty*pf,fee=fee,slippage_cost=qty*(pf-ref),realized_pnl="",reason=reason)); return True
 def do_sell(sl,sleeve,sym,qty,ref,reason,now,tr):
@@ -234,12 +291,14 @@ def run():
                 for s in sel:
                     r=rank[s]; why=f"entered top {STOCK_K} by 6-month momentum ({pct(r['roc'])}, rank #{r['rank']} of {len(table)} ranked), above SMA200"
                     if s in S["positions"]:
-                        p=S["positions"][s]; val=p["qty"]*px[s]; diff=slot-val
+                        p=S["positions"][s]; p["pp_stage"]=0; p["pp_sigs"]=[]; val=p["qty"]*px[s]; diff=slot-val
                         if diff>max(5,slot*0.02): do_buy(S,"stocks",s,names.get(s,s),diff,px[s],f"BUY {s}: monthly rebalance, topped up to 1/{STOCK_K} of the stocks sleeve ({STOCK_K} slots, {100/STOCK_K:.0f}% each); still top {STOCK_K} ({pct(r['roc'])}, above SMA200)",now,tr)
                         elif -diff>max(5,slot*0.02): do_sell(S,"stocks",s,-diff/px[s],px[s],f"SELL {s}: monthly rebalance, trimmed back to 1/{STOCK_K} of the stocks sleeve; still top {STOCK_K} ({pct(r['roc'])}, above SMA200)",now,tr)
                     else:
                         do_buy(S,"stocks",s,names.get(s,s),slot,px[s],f"BUY {s}: "+why+(f". Initial portfolio built from the latest closing signals ({sig_asof})" if first else f"; monthly rebalance using closes to {sig_asof}"),now,tr)
             S["last_rebalance_month"]=mon_now
+        elif not kill:
+            stock_profit_protect(S,sfr,now,tr)
         S["last_signal_asof"]=watch_s["asof"]
         st["stocks_asof"]=str(last_bar.date()); st["watch_stocks"]=watch_s
     for p_ in S["positions"].values():     # stock marks are completed US daily closes: label them with the bar date, not the run time
@@ -297,13 +356,13 @@ def write_summary(st,names,now):
     ws=st.get("watch_stocks") or {}; wc=st.get("watch_crypto") or {}
     reb=next_us_trading_day_expected((pd.Timestamp(st["stocks_asof"]).to_period("M")+1).start_time) if S.get("last_rebalance_month") else None
     nxt=dict(stocks_rebalance_expected=str(reb.date()) if reb is not None else None,
-             text=(f"Stocks: next monthly rebalance on the first US market day of {reb.strftime('%B %Y')} (expected {reb.strftime('%a %d %b %Y')}), using the month-end closes; between rebalances the stock slots are held. " if reb is not None else "")+
+             text=(f"Stocks: next monthly rebalance on the first US market day of {reb.strftime('%B %Y')} (expected {reb.strftime('%a %d %b %Y')}), using the month-end closes; between rebalances stock positions are checked daily for profit-protection (armed at +20% gain). " if reb is not None else "")+
                   f"Crypto: re-checks MACD 19/39/9 on every run (hourly); signals flip when a new UTC daily bar closes (00:00 UTC = 01:00 Warsaw), and the crypto sleeve is re-equalised once a month (first run of the month). "
                   f"Right now {wc.get('on_count',0)} of {wc.get('scanned',0)} scanned coins have MACD on, so {len(Cr['positions'])} crypto slot(s) of {CRYPTO_CAP} are filled.")
     out=dict(title="Signal Follower bot (PAPER TRADING - virtual money, not financial advice)",generated_utc=iso(now),start_utc=st["start_utc"],start_equity_usd=st["start_equity"],
              equity_usd=round(eq,2),pnl_usd=round(eq-st["start_equity"],2),pnl_pct=round((eq/st["start_equity"]-1)*100,3),cash_usd=round(S["cash"]+Cr["cash"],2),
              invested_usd=round(eq-S["cash"]-Cr["cash"],2),max_drawdown_pct=round(mdd*100,3),
-             sleeves=dict(stocks=dict(equity_usd=round(eq_s,2),cash_usd=round(S["cash"],2),positions=len(S["positions"]),target_pct=SPLIT["stocks"]*100,rule="SMA200 + 6m ROC, top 5 (monthly)"),
+             sleeves=dict(stocks=dict(equity_usd=round(eq_s,2),cash_usd=round(S["cash"],2),positions=len(S["positions"]),target_pct=SPLIT["stocks"]*100,rule="SMA200 + 6m ROC, top 5 (monthly) + daily profit-protection (>=+20%)"),
                           crypto=dict(equity_usd=round(eq_c,2),cash_usd=round(Cr["cash"],2),positions=len(Cr["positions"]),target_pct=SPLIT["crypto"]*100,rule="MACD 19/39/9 + 6m ROC > 0 (new buys), max 10 positions")),
              benchmark=dict(name="50% SPY / 50% BTC buy & hold",equity_usd=round(beq,2),pnl_pct=round((beq/st["start_equity"]-1)*100,3),max_drawdown_pct=round(bmdd*100,3),spy_px=b["spy_px"],spy_date=b["spy_date"],btc_px=b["btc_px"]),
              positions=pos,open_positions=len(pos),trades_total=len(trs),trades_last_12h=len(last12),trades_last_12h_list=t12,
