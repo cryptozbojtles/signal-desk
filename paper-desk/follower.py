@@ -9,7 +9,7 @@ Follows the Signal Desk's two winning strategies with its own virtual 10,000 USD
 Universes: data/universe.json (same lists the Signal Desk uses; assets with < 3 years of history are excluded, as in its backtest).
 Fills: latest price +/- 5 bp slippage, 0.1% fee. Stocks use completed US daily closes; crypto uses the latest Binance price.
 Usage: python paper-desk/follower.py   (also called by run.py every hourly run)"""
-import os, sys, json, csv, math, time, urllib.request, urllib.error
+import os, sys, json, csv, math, time, urllib.request, urllib.error, urllib.parse, http.cookiejar
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np, pandas as pd
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
@@ -20,6 +20,7 @@ START_EQUITY=10000.0; SPLIT={"stocks":0.5,"crypto":0.5}
 FEE=0.001; SLIP=0.0005                       # 0.1% fee + 5 bp slippage per side
 STOCK_K=5; CRYPTO_CAP=10; LOOK=126; MACD=(19,39,9); MIN_YEARS=3
 PP_STOCK_THRESH=0.20; PP_STOCK_ATR_MULT=2.1  # daily profit-protection on stocks sleeve (OOS Sharpe 0.77->0.86, MaxDD -54.5%->-32.3%)
+PEAD_BOOST=0.05; PEAD_DAYS=60                # post-earnings drift tilt: +5% 6m ROC boost on EPS beat within 60d (OOS Sharpe 0.86->0.92, MaxDD -32.3%->-27.7%)
 UA={"User-Agent":"Mozilla/5.0"}
 BIN=["https://data-api.binance.vision","https://api.binance.com"]
 YMAP={"GRAM":"TON11419-USD","SUI":"SUI20947-USD","UNI":"UNI7083-USD"}
@@ -119,19 +120,62 @@ def fetch_stocks(stk,issues):
         if df is not None and len(df)>=200: out[s]=df
         time.sleep(0.3)
     return out
+def fetch_stock_earnings(syms,issues):
+    """Fetch next earnings date and latest EPS surprise from Yahoo quoteSummary (free, no key).
+    Falls back gracefully to {} on any error so the desk never stalls."""
+    out={}
+    try:
+        yh={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"}
+        cj=http.cookiejar.CookieJar(); op=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
+        try: op.open(urllib.request.Request("https://fc.yahoo.com",headers=yh),timeout=10)
+        except Exception: pass
+        crumb=op.open(urllib.request.Request("https://query2.finance.yahoo.com/v1/test/getcrumb",headers=yh),timeout=10).read().decode().strip()
+        if not crumb: return out
+        def one(sym):
+            u=f"https://query2.finance.yahoo.com/v10/finance/quoteSummary/{urllib.parse.quote(sym)}?modules=calendarEvents,earningsHistory&crumb={urllib.parse.quote(crumb)}"
+            try:
+                j=json.loads(op.open(urllib.request.Request(u,headers=yh),timeout=12).read().decode())["quoteSummary"]["result"][0]
+                cal=(j.get("calendarEvents") or {}).get("earnings") or {}
+                nxt=[x.get("fmt") for x in (cal.get("earningsDate") or []) if x.get("fmt")]
+                call_dt=[x.get("fmt") for x in (cal.get("earningsCallDate") or []) if x.get("fmt")]
+                hist=(j.get("earningsHistory") or {}).get("history") or []
+                last_h=hist[-1] if hist else {}
+                sp=(last_h.get("surprisePercent") or {}).get("raw")
+                q=(last_h.get("quarter") or {}).get("fmt")
+                last_dt=call_dt[0] if call_dt else (str((pd.Timestamp(q)+pd.Timedelta(days=35)).date()) if q else None)
+                sp_pct=round(float(sp)*100.0,2) if sp is not None else None
+                return sym,dict(next_earnings=nxt[0] if nxt else None,is_estimate=cal.get("isEarningsDateEstimate"),
+                                last_earnings=last_dt,last_quarter=q,eps_surprise_pct=sp_pct,beat=(sp_pct>0 if sp_pct is not None else None))
+            except Exception:
+                return sym,None
+        with ThreadPoolExecutor(6) as ex:
+            for sym,v in ex.map(one,syms):
+                if v is not None: out[sym]=v
+    except Exception as e:
+        issues.append(f"earnings lookup skipped ({str(e)[:60]})")
+    return out
 # ---------------- signals (same maths as backtest_sd.py) ----------------
 def sma(x,n): return x.rolling(n,min_periods=n).mean()
-def stock_ranking(frames,cut=None):
-    """SMA200 + 6m ROC top-K: close>SMA200 and ROC(126)>0, ranked by ROC. Returns (selected, table sorted by roc)."""
-    rows_=[]
+def stock_ranking(frames,cut=None,earnings=None):
+    """SMA200 + 6m ROC + PEAD tilt top-K: close>SMA200 and ROC(126)>0, ranked by ROC + PEAD_BOOST if EPS beat within PEAD_DAYS."""
+    earnings=earnings or {}; rows_=[]
     for s,df in frames.items():
         d=df if cut is None else df[df.index<=cut]
         c=d.adj
         if len(c)<LOOK+1 or c.notna().sum()<200: continue
         s200=sma(c,200).iloc[-1]; roc=c.iloc[-1]/c.iloc[-1-LOOK]-1
         if not np.isfinite(s200) or not np.isfinite(roc): continue
-        rows_.append(dict(sym=s,roc=float(roc),above=bool(c.iloc[-1]>s200),asof=str(d.index[-1].date()),close=float(c.iloc[-1]),sma200=float(s200)))
-    rows_.sort(key=lambda r:-r["roc"])
+        asof_dt=d.index[-1]; above=bool(c.iloc[-1]>s200); ei=earnings.get(s) or {}
+        boost=0.0
+        if above and roc>0 and ei.get("beat") is True and ei.get("last_earnings"):
+            try:
+                age=(asof_dt-pd.Timestamp(ei["last_earnings"])).days
+                if 0<age<=PEAD_DAYS: boost=PEAD_BOOST
+            except Exception: pass
+        rows_.append(dict(sym=s,roc=float(roc),score=float(roc+boost),pead_boost=float(boost),above=above,
+                          asof=str(asof_dt.date()),close=float(c.iloc[-1]),sma200=float(s200),
+                          next_earnings=ei.get("next_earnings"),last_earnings=ei.get("last_earnings"),eps_surprise_pct=ei.get("eps_surprise_pct")))
+    rows_.sort(key=lambda r:-r["score"])
     ok=[r for r in rows_ if r["above"] and r["roc"]>0]
     for i,r in enumerate(rows_,1): r["rank"]=i
     return ok[:STOCK_K],rows_,ok
@@ -271,14 +315,17 @@ def run():
     # ---- stocks sleeve ----
     watch_s=st.get("watch_stocks")
     if sfr is not None:
-        top,table,ok=stock_ranking(sfr); watch_s=dict(asof=str(max(df.index[-1] for df in sfr.values()).date()),top=table[:10],selected=[r["sym"] for r in top],qualifying=len(ok),ranked=len(table))
+        earn=fetch_stock_earnings(list(sfr.keys()),issues)
+        if earn: st["stock_earnings"]=earn
+        else: earn=st.get("stock_earnings") or {}
+        top,table,ok=stock_ranking(sfr,earnings=earn); watch_s=dict(asof=str(max(df.index[-1] for df in sfr.values()).date()),top=table[:10],selected=[r["sym"] for r in top],qualifying=len(ok),ranked=len(table))
         last_bar=max(df.index[-1] for df in sfr.values())
         for s,p in S["positions"].items():
             if s in sfr: p["last_px"]=float(sfr[s].close.iloc[-1]); p["last_px_utc"]=str(sfr[s].index[-1].date())
         mon_now=str(last_bar.to_period("M")); due=(not first) and mon_now>S["last_rebalance_month"]
         if first or due:
             if due:
-                cut=last_bar.to_period("M").start_time-pd.Timedelta(days=1); top,table,ok=stock_ranking(sfr,cut); sig_asof=table[0]["asof"] if table else str(cut.date())
+                cut=last_bar.to_period("M").start_time-pd.Timedelta(days=1); top,table,ok=stock_ranking(sfr,cut,earnings=earn); sig_asof=table[0]["asof"] if table else str(cut.date())
             else: sig_asof=watch_s["asof"]
             rank={r["sym"]:r for r in table}; sel=[r["sym"] for r in top]; px={s:float(sfr[s].close.iloc[-1]) for s in sfr}
             if not kill:
@@ -289,7 +336,7 @@ def run():
                     do_sell(S,"stocks",s,S["positions"][s]["qty"],px[s],f"SELL {s}: {why}; monthly rebalance using closes to {sig_asof}",now,tr)
                 E=sleeve_equity(S); slot=E/STOCK_K
                 for s in sel:
-                    r=rank[s]; why=f"entered top {STOCK_K} by 6-month momentum ({pct(r['roc'])}, rank #{r['rank']} of {len(table)} ranked), above SMA200"
+                    r=rank[s]; pt=(f", +{int(PEAD_BOOST*100)}% post-earnings drift tilt (EPS beat {r['eps_surprise_pct']:+.1f}%)" if r.get("pead_boost",0)>0 and r.get("eps_surprise_pct") is not None else f", +{int(PEAD_BOOST*100)}% post-earnings drift tilt" if r.get("pead_boost",0)>0 else ""); why=f"entered top {STOCK_K} by 6-month momentum ({pct(r['roc'])}{pt}, rank #{r['rank']} of {len(table)} ranked), above SMA200"
                     if s in S["positions"]:
                         p=S["positions"][s]; p["pp_stage"]=0; p["pp_sigs"]=[]; val=p["qty"]*px[s]; diff=slot-val
                         if diff>max(5,slot*0.02): do_buy(S,"stocks",s,names.get(s,s),diff,px[s],f"BUY {s}: monthly rebalance, topped up to 1/{STOCK_K} of the stocks sleeve ({STOCK_K} slots, {100/STOCK_K:.0f}% each); still top {STOCK_K} ({pct(r['roc'])}, above SMA200)",now,tr)
@@ -349,7 +396,8 @@ def write_summary(st,names,now):
     for sleeve,sl,tot in (("stocks",S,eq),("crypto",Cr,eq)):
         for s,p in sl["positions"].items():
             lp=p.get("last_px",p["avg_cost"]); v=p["qty"]*lp
-            pos.append(dict(sleeve=sleeve,symbol=s,name=p.get("name",names.get(s,s)),qty=p["qty"],avg_cost=p["avg_cost"],last_px=lp,value=v,weight_pct=v/tot*100,unrealized_pnl=v-p["qty"]*p["avg_cost"],unrealized_pct=(lp/p["avg_cost"]-1)*100,entry_utc=p.get("entry_utc"),last_px_utc=p.get("last_px_utc")))
+            ei=(st.get("stock_earnings") or {}).get(s) if sleeve=="stocks" else None
+            pos.append(dict(sleeve=sleeve,symbol=s,name=p.get("name",names.get(s,s)),qty=p["qty"],avg_cost=p["avg_cost"],last_px=lp,value=v,weight_pct=v/tot*100,unrealized_pnl=v-p["qty"]*p["avg_cost"],unrealized_pct=(lp/p["avg_cost"]-1)*100,entry_utc=p.get("entry_utc"),last_px_utc=p.get("last_px_utc"),next_earnings=ei.get("next_earnings") if ei else None))
     pos.sort(key=lambda p:-p["value"])
     cutoff=now-pd.Timedelta(hours=12); last12=[t for t in trs if pd.Timestamp(t["time_utc"])>=cutoff]
     t12=[dict(time_utc=t["time_utc"],symbol=t["symbol"],side=t["side"],value=round(float(t["value"]),2),reason=t["reason"]) for t in last12]
@@ -362,7 +410,7 @@ def write_summary(st,names,now):
     out=dict(title="Signal Follower bot (PAPER TRADING - virtual money, not financial advice)",generated_utc=iso(now),start_utc=st["start_utc"],start_equity_usd=st["start_equity"],
              equity_usd=round(eq,2),pnl_usd=round(eq-st["start_equity"],2),pnl_pct=round((eq/st["start_equity"]-1)*100,3),cash_usd=round(S["cash"]+Cr["cash"],2),
              invested_usd=round(eq-S["cash"]-Cr["cash"],2),max_drawdown_pct=round(mdd*100,3),
-             sleeves=dict(stocks=dict(equity_usd=round(eq_s,2),cash_usd=round(S["cash"],2),positions=len(S["positions"]),target_pct=SPLIT["stocks"]*100,rule="SMA200 + 6m ROC, top 5 (monthly) + daily profit-protection (>=+20%)"),
+             sleeves=dict(stocks=dict(equity_usd=round(eq_s,2),cash_usd=round(S["cash"],2),positions=len(S["positions"]),target_pct=SPLIT["stocks"]*100,rule="SMA200 + 6m ROC + PEAD (+5% 60d beat tilt), top 5 (monthly) + daily profit-protection (>=+20%)"),
                           crypto=dict(equity_usd=round(eq_c,2),cash_usd=round(Cr["cash"],2),positions=len(Cr["positions"]),target_pct=SPLIT["crypto"]*100,rule="MACD 19/39/9 + 6m ROC > 0 (new buys), max 10 positions")),
              benchmark=dict(name="50% SPY / 50% BTC buy & hold",equity_usd=round(beq,2),pnl_pct=round((beq/st["start_equity"]-1)*100,3),max_drawdown_pct=round(bmdd*100,3),spy_px=b["spy_px"],spy_date=b["spy_date"],btc_px=b["btc_px"]),
              positions=pos,open_positions=len(pos),trades_total=len(trs),trades_last_12h=len(last12),trades_last_12h_list=t12,
