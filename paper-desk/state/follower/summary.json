@@ -1,13 +1,13 @@
 {
  "title": "Signal Follower bot (PAPER TRADING - virtual money, not financial advice)",
- "generated_utc": "2026-12-31T11:12:32Z",
+ "generated_utc": "2026-12-31T12:10:44Z",
  "start_utc": "2026-12-14T08:48:45Z",
  "start_equity_usd": 10000.0,
- "equity_usd": 10434.64,
- "pnl_usd": 434.64,
- "pnl_pct": 4.346,
+ "equity_usd": 10430.86,
+ "pnl_usd": 430.86,
+ "pnl_pct": 4.309,
  "cash_usd": 3439.67,
- "invested_usd": 6994.97,
+ "invested_usd": 6991.19,
  "max_drawdown_pct": -1.303,
  "sleeves": {
   "stocks": {
@@ -18,7 +18,7 @@
    "rule": "SMA200 + 6m ROC + PEAD (+5% 60d beat tilt), top 5 (monthly) + daily profit-protection (>=+20%)"
   },
   "crypto": {
-   "equity_usd": 5122.88,
+   "equity_usd": 5119.1,
    "cash_usd": 3439.67,
    "positions": 3,
    "target_pct": 50.0,
@@ -27,12 +27,12 @@
  },
  "benchmark": {
   "name": "50% SPY / 50% BTC buy & hold",
-  "equity_usd": 10587.46,
-  "pnl_pct": 5.875,
+  "equity_usd": 10580.47,
+  "pnl_pct": 5.805,
   "max_drawdown_pct": -6.007,
   "spy_px": 729.6099853515625,
   "spy_date": "2026-12-30",
-  "btc_px": 51080.01
+  "btc_px": 51014.17
  },
  "positions": [
   {
@@ -43,7 +43,7 @@
    "avg_cost": 180.09983674880218,
    "last_px": 212.9199981689453,
    "value": 1182.2331547469403,
-   "weight_pct": 11.329886503841722,
+   "weight_pct": 11.333994054941563,
    "unrealized_pnl": 182.23315474694016,
    "unrealized_pct": 18.223315474694026,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -58,7 +58,7 @@
    "avg_cost": 672.3473725657655,
    "last_px": 724.7899780273438,
    "value": 1077.9992718071471,
-   "weight_pct": 10.330965048441186,
+   "weight_pct": 10.33471044931813,
    "unrealized_pnl": 77.9992718071469,
    "unrealized_pct": 7.799927180714694,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -73,7 +73,7 @@
    "avg_cost": 430.04430858732604,
    "last_px": 443.1099853515625,
    "value": 1030.382164124335,
-   "weight_pct": 9.874628306808399,
+   "weight_pct": 9.878208266797266,
    "unrealized_pnl": 30.382164124335304,
    "unrealized_pct": 3.0382164124335365,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -88,7 +88,7 @@
    "avg_cost": 662.3223427804871,
    "last_px": 676.52001953125,
    "value": 1021.4362038447322,
-   "weight_pct": 9.78889503648959,
+   "weight_pct": 9.792443914632344,
    "unrealized_pnl": 21.436203844731835,
    "unrealized_pct": 2.143620384473177,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -103,7 +103,7 @@
    "avg_cost": 473.0287234952087,
    "last_px": 472.8900146484375,
    "value": 999.706764431246,
-   "weight_pct": 9.580651779769555,
+   "weight_pct": 9.58412516114384,
    "unrealized_pnl": -0.29323556875419854,
    "unrealized_pct": -0.02932355687541577,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -116,13 +116,13 @@
    "name": "Algorand",
    "qty": 5260.810053355825,
    "avg_cost": 0.09504239745,
-   "last_px": 0.1164,
-   "value": 612.3582902106181,
-   "weight_pct": 5.868512399534217,
-   "unrealized_pnl": 112.35829021061801,
-   "unrealized_pct": 22.47165804212361,
+   "last_px": 0.1162,
+   "value": 611.3061281999469,
+   "weight_pct": 5.860552967025032,
+   "unrealized_pnl": 111.30612819994684,
+   "unrealized_pct": 22.26122563998938,
    "entry_utc": "2026-12-14T08:48:45Z",
-   "last_px_utc": "2026-12-31T11:12:32Z",
+   "last_px_utc": "2026-12-31T12:10:44Z",
    "next_earnings": null
   },
   {
@@ -131,13 +131,13 @@
    "name": "JUST",
    "qty": 3173.7851553738574,
    "avg_cost": 0.15809686893,
-   "last_px": 0.17923,
-   "value": 568.8375133976565,
-   "weight_pct": 5.451432689098058,
-   "unrealized_pnl": 67.07201767653612,
-   "unrealized_pct": 13.367204052192228,
+   "last_px": 0.17837,
+   "value": 566.1080581640349,
+   "weight_pct": 5.427241944554584,
+   "unrealized_pnl": 64.34256244291453,
+   "unrealized_pct": 12.823233759914787,
    "entry_utc": "2026-12-16T00:14:18Z",
-   "last_px_utc": "2026-12-31T11:12:32Z",
+   "last_px_utc": "2026-12-31T12:10:44Z",
    "next_earnings": null
   },
   {
@@ -148,26 +148,18 @@
    "avg_cost": 3.995986995e-06,
    "last_px": 3.88e-06,
    "value": 502.02129852912054,
-   "weight_pct": 4.811102033476362,
+   "weight_pct": 4.81284625637236,
    "unrealized_pnl": -15.007201505770752,
    "unrealized_pct": -2.9025868989345893,
    "entry_utc": "2026-12-31T00:09:14Z",
-   "last_px_utc": "2026-12-31T11:12:32Z",
+   "last_px_utc": "2026-12-31T12:10:44Z",
    "next_earnings": null
   }
  ],
  "open_positions": 8,
  "trades_total": 12,
- "trades_last_12h": 1,
- "trades_last_12h_list": [
-  {
-   "time_utc": "2026-12-31T00:09:14Z",
-   "symbol": "PEPE",
-   "side": "BUY",
-   "value": 516.51,
-   "reason": "BUY PEPE: MACD 19/39/9 is on (MACD above its signal line and above zero), 6-month momentum +3.4% (> 0); slot 1/10 of the crypto sleeve; daily bar 2026-12-30"
-  }
- ],
+ "trades_last_12h": 0,
+ "trades_last_12h_list": [],
  "recent_trades": [
   {
    "time_utc": "2026-12-31T00:09:14Z",
