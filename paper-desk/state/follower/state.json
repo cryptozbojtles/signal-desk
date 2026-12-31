@@ -190,8 +190,8 @@
      "avg_cost": 0.09504239745,
      "entry_utc": "2026-12-14T08:48:45Z",
      "name": "Algorand",
-     "last_px": 0.1128,
-     "last_px_utc": "2026-12-31T21:58:01Z"
+     "last_px": 0.1132,
+     "last_px_utc": "2026-12-31T22:45:19Z"
     },
     "JST": {
      "qty": 3173.7851553738574,
@@ -199,7 +199,7 @@
      "entry_utc": "2026-12-16T00:14:18Z",
      "name": "JUST",
      "last_px": 0.17536,
-     "last_px_utc": "2026-12-31T21:58:01Z"
+     "last_px_utc": "2026-12-31T22:45:19Z"
     },
     "PEPE": {
      "qty": 129386932.61059807,
@@ -210,8 +210,8 @@
      "pp_stage": 0,
      "pp_sigs": [],
      "rsi_ob": false,
-     "last_px": 3.74e-06,
-     "last_px_utc": "2026-12-31T21:58:01Z"
+     "last_px": 3.75e-06,
+     "last_px_utc": "2026-12-31T22:45:19Z"
     }
    },
    "last_rebalance_month": "2026-12"
@@ -223,7 +223,7 @@
   "spy_entry": 705.6426230163573,
   "btc_entry": 47050.39343999999,
   "spy_px": 723.4099731445312,
-  "btc_px": 49447.34,
+  "btc_px": 49653.93,
   "spy_date": "2026-12-31",
   "note": "50/50 SPY/BTC buy-and-hold from the same start, same 0.1% fee + 5 bp slippage at entry"
  },
@@ -406,9 +406,9 @@
   "scanned": 37,
   "on_count": 3
  },
- "last_run_utc": "2026-12-31T21:58:01Z",
+ "last_run_utc": "2026-12-31T22:45:19Z",
  "kill_pause": false,
- "runtime_s": 7.9,
+ "runtime_s": 5.5,
  "stock_earnings": {
   "AAPL": {
    "next_earnings": "2027-01-28",
