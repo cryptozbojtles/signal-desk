@@ -1,6 +1,6 @@
 {
  "agent": "Portfolio Manager",
- "generated_utc": "2027-01-01T01:45:45Z",
+ "generated_utc": "2027-01-01T02:44:07Z",
  "kept": [
   "vol_breakout:48-2.5-48:XRP",
   "vol_breakout:48-2.5-48:SUI",
@@ -15,8 +15,8 @@
    "stop": null,
    "signal_entry": null,
    "signal_since": null,
-   "asset_vol": 0.69636,
-   "weight_if_in": 0.086162
+   "asset_vol": 0.696084,
+   "weight_if_in": 0.086197
   },
   "SUI": {
    "weight": 0.0,
@@ -24,8 +24,8 @@
    "stop": null,
    "signal_entry": null,
    "signal_since": null,
-   "asset_vol": 0.855899,
-   "weight_if_in": 0.070102
+   "asset_vol": 0.856194,
+   "weight_if_in": 0.070078
   },
   "ENA": {
    "weight": 0.0,
@@ -33,8 +33,8 @@
    "stop": null,
    "signal_entry": null,
    "signal_since": null,
-   "asset_vol": 1.227181,
-   "weight_if_in": 0.048893
+   "asset_vol": 1.226947,
+   "weight_if_in": 0.048902
   },
   "ETH": {
    "weight": 0.0,
@@ -42,8 +42,8 @@
    "stop": null,
    "signal_entry": null,
    "signal_since": null,
-   "asset_vol": 0.796819,
-   "weight_if_in": 0.075299
+   "asset_vol": 0.796893,
+   "weight_if_in": 0.075292
   }
  },
  "gross": 0.0,
@@ -53,28 +53,28 @@
    "symbol": "XRP",
    "in_position": false,
    "weight": 0.0,
-   "asset_vol": 0.69636
+   "asset_vol": 0.696084
   },
   {
    "strategy": "vol_breakout:48-2.5-48:SUI",
    "symbol": "SUI",
    "in_position": false,
    "weight": 0.0,
-   "asset_vol": 0.855899
+   "asset_vol": 0.856194
   },
   {
    "strategy": "vol_breakout:48-2.5-48:ENA",
    "symbol": "ENA",
    "in_position": false,
    "weight": 0.0,
-   "asset_vol": 1.227181
+   "asset_vol": 1.226947
   },
   {
    "strategy": "vol_breakout:48-2.5-48:ETH",
    "symbol": "ETH",
    "in_position": false,
    "weight": 0.0,
-   "asset_vol": 0.796819
+   "asset_vol": 0.796893
   }
  ],
  "note": "Correlated (>0.7) or same-symbol strategies count as one bet; inverse-vol sizing to ~12% annual vol, max 50% per position."
