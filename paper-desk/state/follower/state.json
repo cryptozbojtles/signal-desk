@@ -183,35 +183,23 @@
    "last_signal_asof": "2026-12-31"
   },
   "crypto": {
-   "cash": 3545.783449712173,
+   "cash": 4012.3402517383533,
    "positions": {
     "ALGO": {
      "qty": 4539.14086045215,
      "avg_cost": 0.09504239745,
      "entry_utc": "2026-12-14T08:48:45Z",
      "name": "Algorand",
-     "last_px": 0.1067,
-     "last_px_utc": "2027-01-01T23:50:02Z"
+     "last_px": 0.105,
+     "last_px_utc": "2027-01-02T00:48:07Z"
     },
     "JST": {
      "qty": 2896.826900134157,
      "avg_cost": 0.15809686893,
      "entry_utc": "2026-12-16T00:14:18Z",
      "name": "JUST",
-     "last_px": 0.17412,
-     "last_px_utc": "2027-01-01T23:50:02Z"
-    },
-    "PEPE": {
-     "qty": 135436943.35632524,
-     "avg_cost": 3.984802659624625e-06,
-     "entry_utc": "2026-12-31T00:09:14Z",
-     "name": "Pepe",
-     "peak_close": 3.99e-06,
-     "pp_stage": 0,
-     "pp_sigs": [],
-     "rsi_ob": false,
-     "last_px": 3.5e-06,
-     "last_px_utc": "2027-01-01T23:50:02Z"
+     "last_px": 0.17334,
+     "last_px_utc": "2027-01-02T00:48:07Z"
     }
    },
    "last_rebalance_month": "2027-01"
@@ -223,7 +211,7 @@
   "spy_entry": 705.6426230163573,
   "btc_entry": 47050.39343999999,
   "spy_px": 723.4099731445312,
-  "btc_px": 47397.19,
+  "btc_px": 46854.0,
   "spy_date": "2026-12-31",
   "note": "50/50 SPY/BTC buy-and-hold from the same start, same 0.1% fee + 5 bp slippage at entry"
  },
@@ -383,32 +371,27 @@
   "ranked": 49
  },
  "watch_crypto": {
-  "asof": "2026-12-31",
+  "asof": "2027-01-01",
   "on": [
    {
     "sym": "JST",
-    "roc": 0.8009054429468052
+    "roc": 0.7651715039577838
    },
    {
     "sym": "ALGO",
-    "roc": 0.23026315789473673
-   },
-   {
-    "sym": "PEPE",
-    "roc": -0.04358974358974366
+    "roc": 0.225028702640643
    }
   ],
   "selected": [
    "JST",
-   "ALGO",
-   "PEPE"
+   "ALGO"
   ],
   "scanned": 37,
-  "on_count": 3
+  "on_count": 2
  },
- "last_run_utc": "2027-01-01T23:50:02Z",
+ "last_run_utc": "2027-01-02T00:48:07Z",
  "kill_pause": false,
- "runtime_s": 7.8,
+ "runtime_s": 5.6,
  "stock_earnings": {
   "AAPL": {
    "next_earnings": "2027-01-28",

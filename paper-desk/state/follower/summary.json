@@ -1,14 +1,14 @@
 {
  "title": "Signal Follower bot (PAPER TRADING - virtual money, not financial advice)",
- "generated_utc": "2027-01-01T23:50:02Z",
+ "generated_utc": "2027-01-02T00:48:07Z",
  "start_utc": "2026-12-14T08:48:45Z",
  "start_equity_usd": 10000.0,
- "equity_usd": 10254.94,
- "pnl_usd": 254.94,
- "pnl_pct": 2.549,
- "cash_usd": 3545.78,
- "invested_usd": 6709.16,
- "max_drawdown_pct": -2.662,
+ "equity_usd": 10237.49,
+ "pnl_usd": 237.49,
+ "pnl_pct": 2.375,
+ "cash_usd": 4012.34,
+ "invested_usd": 6225.15,
+ "max_drawdown_pct": -2.826,
  "sleeves": {
   "stocks": {
    "equity_usd": 5246.41,
@@ -18,21 +18,21 @@
    "rule": "SMA200 + 6m ROC + PEAD (+5% 60d beat tilt), top 5 (monthly) + daily profit-protection (>=+20%)"
   },
   "crypto": {
-   "equity_usd": 5008.53,
-   "cash_usd": 3545.78,
-   "positions": 3,
+   "equity_usd": 4991.09,
+   "cash_usd": 4012.34,
+   "positions": 2,
    "target_pct": 50.0,
    "rule": "MACD 19/39/9 + 6m ROC > 0 (new buys), max 10 positions"
   }
  },
  "benchmark": {
   "name": "50% SPY / 50% BTC buy & hold",
-  "equity_usd": 10152.6,
-  "pnl_pct": 1.526,
+  "equity_usd": 10094.93,
+  "pnl_pct": 0.949,
   "max_drawdown_pct": -6.007,
   "spy_px": 723.4099731445312,
   "spy_date": "2026-12-31",
-  "btc_px": 47397.19
+  "btc_px": 46854.0
  },
  "positions": [
   {
@@ -43,7 +43,7 @@
    "avg_cost": 180.09983674880218,
    "last_px": 210.5399932861328,
    "value": 1169.0182350347584,
-   "weight_pct": 11.399558108237294,
+   "weight_pct": 11.41898726778858,
    "unrealized_pnl": 169.01823503475828,
    "unrealized_pct": 16.90182350347582,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -58,7 +58,7 @@
    "avg_cost": 672.3473725657655,
    "last_px": 720.3599853515625,
    "value": 1071.4104267301213,
-   "weight_pct": 10.447745853098851,
+   "weight_pct": 10.465552764489956,
    "unrealized_pnl": 71.41042673012112,
    "unrealized_pct": 7.141042673012121,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -73,7 +73,7 @@
    "avg_cost": 430.04430858732604,
    "last_px": 434.239990234375,
    "value": 1009.7563938488837,
-   "weight_pct": 9.846533049591176,
+   "weight_pct": 9.863315266921974,
    "unrealized_pnl": 9.756393848883931,
    "unrealized_pct": 0.9756393848884048,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -88,7 +88,7 @@
    "avg_cost": 662.3223427804871,
    "last_px": 663.5999755859375,
    "value": 1001.9290196373067,
-   "weight_pct": 9.770205234946662,
+   "weight_pct": 9.786857360805945,
    "unrealized_pnl": 1.9290196373063964,
    "unrealized_pct": 0.19290196373065172,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -103,7 +103,7 @@
    "avg_cost": 473.0287234952087,
    "last_px": 470.3299865722656,
    "value": 994.2947715669314,
-   "weight_pct": 9.695760669513213,
+   "weight_pct": 9.712285913670083,
    "unrealized_pnl": -5.705228433068783,
    "unrealized_pct": -0.5705228433068643,
    "entry_utc": "2026-12-14T08:48:45Z",
@@ -116,13 +116,13 @@
    "name": "JUST",
    "qty": 2896.826900134157,
    "avg_cost": 0.15809686893,
-   "last_px": 0.17412,
-   "value": 504.3954998513594,
-   "weight_pct": 4.918559555162119,
-   "unrealized_pnl": 46.41623710795142,
-   "unrealized_pct": 10.13500847831117,
+   "last_px": 0.17334,
+   "value": 502.1359748692547,
+   "weight_pct": 4.9048715682011075,
+   "unrealized_pnl": 44.15671212584675,
+   "unrealized_pct": 9.64164007368744,
    "entry_utc": "2026-12-16T00:14:18Z",
-   "last_px_utc": "2027-01-01T23:50:02Z",
+   "last_px_utc": "2027-01-02T00:48:07Z",
    "next_earnings": null
   },
   {
@@ -131,36 +131,44 @@
    "name": "Algorand",
    "qty": 4539.14086045215,
    "avg_cost": 0.09504239745,
-   "last_px": 0.1067,
-   "value": 484.32632981024443,
-   "weight_pct": 4.722857158731167,
-   "unrealized_pnl": 52.9155000696162,
-   "unrealized_pct": 12.265686538613307,
+   "last_px": 0.105,
+   "value": 476.6097903474758,
+   "weight_pct": 4.655531423356618,
+   "unrealized_pnl": 45.19896060684755,
+   "unrealized_pct": 10.477011120472323,
    "entry_utc": "2026-12-14T08:48:45Z",
-   "last_px_utc": "2027-01-01T23:50:02Z",
-   "next_earnings": null
-  },
-  {
-   "sleeve": "crypto",
-   "symbol": "PEPE",
-   "name": "Pepe",
-   "qty": 135436943.35632524,
-   "avg_cost": 3.984802659624625e-06,
-   "last_px": 3.5e-06,
-   "value": 474.02930174713833,
-   "weight_pct": 4.6224467748469165,
-   "unrealized_pnl": -65.66019035057616,
-   "unrealized_pct": -12.166290304330762,
-   "entry_utc": "2026-12-31T00:09:14Z",
-   "last_px_utc": "2027-01-01T23:50:02Z",
+   "last_px_utc": "2027-01-02T00:48:07Z",
    "next_earnings": null
   }
  ],
- "open_positions": 8,
- "trades_total": 15,
- "trades_last_12h": 0,
- "trades_last_12h_list": [],
+ "open_positions": 7,
+ "trades_total": 16,
+ "trades_last_12h": 1,
+ "trades_last_12h_list": [
+  {
+   "time_utc": "2027-01-02T00:48:07Z",
+   "symbol": "PEPE",
+   "side": "SELL",
+   "value": 467.02,
+   "reason": "SELL PEPE: MACD 19/39/9 turned off (MACD fell below its signal line or below zero); daily bar 2027-01-01"
+  }
+ ],
  "recent_trades": [
+  {
+   "time_utc": "2027-01-02T00:48:07Z",
+   "sleeve": "crypto",
+   "symbol": "PEPE",
+   "name": "Pepe",
+   "side": "SELL",
+   "qty": "135436943.35632524",
+   "price": "3.448275e-06",
+   "ref_price": "3.45e-06",
+   "value": "467.0238258520324",
+   "fee": "0.46702382585203245",
+   "slippage_cost": "0.23362872728965708",
+   "realized_pnl": "-73.13269007153411",
+   "reason": "SELL PEPE: MACD 19/39/9 turned off (MACD fell below its signal line or below zero); daily bar 2027-01-01"
+  },
   {
    "time_utc": "2027-01-01T00:41:36Z",
    "sleeve": "crypto",
@@ -389,7 +397,7 @@
  ],
  "next": {
   "stocks_rebalance_expected": "2027-01-04",
-  "text": "Stocks: next monthly rebalance on the first US market day of January 2027 (expected Mon 04 Jan 2027), using the month-end closes; between rebalances stock positions are checked daily for profit-protection (armed at +20% gain). Crypto: re-checks MACD 19/39/9 on every run (hourly); signals flip when a new UTC daily bar closes (00:00 UTC = 01:00 Warsaw), and the crypto sleeve is re-equalised once a month (first run of the month). Right now 3 of 37 scanned coins have MACD on, so 3 crypto slot(s) of 10 are filled."
+  "text": "Stocks: next monthly rebalance on the first US market day of January 2027 (expected Mon 04 Jan 2027), using the month-end closes; between rebalances stock positions are checked daily for profit-protection (armed at +20% gain). Crypto: re-checks MACD 19/39/9 on every run (hourly); signals flip when a new UTC daily bar closes (00:00 UTC = 01:00 Warsaw), and the crypto sleeve is re-equalised once a month (first run of the month). Right now 2 of 37 scanned coins have MACD on, so 2 crypto slot(s) of 10 are filled."
  },
  "watch_stocks": {
   "asof": "2026-12-31",
@@ -546,28 +554,23 @@
   "ranked": 49
  },
  "watch_crypto": {
-  "asof": "2026-12-31",
+  "asof": "2027-01-01",
   "on": [
    {
     "sym": "JST",
-    "roc": 0.8009054429468052
+    "roc": 0.7651715039577838
    },
    {
     "sym": "ALGO",
-    "roc": 0.23026315789473673
-   },
-   {
-    "sym": "PEPE",
-    "roc": -0.04358974358974366
+    "roc": 0.225028702640643
    }
   ],
   "selected": [
    "JST",
-   "ALGO",
-   "PEPE"
+   "ALGO"
   ],
   "scanned": 37,
-  "on_count": 3
+  "on_count": 2
  },
  "split": {
   "stocks": 0.5,
