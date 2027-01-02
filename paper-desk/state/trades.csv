@@ -12,3 +12,4 @@ id,time_utc,symbol,side,qty,price,ref_price,notional,fee,slippage_cost,reason,st
 11,2026-12-24T16:39:45Z,ADA,BUY,8018.1430105,0.13372674,0.1337,1072.24,0.5361,0.2144,approved target,vol_breakout:12-3.5-12:ADA,
 12,2026-12-24T18:36:26Z,ADA,SELL,8018.143011,0.12987402,0.1299,1041.35,0.5207,0.2083,signal exit / target 0,vol_breakout:12-3.5-12:ADA,-31.95
 13,2027-01-02T01:18:01Z,NEAR,BUY,184.44845661,2.5985196,2.598,479.29,0.2396,0.0958,approved target,donchian:120-48:NEAR,
+14,2027-01-02T06:36:49Z,NEAR,SELL,184.448457,2.4775044,2.478,456.97,0.2285,0.0914,signal exit / target 0,donchian:120-48:NEAR,-22.79
