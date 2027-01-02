@@ -1,20 +1,5 @@
 [
  {
-  "start_utc": "2027-01-01T02:44:00Z",
-  "end_utc": "2027-01-01T02:44:12Z",
-  "trigger": "Manual",
-  "event": "workflow_dispatch",
-  "run_number": 551,
-  "run_id": "53077570470",
-  "run_url": "https://github.com/cryptozbojtles/signal-desk/actions/runs/53077570470",
-  "research_ran": false,
-  "data_fetched": 15,
-  "data_failed": 0,
-  "runtime_s": 12.7,
-  "outcome": "ok",
-  "follower": "ok"
- },
- {
   "start_utc": "2027-01-01T02:52:32Z",
   "end_utc": "2027-01-01T02:52:47Z",
   "trigger": "Scheduled",
@@ -716,6 +701,21 @@
   "data_fetched": 15,
   "data_failed": 0,
   "runtime_s": 18.0,
+  "outcome": "ok",
+  "follower": "ok"
+ },
+ {
+  "start_utc": "2027-01-02T15:36:18Z",
+  "end_utc": "2027-01-02T15:36:36Z",
+  "trigger": "Manual",
+  "event": "workflow_dispatch",
+  "run_number": 599,
+  "run_id": "53318505548",
+  "run_url": "https://github.com/cryptozbojtles/signal-desk/actions/runs/53318505548",
+  "research_ran": false,
+  "data_fetched": 15,
+  "data_failed": 0,
+  "runtime_s": 18.6,
   "outcome": "ok",
   "follower": "ok"
  }
