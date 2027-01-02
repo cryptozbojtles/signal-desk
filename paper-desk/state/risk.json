@@ -1,6 +1,6 @@
 {
  "agent": "Risk Officer",
- "generated_utc": "2027-01-02T06:39:45Z",
+ "generated_utc": "2027-01-02T07:38:04Z",
  "kill": false,
  "equity": 9903.748158,
  "peak_equity": 10011.286288,
@@ -25,8 +25,8 @@
    "stop": null,
    "signal_entry": null,
    "signal_since": null,
-   "asset_vol": 0.695251,
-   "weight_if_in": 0.077189
+   "asset_vol": 0.695267,
+   "weight_if_in": 0.077187
   },
   "SUI": {
    "weight": 0.0,
@@ -34,8 +34,8 @@
    "stop": null,
    "signal_entry": null,
    "signal_since": null,
-   "asset_vol": 0.850507,
-   "weight_if_in": 0.063098
+   "asset_vol": 0.850457,
+   "weight_if_in": 0.063102
   },
   "ENA": {
    "weight": 0.0,
@@ -43,8 +43,8 @@
    "stop": null,
    "signal_entry": null,
    "signal_since": null,
-   "asset_vol": 1.229432,
-   "weight_if_in": 0.043651
+   "asset_vol": 1.229917,
+   "weight_if_in": 0.043634
   },
   "NEAR": {
    "weight": 0.0,
@@ -52,8 +52,8 @@
    "stop": null,
    "signal_entry": null,
    "signal_since": null,
-   "asset_vol": 1.09707,
-   "weight_if_in": 0.048917
+   "asset_vol": 1.094236,
+   "weight_if_in": 0.049044
   },
   "ETH": {
    "weight": 0.0,
@@ -61,8 +61,8 @@
    "stop": null,
    "signal_entry": null,
    "signal_since": null,
-   "asset_vol": 0.788836,
-   "weight_if_in": 0.068031
+   "asset_vol": 0.78838,
+   "weight_if_in": 0.068071
   }
  }
 }
