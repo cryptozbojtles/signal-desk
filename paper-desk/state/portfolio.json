@@ -1,6 +1,6 @@
 {
  "agent": "Portfolio Manager",
- "generated_utc": "2027-01-02T14:38:41Z",
+ "generated_utc": "2027-01-02T15:30:03Z",
  "kept": [
   "vol_breakout:48-2.5-48:XRP",
   "vol_breakout:48-2.5-48:SUI",
@@ -16,8 +16,8 @@
    "stop": null,
    "signal_entry": null,
    "signal_since": null,
-   "asset_vol": 0.687725,
-   "weight_if_in": 0.078034
+   "asset_vol": 0.685966,
+   "weight_if_in": 0.078234
   },
   "SUI": {
    "weight": 0.0,
@@ -25,8 +25,8 @@
    "stop": null,
    "signal_entry": null,
    "signal_since": null,
-   "asset_vol": 0.835692,
-   "weight_if_in": 0.064217
+   "asset_vol": 0.828619,
+   "weight_if_in": 0.064765
   },
   "ENA": {
    "weight": 0.0,
@@ -34,8 +34,8 @@
    "stop": null,
    "signal_entry": null,
    "signal_since": null,
-   "asset_vol": 1.224327,
-   "weight_if_in": 0.043833
+   "asset_vol": 1.216382,
+   "weight_if_in": 0.044119
   },
   "NEAR": {
    "weight": 0.0,
@@ -43,8 +43,8 @@
    "stop": null,
    "signal_entry": null,
    "signal_since": null,
-   "asset_vol": 1.073769,
-   "weight_if_in": 0.049979
+   "asset_vol": 1.063612,
+   "weight_if_in": 0.050456
   },
   "ETH": {
    "weight": 0.0,
@@ -52,8 +52,8 @@
    "stop": null,
    "signal_entry": null,
    "signal_since": null,
-   "asset_vol": 0.776967,
-   "weight_if_in": 0.069071
+   "asset_vol": 0.776577,
+   "weight_if_in": 0.069105
   }
  },
  "gross": 0.0,
@@ -63,35 +63,35 @@
    "symbol": "XRP",
    "in_position": false,
    "weight": 0.0,
-   "asset_vol": 0.687725
+   "asset_vol": 0.685966
   },
   {
    "strategy": "vol_breakout:48-2.5-48:SUI",
    "symbol": "SUI",
    "in_position": false,
    "weight": 0.0,
-   "asset_vol": 0.835692
+   "asset_vol": 0.828619
   },
   {
    "strategy": "vol_breakout:48-2.5-48:ENA",
    "symbol": "ENA",
    "in_position": false,
    "weight": 0.0,
-   "asset_vol": 1.224327
+   "asset_vol": 1.216382
   },
   {
    "strategy": "donchian:120-48:NEAR",
    "symbol": "NEAR",
    "in_position": false,
    "weight": 0.0,
-   "asset_vol": 1.073769
+   "asset_vol": 1.063612
   },
   {
    "strategy": "vol_breakout:48-2.5-48:ETH",
    "symbol": "ETH",
    "in_position": false,
    "weight": 0.0,
-   "asset_vol": 0.776967
+   "asset_vol": 0.776577
   }
  ],
  "note": "Correlated (>0.7) or same-symbol strategies count as one bet; inverse-vol sizing to ~12% annual vol, max 50% per position."
