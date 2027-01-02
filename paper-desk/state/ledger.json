@@ -1,6 +1,17 @@
 {
- "cash": 9926.537356,
- "positions": {},
+ "cash": 9447.00478,
+ "positions": {
+  "NEAR": {
+   "qty": 184.448457,
+   "avg_px": 2.59852,
+   "entry_fee_per_unit": 0.001299,
+   "entry_time": "2027-01-02T01:18:01Z",
+   "strategy": "donchian:120-48:NEAR",
+   "stop": 2.217923,
+   "last_px": 2.598,
+   "last_checked": "2027-01-02T01:18:01Z"
+  }
+ },
  "start_equity": 10000.0,
  "peak_equity": 10011.286288,
  "day_start": {
@@ -8,6 +19,6 @@
   "equity": 9926.54
  },
  "created_utc": "2026-12-13T23:53:03Z",
- "next_trade_id": 13,
- "last_run_utc": "2027-01-02T00:48:07Z"
+ "next_trade_id": 14,
+ "last_run_utc": "2027-01-02T01:18:01Z"
 }

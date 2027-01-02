@@ -1,13 +1,13 @@
 {
  "agent": "Strategy Researcher",
- "generated_utc": "2027-01-01T01:45:44Z",
+ "generated_utc": "2027-01-02T01:18:01Z",
  "in_sample": [
-  "2025-01-01 02:00:00+00:00",
-  "2026-07-02 12:00:00+00:00"
+  "2025-01-02 02:00:00+00:00",
+  "2026-07-03 12:00:00+00:00"
  ],
  "out_of_sample": [
-  "2026-07-02 13:00:00+00:00",
-  "2027-01-01 00:00:00+00:00"
+  "2026-07-03 13:00:00+00:00",
+  "2027-01-02 00:00:00+00:00"
  ],
  "costs_per_side": 0.0007,
  "gate": {
@@ -17,20 +17,21 @@
   "min_pf": 1.1
  },
  "tested": 540,
- "passed_gate": 10,
+ "passed_gate": 11,
  "candidates": [
   "vol_breakout:48-2.5-48:ETH",
-  "vol_breakout:48-2.5-48:SUI",
   "macd:36-78-27:NEAR",
+  "vol_breakout:48-2.5-48:SUI",
   "vol_breakout:48-2.5-48:XRP",
   "rsi_mr:7-20-55:BNB",
-  "vol_breakout:48-2.5-48:ENA"
+  "vol_breakout:48-2.5-48:ENA",
+  "donchian:120-48:NEAR"
  ],
  "families": {
   "donchian": {
    "description": "Donchian channel breakout (entry N-bar high, exit M-bar low, 3xATR stop)",
    "tested": 90,
-   "passed": 0,
+   "passed": 1,
    "best_id": "donchian:120-48:NEAR"
   },
   "ma_cross": {
@@ -61,12 +62,12 @@
    "description": "Volume breakout: 2 consecutive 1h closes > N-bar high (breakout bar vol >= k x 24h avg, BTC bar >= 0), blocked in BTC bear + high vol; 1.5% stop -> BE at +0.75%",
    "tested": 90,
    "passed": 7,
-   "best_id": "vol_breakout:48-2.5-48:ETH"
+   "best_id": "vol_breakout:48-2.5-48:NEAR"
   }
  },
  "fail_counts": {
   "min_trades": 112,
-  "positive_expectancy": 425,
+  "positive_expectancy": 426,
   "sharpe": 517,
   "max_drawdown": 340,
   "profit_factor": 458,
@@ -74,29 +75,6 @@
   "stable_halves": 508
  },
  "leaderboard": [
-  {
-   "id": "vol_breakout:48-2.5-48:ETH",
-   "family": "vol_breakout",
-   "params": [
-    48,
-    2.5,
-    48
-   ],
-   "symbol": "ETH",
-   "passed": true,
-   "failed_tests": [],
-   "trades": 68,
-   "total_return": 0.575126,
-   "cagr": 0.353797,
-   "sharpe": 1.699609,
-   "max_dd": -0.122022,
-   "profit_factor": 2.465751,
-   "expectancy": 0.007372,
-   "win_rate": 0.176471,
-   "best_trade": 0.232294,
-   "sum_ex_best": 0.268975,
-   "exposure": 0.086688
-  },
   {
    "id": "vol_breakout:48-2.5-48:NEAR",
    "family": "vol_breakout",
@@ -123,27 +101,27 @@
    "exposure": 0.034401
   },
   {
-   "id": "vol_breakout:48-2.5-48:SUI",
+   "id": "vol_breakout:48-2.5-48:ETH",
    "family": "vol_breakout",
    "params": [
     48,
     2.5,
     48
    ],
-   "symbol": "SUI",
+   "symbol": "ETH",
    "passed": true,
    "failed_tests": [],
-   "trades": 61,
-   "total_return": 0.480932,
-   "cagr": 0.299268,
-   "sharpe": 1.298886,
-   "max_dd": -0.129132,
-   "profit_factor": 2.341901,
-   "expectancy": 0.007686,
-   "win_rate": 0.114754,
-   "best_trade": 0.357499,
-   "sum_ex_best": 0.111345,
-   "exposure": 0.050613
+   "trades": 67,
+   "total_return": 0.549315,
+   "cagr": 0.338966,
+   "sharpe": 1.648751,
+   "max_dd": -0.122022,
+   "profit_factor": 2.417039,
+   "expectancy": 0.007233,
+   "win_rate": 0.164179,
+   "best_trade": 0.232294,
+   "sum_ex_best": 0.252316,
+   "exposure": 0.082959
   },
   {
    "id": "rsi_mr:14-25-70:DOGE",
@@ -197,6 +175,53 @@
    "exposure": 0.007611
   },
   {
+   "id": "macd:36-78-27:NEAR",
+   "family": "macd",
+   "params": [
+    36,
+    78,
+    27
+   ],
+   "symbol": "NEAR",
+   "passed": true,
+   "failed_tests": [],
+   "trades": 100,
+   "total_return": 1.033001,
+   "cagr": 0.604873,
+   "sharpe": 1.193058,
+   "max_dd": -0.293253,
+   "profit_factor": 1.480535,
+   "expectancy": 0.008758,
+   "win_rate": 0.38,
+   "best_trade": 0.347942,
+   "sum_ex_best": 0.527904,
+   "exposure": 0.254509
+  },
+  {
+   "id": "trend_mom:168-48:NEAR",
+   "family": "trend_mom",
+   "params": [
+    168,
+    48
+   ],
+   "symbol": "NEAR",
+   "passed": false,
+   "failed_tests": [
+    "max_drawdown"
+   ],
+   "trades": 272,
+   "total_return": 1.095893,
+   "cagr": 0.637806,
+   "sharpe": 1.146892,
+   "max_dd": -0.405714,
+   "profit_factor": 1.389526,
+   "expectancy": 0.003789,
+   "win_rate": 0.235294,
+   "best_trade": 0.609808,
+   "sum_ex_best": 0.420886,
+   "exposure": 0.337164
+  },
+  {
    "id": "rsi_mr:14-30-60:LTC",
    "family": "rsi_mr",
    "params": [
@@ -220,29 +245,6 @@
    "best_trade": 0.064326,
    "sum_ex_best": 0.184098,
    "exposure": 0.034478
-  },
-  {
-   "id": "macd:36-78-27:NEAR",
-   "family": "macd",
-   "params": [
-    36,
-    78,
-    27
-   ],
-   "symbol": "NEAR",
-   "passed": true,
-   "failed_tests": [],
-   "trades": 99,
-   "total_return": 0.89002,
-   "cagr": 0.52871,
-   "sharpe": 1.097784,
-   "max_dd": -0.293253,
-   "profit_factor": 1.465925,
-   "expectancy": 0.008663,
-   "win_rate": 0.383838,
-   "best_trade": 0.347942,
-   "sum_ex_best": 0.509738,
-   "exposure": 0.251922
   },
   {
    "id": "rsi_mr:14-25-55:ADA",
@@ -271,28 +273,50 @@
    "exposure": 0.012025
   },
   {
-   "id": "trend_mom:168-48:NEAR",
-   "family": "trend_mom",
+   "id": "macd:48-104-36:NEAR",
+   "family": "macd",
    "params": [
-    168,
-    48
+    48,
+    104,
+    36
    ],
    "symbol": "NEAR",
-   "passed": false,
-   "failed_tests": [
-    "max_drawdown"
+   "passed": true,
+   "failed_tests": [],
+   "trades": 72,
+   "total_return": 0.864208,
+   "cagr": 0.514758,
+   "sharpe": 1.082142,
+   "max_dd": -0.348791,
+   "profit_factor": 1.560214,
+   "expectancy": 0.011134,
+   "win_rate": 0.375,
+   "best_trade": 0.446503,
+   "sum_ex_best": 0.355166,
+   "exposure": 0.237004
+  },
+  {
+   "id": "vol_breakout:48-2.5-48:SUI",
+   "family": "vol_breakout",
+   "params": [
+    48,
+    2.5,
+    48
    ],
-   "trades": 272,
-   "total_return": 0.984988,
-   "cagr": 0.579503,
-   "sharpe": 1.084267,
-   "max_dd": -0.405714,
-   "profit_factor": 1.389526,
-   "expectancy": 0.003789,
-   "win_rate": 0.235294,
-   "best_trade": 0.609808,
-   "sum_ex_best": 0.420886,
-   "exposure": 0.335414
+   "symbol": "SUI",
+   "passed": true,
+   "failed_tests": [],
+   "trades": 59,
+   "total_return": 0.36775,
+   "cagr": 0.232191,
+   "sharpe": 1.080022,
+   "max_dd": -0.124905,
+   "profit_factor": 2.10916,
+   "expectancy": 0.006542,
+   "win_rate": 0.101695,
+   "best_trade": 0.357499,
+   "sum_ex_best": 0.028477,
+   "exposure": 0.046655
   },
   {
    "id": "vol_breakout:24-3.0-48:ETH",
@@ -341,29 +365,6 @@
    "best_trade": 0.100656,
    "sum_ex_best": 0.198333,
    "exposure": 0.060202
-  },
-  {
-   "id": "macd:48-104-36:NEAR",
-   "family": "macd",
-   "params": [
-    48,
-    104,
-    36
-   ],
-   "symbol": "NEAR",
-   "passed": true,
-   "failed_tests": [],
-   "trades": 72,
-   "total_return": 0.800135,
-   "cagr": 0.479845,
-   "sharpe": 1.035968,
-   "max_dd": -0.348791,
-   "profit_factor": 1.574092,
-   "expectancy": 0.01141,
-   "win_rate": 0.375,
-   "best_trade": 0.446503,
-   "sum_ex_best": 0.375024,
-   "exposure": 0.23533
   },
   {
    "id": "vol_breakout:24-2.5-24:ETH",
@@ -470,17 +471,17 @@
    "symbol": "ENA",
    "passed": true,
    "failed_tests": [],
-   "trades": 54,
-   "total_return": 0.349184,
-   "cagr": 0.221014,
-   "sharpe": 0.933201,
+   "trades": 53,
+   "total_return": 0.351092,
+   "cagr": 0.222165,
+   "sharpe": 0.941095,
    "max_dd": -0.283727,
-   "profit_factor": 1.970578,
-   "expectancy": 0.006795,
-   "win_rate": 0.074074,
+   "profit_factor": 1.977898,
+   "expectancy": 0.00695,
+   "win_rate": 0.075472,
    "best_trade": 0.235871,
-   "sum_ex_best": 0.131055,
-   "exposure": 0.032194
+   "sum_ex_best": 0.132454,
+   "exposure": 0.031433
   },
   {
    "id": "vol_breakout:24-3.0-48:SUI",
@@ -581,6 +582,28 @@
    "exposure": 0.024888
   },
   {
+   "id": "donchian:120-48:NEAR",
+   "family": "donchian",
+   "params": [
+    120,
+    48
+   ],
+   "symbol": "NEAR",
+   "passed": true,
+   "failed_tests": [],
+   "trades": 42,
+   "total_return": 0.594671,
+   "cagr": 0.364974,
+   "sharpe": 0.868358,
+   "max_dd": -0.340146,
+   "profit_factor": 1.534649,
+   "expectancy": 0.015141,
+   "win_rate": 0.380952,
+   "best_trade": 0.468424,
+   "sum_ex_best": 0.167503,
+   "exposure": 0.237157
+  },
+  {
    "id": "vol_breakout:24-3.0-48:NEAR",
    "family": "vol_breakout",
    "params": [
@@ -605,32 +628,6 @@
    "best_trade": 0.40335,
    "sum_ex_best": -0.081516,
    "exposure": 0.035619
-  },
-  {
-   "id": "rsi_mr:7-20-55:LTC",
-   "family": "rsi_mr",
-   "params": [
-    7,
-    20,
-    55
-   ],
-   "symbol": "LTC",
-   "passed": false,
-   "failed_tests": [
-    "min_trades",
-    "stable_halves"
-   ],
-   "trades": 22,
-   "total_return": 0.127594,
-   "cagr": 0.083356,
-   "sharpe": 0.824978,
-   "max_dd": -0.095094,
-   "profit_factor": 1.657745,
-   "expectancy": 0.005797,
-   "win_rate": 0.636364,
-   "best_trade": 0.05016,
-   "sum_ex_best": 0.077373,
-   "exposure": 0.021387
   },
   {
    "id": "vol_breakout:24-3.0-48:XRP",
@@ -684,28 +681,30 @@
    "exposure": 0.03501
   },
   {
-   "id": "donchian:120-48:NEAR",
-   "family": "donchian",
+   "id": "vol_breakout:48-2.5-48:DOT",
+   "family": "vol_breakout",
    "params": [
-    120,
+    48,
+    2.5,
     48
    ],
-   "symbol": "NEAR",
+   "symbol": "DOT",
    "passed": false,
    "failed_tests": [
-    "sharpe"
+    "sharpe",
+    "not_one_trade"
    ],
-   "trades": 43,
-   "total_return": 0.467704,
-   "cagr": 0.291519,
-   "sharpe": 0.758283,
-   "max_dd": -0.340146,
-   "profit_factor": 1.483188,
-   "expectancy": 0.013829,
-   "win_rate": 0.372093,
-   "best_trade": 0.468424,
-   "sum_ex_best": 0.126235,
-   "exposure": 0.238222
+   "trades": 39,
+   "total_return": 0.155851,
+   "cagr": 0.101382,
+   "sharpe": 0.736003,
+   "max_dd": -0.150285,
+   "profit_factor": 1.62344,
+   "expectancy": 0.004604,
+   "win_rate": 0.128205,
+   "best_trade": 0.225988,
+   "sum_ex_best": -0.046416,
+   "exposure": 0.03463
   },
   {
    "id": "vol_breakout:48-2.5-48:AVAX",
@@ -762,32 +761,6 @@
    "exposure": 0.181521
   },
   {
-   "id": "vol_breakout:48-2.5-48:DOT",
-   "family": "vol_breakout",
-   "params": [
-    48,
-    2.5,
-    48
-   ],
-   "symbol": "DOT",
-   "passed": false,
-   "failed_tests": [
-    "sharpe",
-    "not_one_trade"
-   ],
-   "trades": 40,
-   "total_return": 0.154225,
-   "cagr": 0.100348,
-   "sharpe": 0.711307,
-   "max_dd": -0.150285,
-   "profit_factor": 1.615593,
-   "expectancy": 0.004454,
-   "win_rate": 0.125,
-   "best_trade": 0.225988,
-   "sum_ex_best": -0.047815,
-   "exposure": 0.037522
-  },
-  {
    "id": "vol_breakout:24-2.5-24:SUI",
    "family": "vol_breakout",
    "params": [
@@ -813,6 +786,31 @@
    "best_trade": 0.248428,
    "sum_ex_best": -0.011682,
    "exposure": 0.047188
+  },
+  {
+   "id": "trend_mom:200-72:NEAR",
+   "family": "trend_mom",
+   "params": [
+    200,
+    72
+   ],
+   "symbol": "NEAR",
+   "passed": false,
+   "failed_tests": [
+    "sharpe",
+    "max_drawdown"
+   ],
+   "trades": 216,
+   "total_return": 0.417426,
+   "cagr": 0.261851,
+   "sharpe": 0.688949,
+   "max_dd": -0.436094,
+   "profit_factor": 1.246637,
+   "expectancy": 0.002732,
+   "win_rate": 0.212963,
+   "best_trade": 0.505827,
+   "sum_ex_best": 0.084284,
+   "exposure": 0.350559
   },
   {
    "id": "rsi_mr:21-30-55:SOL",
@@ -893,29 +891,30 @@
    "exposure": 0.052972
   },
   {
-   "id": "trend_mom:200-72:NEAR",
-   "family": "trend_mom",
+   "id": "donchian:72-36:NEAR",
+   "family": "donchian",
    "params": [
-    200,
-    72
+    72,
+    36
    ],
    "symbol": "NEAR",
    "passed": false,
    "failed_tests": [
     "sharpe",
-    "max_drawdown"
+    "max_drawdown",
+    "not_one_trade"
    ],
-   "trades": 216,
-   "total_return": 0.342423,
-   "cagr": 0.216931,
-   "sharpe": 0.62714,
-   "max_dd": -0.436094,
-   "profit_factor": 1.246637,
-   "expectancy": 0.002732,
-   "win_rate": 0.212963,
-   "best_trade": 0.505827,
-   "sum_ex_best": 0.084284,
-   "exposure": 0.348809
+   "trades": 65,
+   "total_return": 0.36156,
+   "cagr": 0.22847,
+   "sharpe": 0.648289,
+   "max_dd": -0.385628,
+   "profit_factor": 1.321776,
+   "expectancy": 0.008473,
+   "win_rate": 0.307692,
+   "best_trade": 0.591421,
+   "sum_ex_best": -0.040691,
+   "exposure": 0.298501
   },
   {
    "id": "vol_breakout:24-2.5-24:XRP",
@@ -984,16 +983,43 @@
     "stable_halves"
    ],
    "trades": 164,
-   "total_return": 0.271143,
-   "cagr": 0.17346,
-   "sharpe": 0.590304,
+   "total_return": 0.285053,
+   "cagr": 0.182006,
+   "sharpe": 0.607511,
    "max_dd": -0.388435,
-   "profit_factor": 1.188978,
-   "expectancy": 0.002251,
+   "profit_factor": 1.187475,
+   "expectancy": 0.002236,
    "win_rate": 0.310976,
    "best_trade": 0.298315,
-   "sum_ex_best": 0.070835,
-   "exposure": 0.274755
+   "sum_ex_best": 0.068363,
+   "exposure": 0.276429
+  },
+  {
+   "id": "ma_cross:50-200:ETH",
+   "family": "ma_cross",
+   "params": [
+    50,
+    200
+   ],
+   "symbol": "ETH",
+   "passed": false,
+   "failed_tests": [
+    "sharpe",
+    "max_drawdown",
+    "not_one_trade",
+    "stable_halves"
+   ],
+   "trades": 39,
+   "total_return": 0.260194,
+   "cagr": 0.166711,
+   "sharpe": 0.601847,
+   "max_dd": -0.408011,
+   "profit_factor": 1.340755,
+   "expectancy": 0.008356,
+   "win_rate": 0.307692,
+   "best_trade": 0.477585,
+   "sum_ex_best": -0.151682,
+   "exposure": 0.372631
   },
   {
    "id": "vol_breakout:24-3.0-48:AVAX",
@@ -1023,56 +1049,31 @@
    "exposure": 0.039349
   },
   {
-   "id": "vol_breakout:4-2.5-8:SUI",
-   "family": "vol_breakout",
+   "id": "rsi_mr:7-20-55:LTC",
+   "family": "rsi_mr",
    "params": [
-    4,
-    2.5,
-    8
+    7,
+    20,
+    55
    ],
-   "symbol": "SUI",
+   "symbol": "LTC",
    "passed": false,
    "failed_tests": [
-    "sharpe"
-   ],
-   "trades": 112,
-   "total_return": 0.140724,
-   "cagr": 0.09175,
-   "sharpe": 0.571614,
-   "max_dd": -0.167633,
-   "profit_factor": 1.21538,
-   "expectancy": 0.001425,
-   "win_rate": 0.232143,
-   "best_trade": 0.112132,
-   "sum_ex_best": 0.047454,
-   "exposure": 0.042926
-  },
-  {
-   "id": "vol_breakout:12-2.5-24:NEAR",
-   "family": "vol_breakout",
-   "params": [
-    12,
-    2.5,
-    24
-   ],
-   "symbol": "NEAR",
-   "passed": false,
-   "failed_tests": [
+    "min_trades",
     "sharpe",
-    "not_one_trade",
     "stable_halves"
    ],
-   "trades": 73,
-   "total_return": 0.160468,
-   "cagr": 0.104313,
-   "sharpe": 0.566156,
-   "max_dd": -0.256492,
-   "profit_factor": 1.421133,
-   "expectancy": 0.002838,
-   "win_rate": 0.109589,
-   "best_trade": 0.287707,
-   "sum_ex_best": -0.080551,
-   "exposure": 0.03874
+   "trades": 21,
+   "total_return": 0.079804,
+   "cagr": 0.052523,
+   "sharpe": 0.577644,
+   "max_dd": -0.095094,
+   "profit_factor": 1.42958,
+   "expectancy": 0.003966,
+   "win_rate": 0.619048,
+   "best_trade": 0.05016,
+   "sum_ex_best": 0.033133,
+   "exposure": 0.020702
   }
  ],
  "candidate_metrics": [
@@ -1087,40 +1088,17 @@
    "symbol": "ETH",
    "passed": true,
    "failed_tests": [],
-   "trades": 68,
-   "total_return": 0.575126,
-   "cagr": 0.353797,
-   "sharpe": 1.699609,
+   "trades": 67,
+   "total_return": 0.549315,
+   "cagr": 0.338966,
+   "sharpe": 1.648751,
    "max_dd": -0.122022,
-   "profit_factor": 2.465751,
-   "expectancy": 0.007372,
-   "win_rate": 0.176471,
+   "profit_factor": 2.417039,
+   "expectancy": 0.007233,
+   "win_rate": 0.164179,
    "best_trade": 0.232294,
-   "sum_ex_best": 0.268975,
-   "exposure": 0.086688
-  },
-  {
-   "id": "vol_breakout:48-2.5-48:SUI",
-   "family": "vol_breakout",
-   "params": [
-    48,
-    2.5,
-    48
-   ],
-   "symbol": "SUI",
-   "passed": true,
-   "failed_tests": [],
-   "trades": 61,
-   "total_return": 0.480932,
-   "cagr": 0.299268,
-   "sharpe": 1.298886,
-   "max_dd": -0.129132,
-   "profit_factor": 2.341901,
-   "expectancy": 0.007686,
-   "win_rate": 0.114754,
-   "best_trade": 0.357499,
-   "sum_ex_best": 0.111345,
-   "exposure": 0.050613
+   "sum_ex_best": 0.252316,
+   "exposure": 0.082959
   },
   {
    "id": "macd:36-78-27:NEAR",
@@ -1133,17 +1111,40 @@
    "symbol": "NEAR",
    "passed": true,
    "failed_tests": [],
-   "trades": 99,
-   "total_return": 0.89002,
-   "cagr": 0.52871,
-   "sharpe": 1.097784,
+   "trades": 100,
+   "total_return": 1.033001,
+   "cagr": 0.604873,
+   "sharpe": 1.193058,
    "max_dd": -0.293253,
-   "profit_factor": 1.465925,
-   "expectancy": 0.008663,
-   "win_rate": 0.383838,
+   "profit_factor": 1.480535,
+   "expectancy": 0.008758,
+   "win_rate": 0.38,
    "best_trade": 0.347942,
-   "sum_ex_best": 0.509738,
-   "exposure": 0.251922
+   "sum_ex_best": 0.527904,
+   "exposure": 0.254509
+  },
+  {
+   "id": "vol_breakout:48-2.5-48:SUI",
+   "family": "vol_breakout",
+   "params": [
+    48,
+    2.5,
+    48
+   ],
+   "symbol": "SUI",
+   "passed": true,
+   "failed_tests": [],
+   "trades": 59,
+   "total_return": 0.36775,
+   "cagr": 0.232191,
+   "sharpe": 1.080022,
+   "max_dd": -0.124905,
+   "profit_factor": 2.10916,
+   "expectancy": 0.006542,
+   "win_rate": 0.101695,
+   "best_trade": 0.357499,
+   "sum_ex_best": 0.028477,
+   "exposure": 0.046655
   },
   {
    "id": "vol_breakout:48-2.5-48:XRP",
@@ -1202,17 +1203,39 @@
    "symbol": "ENA",
    "passed": true,
    "failed_tests": [],
-   "trades": 54,
-   "total_return": 0.349184,
-   "cagr": 0.221014,
-   "sharpe": 0.933201,
+   "trades": 53,
+   "total_return": 0.351092,
+   "cagr": 0.222165,
+   "sharpe": 0.941095,
    "max_dd": -0.283727,
-   "profit_factor": 1.970578,
-   "expectancy": 0.006795,
-   "win_rate": 0.074074,
+   "profit_factor": 1.977898,
+   "expectancy": 0.00695,
+   "win_rate": 0.075472,
    "best_trade": 0.235871,
-   "sum_ex_best": 0.131055,
-   "exposure": 0.032194
+   "sum_ex_best": 0.132454,
+   "exposure": 0.031433
+  },
+  {
+   "id": "donchian:120-48:NEAR",
+   "family": "donchian",
+   "params": [
+    120,
+    48
+   ],
+   "symbol": "NEAR",
+   "passed": true,
+   "failed_tests": [],
+   "trades": 42,
+   "total_return": 0.594671,
+   "cagr": 0.364974,
+   "sharpe": 0.868358,
+   "max_dd": -0.340146,
+   "profit_factor": 1.534649,
+   "expectancy": 0.015141,
+   "win_rate": 0.380952,
+   "best_trade": 0.468424,
+   "sum_ex_best": 0.167503,
+   "exposure": 0.237157
   }
  ]
 }
